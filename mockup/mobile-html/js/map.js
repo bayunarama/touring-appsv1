@@ -247,12 +247,21 @@
   function syncNextPoint() {
     const button = document.getElementById('mapNext');
     if (!button) return;
+    const focus = document.getElementById('mapNextFocus');
     const point = racePoints[0];
-    if (!point) { button.hidden = true; return; }
-    button.hidden = false;
     const pin = document.getElementById('mapNextPin');
     const name = document.getElementById('mapNextName');
     const meta = document.getElementById('mapNextMeta');
+    button.hidden = false;
+
+    if (!point) {
+      if (focus) { focus.disabled = true; focus.setAttribute('aria-label', 'Tidak ada race point'); }
+      if (pin) pin.textContent = '–';
+      if (name) name.textContent = 'Touring bebas';
+      if (meta) meta.textContent = 'Tanpa race point';
+      return;
+    }
+    if (focus) { focus.disabled = false; focus.setAttribute('aria-label', 'Fokus ke ' + point.name); }
     if (pin) pin.textContent = '1';
     if (name) name.textContent = point.name;
     if (meta) {

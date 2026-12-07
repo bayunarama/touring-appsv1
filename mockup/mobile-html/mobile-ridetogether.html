@@ -754,7 +754,7 @@
                         <span class="map-topcard__sep"></span>
                         <span class="map-topcard__dest">
                           <b id="navDestName">Lembang</b>
-                          <span class="map-topcard__meta"><span id="navDestDistance">2,1 km</span> · ±<span id="navEta">4</span> mnt</span>
+                          <span class="map-topcard__eta"><span id="navDestDistance">2,1 km</span><span>·</span><span>±<span id="navEta">4</span> mnt</span></span>
                         </span>
                       </div>
                       <button class="map-topcard__alert" data-go="alerts">
@@ -772,7 +772,6 @@
 
                   <div class="map-actions">
                     <button class="sos-btn" data-sheet="sosSheet"><svg class="ic"><use href="#i-sos"/></svg>SOS</button>
-                    <button class="end-btn" data-dialog="endDialog" aria-label="Akhiri touring" title="Akhiri touring"><svg class="ic ic-20"><use href="#i-finish"/></svg></button>
                   </div>
 
                   <div class="voice-dock" id="voiceDock">
@@ -788,19 +787,20 @@
                     <h2>Rider</h2>
                     <div class="map-sheet__actions">
                       <span class="badge badge--warn"><svg class="ic"><use href="#i-warning"/></svg>1 terpisah</span>
-                      <button class="map-sheet__toggle" type="button" data-action="toggle-rider-sheet" aria-expanded="false" aria-label="Perluas daftar rider">
-                        <svg class="ic ic-14"><use href="#i-chevron-up"/></svg>
-                      </button>
                     </div>
                   </div>
-                  <button class="map-next" id="mapNext" type="button" data-action="focus-point" hidden>
-                    <span class="race-marker__pin" id="mapNextPin">1</span>
-                    <span class="map-next__body">
-                      <b id="mapNextName">Lembang</b>
-                      <small id="mapNextMeta">—</small>
-                    </span>
-                    <svg class="ic ic-14"><use href="#i-chevron"/></svg>
-                  </button>
+                  <div class="map-next" id="mapNext">
+                    <button class="map-next__focus" id="mapNextFocus" type="button" data-action="focus-point" aria-label="Fokus ke race point">
+                      <span class="race-marker__pin" id="mapNextPin">1</span>
+                      <span class="map-next__body">
+                        <b id="mapNextName">Lembang</b>
+                        <small id="mapNextMeta">—</small>
+                      </span>
+                    </button>
+                    <button class="map-next__end" type="button" data-dialog="endDialog" aria-label="Akhiri touring" title="Akhiri touring">
+                      <svg class="ic ic-16"><use href="#i-finish"/></svg>
+                    </button>
+                  </div>
                   <div class="map-sheet__list">
                     <button class="list-row" data-rider="bagus">
                       <span class="avatar avatar--self">B</span>

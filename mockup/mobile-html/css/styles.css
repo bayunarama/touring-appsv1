@@ -1513,7 +1513,21 @@ input[type="range"]::-moz-range-thumb {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.map-topcard__meta { font-size: 9.5px; color: var(--text-dim); white-space: nowrap; }
+.map-topcard__eta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 107, 44, 0.24);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .map-topcard__alert {
   display: flex;
   align-items: center;
@@ -1543,8 +1557,9 @@ input[type="range"]::-moz-range-thumb {
 
 .map-controls {
   position: absolute;
-  right: 12px;
-  top: 142px;
+  left: 12px;
+  right: auto;
+  bottom: 110px;
   z-index: 18;
   display: flex;
   flex-direction: column;
@@ -1666,13 +1681,13 @@ input[type="range"]::-moz-range-thumb {
 
 .map-actions {
   position: absolute;
-  left: auto;
-  right: 12px;
+  left: 12px;
+  right: auto;
   bottom: 10px;
   z-index: 19;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: flex-start;
   gap: 8px;
   pointer-events: none;
@@ -1779,18 +1794,26 @@ input[type="range"]::-moz-range-thumb {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin-top: 4px;
-  padding: 8px 0;
-  border: 0;
+  padding: 5px 0;
   border-bottom: 1px solid rgba(42, 49, 59, 0.5);
+}
+.map-next__focus {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
   background: none;
   color: inherit;
   text-align: left;
   cursor: pointer;
 }
-.map-next[hidden] { display: none; }
+.map-next__focus:disabled { opacity: 0.55; cursor: default; }
 .map-next .race-marker__pin { width: 28px; height: 28px; border-radius: 9px; font-size: 11px; }
 .map-next__body { flex: 1; min-width: 0; }
 .map-next__body b {
@@ -1803,14 +1826,27 @@ input[type="range"]::-moz-range-thumb {
   text-overflow: ellipsis;
 }
 .map-next__body small { display: block; margin-top: 1px; font-size: 10px; color: var(--text-faint); }
-.map-next > .ic { color: var(--text-faint); }
+.map-next__end {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--danger);
+  background: var(--danger);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -12px rgba(239, 68, 68, 0.85);
+}
+.map-next__end .ic { width: 16px; height: 16px; color: #fff; }
 
 /* ---------- voice dock (map) ---------- */
 .voice-dock {
   position: absolute;
-  right: 12px;
-  bottom: 110px;
-  left: auto;
+  left: 12px;
+  bottom: 60px;
+  right: auto;
   z-index: 19;
   display: flex;
   align-items: center;

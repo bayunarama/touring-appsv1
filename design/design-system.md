@@ -5,7 +5,7 @@
 | platform | theme    |
 | -------- | -------- |
 | web      | fusion   |
-| mobile   | fusion   |
+| mobile   | ridetogether |
 
 > To switch: update table above. Active path → `./[platform]/[theme]/`
 
@@ -29,3 +29,4 @@ Load on use: `DESIGN.md`, `variable.css`, `tailwind.css` — skip `design-token.
 | -------- | -------- | -------- |
 | web      | tactical | inactive |
 | web      | fusion   | ✓ active |
+| mobile   | ridetogether | ✓ active |

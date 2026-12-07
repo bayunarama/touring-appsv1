@@ -153,7 +153,7 @@ Elevation is tonal, not shadow-heavy: `0 1px 0 rgba(255,255,255,.04)` inset high
 - All controls ≥ 48 dp with visible `:focus-visible` ring (2 px `--accent` offset 2).
 - Screen reader labels on every icon-only control and on map markers (`Andra, terpisah, 2,4 kilometer dari grup`).
 - No flow requires reading or typing while moving: configuration belongs in the lobby or settings, not on the live map.
-- Whenever tracking is active, a persistent `LIVE` indicator with elapsed time is visible. A stale position always shows its age.
+- Whenever tracking is active, a persistent active-ride timer (pulsing dot + elapsed time, no `LIVE` badge) is visible. A stale position always shows its age.
 - SOS states its real capability: it notifies room members and emergency contacts, and never claims that emergency services were dispatched.
 
 ---
@@ -169,6 +169,9 @@ Elevation is tonal, not shadow-heavy: `0 1px 0 rgba(255,255,255,.04)` inset high
 ## 10. Map surface
 
 - The live group map and ride summary use **Mapbox GL JS v3** when a public token is configured. Base style is `dark-v11`, tuned to the tokens: canvas `#0B0D10`, water `#10222B`, parks `#0F1A14`, roads `#242E3A`.
+- The live map is a **driving view**: pitch ~52°, heading-up (~18°), zoom ~15.8, centred ahead of the rider. The self marker becomes a navigation arrow, the route becomes a thick accent line, and 3D buildings add depth. This is a camera treatment, not turn-by-turn navigation.
+- The top bar is compact: room name, member count, a pulsing dot plus elapsed timer (no `LIVE` word), and a connection signal. The map zoom/recenter controls, voice dock, SOS, and end-ride actions all live on the right. Zoom controls hide while the rider sheet is expanded.
+- The rider sheet starts collapsed (~150 px: header + next race point) and expands to 50% from the header, chevron, or drag handle. The map resizes and returns to the driving view after the transition.
 - The route line is `--accent` orange with a soft glow. Start and finish use small orange rings; rider markers reuse the exact status language of the list (self, normal, stale dashed, separated with a warning flag).
 - POI, transit and airport labels are hidden; place labels stay for orientation. The map is never the only status source — the rider sheet mirrors every marker with a distance and the age of its update.
 - **Race points** are ordered stops. Use numbered chips in forms/lists (1, 2, 3), numbered square markers on the map, and a single “next point” row in the live sheet with its straight-line distance. The map focuses the group; the next point is reachable from that row.
@@ -179,11 +182,11 @@ Elevation is tonal, not shadow-heavy: `0 1px 0 rgba(255,255,255,.04)` inset high
 
 ## 11. Voice surface (simulated)
 
-- A compact **voice dock** floats on the live map above the end-ride action, right-aligned; map zoom controls mirror to the left. It never covers the rider cluster at the default framing.
+- A compact **voice dock** floats on the live map above the SOS/end-ride stack, right-aligned. All floating controls are right-aligned: zoom/recenter at the top, voice, SOS, end ride at the bottom.
 - The **rider sheet** starts collapsed to one header row plus the next race point; expand it from the header/chevron or by dragging the handle. Collapsed height ~150 px, expanded 50% of the screen, 260 ms height transition, and the map refits after the transition.
 - States are icon + word: green dot `Tersambung`, amber `Menyambung`, mic-off `Mute`, accent level bars `Bicara`. The mic button is 42 px; the dock’s status and settings buttons are ≥ 34 px.
 - **Mic terbuka** is the default; tapping the mic toggles mute. **Tekan untuk bicara** turns the mic into a hold control, with an equivalent hold button in the voice sheet for when the sheet is open. Hold works with pointer and keyboard.
 - Voice settings live in a sheet: mic mode, output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, and read-only participants. Only the current rider’s voice can be changed; no host controls and no muting others.
-- Permission is explained before the simulated grant. Leaving the ride or the room disconnects voice; a persistent `LIVE` timer still marks the ride.
+- Permission is explained before the simulated grant. Leaving the ride or the room disconnects voice; a persistent ride timer still marks the ride.
 - All of this is a UI simulation: no microphone access, audio transport, or recording in the prototype.
 

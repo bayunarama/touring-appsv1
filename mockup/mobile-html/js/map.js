@@ -233,7 +233,7 @@
     syncNextPoint();
     if (liveReady) {
       addLiveRacePoints();
-      fitLive(false);
+      driveView(false);
     }
     if (summaryReady) {
       addSummaryRacePoints();
@@ -246,7 +246,7 @@
     const button = document.getElementById('mapNext');
     if (!button) return;
     const point = racePoints[0];
-    if (!point || !hasMapbox()) { button.hidden = true; return; }
+    if (!point) { button.hidden = true; return; }
     button.hidden = false;
     const pin = document.getElementById('mapNextPin');
     const name = document.getElementById('mapNextName');
@@ -266,6 +266,8 @@
     liveMap.flyTo({
       center: point.coord,
       zoom: 13.8,
+      pitch: 0,
+      bearing: 0,
       duration: 700,
       essential: true
     });
@@ -313,11 +315,14 @@
 
   function riderElement(key, rider) {
     const el = document.createElement('button');
+    const isSelf = key === 'bagus';
     el.type = 'button';
     el.className = 'marker marker--mapbox ' + rider.cls;
     el.setAttribute('aria-label', rider.aria);
     el.innerHTML =
-      '<span class="marker__pin">' + rider.initial + '</span>' +
+      '<span class="marker__pin' + (isSelf ? ' marker__pin--nav' : '') + '">' +
+        (isSelf ? '<svg class="ic ic-20 ic--fill"><use href="#i-nav-arrow"/></svg>' : rider.initial) +
+      '</span>' +
       (rider.cls.indexOf('warn') !== -1
         ? '<span class="marker__flag"><svg class="ic"><use href="#i-warning"/></svg></span>'
         : '') +
@@ -327,6 +332,42 @@
       if (window.__rt && window.__rt.openRider) window.__rt.openRider(key);
     });
     return el;
+  }
+
+  function add3DBuildings(map) {
+    if (!map || map.getLayer('rt-3d-buildings')) return;
+    const style = map.getStyle();
+    if (!style || !style.sources || !style.sources.composite) return;
+    const label = (style.layers || []).find(function (layer) { return layer.type === 'symbol'; });
+    try {
+      map.addLayer({
+        id: 'rt-3d-buildings',
+        type: 'fill-extrusion',
+        source: 'composite',
+        'source-layer': 'building',
+        minzoom: 13,
+        paint: {
+          'fill-extrusion-color': '#1B2330',
+          'fill-extrusion-opacity': 0.72,
+          'fill-extrusion-height': ['coalesce', ['get', 'height'], 8],
+          'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0]
+        }
+      }, label ? label.id : undefined);
+    } catch (err) { /* style without building data */ }
+  }
+
+  /* Driving camera: look ahead from the rider, heading-up and tilted. */
+  function driveView(animate) {
+    if (!liveMap) return false;
+    liveMap.easeTo({
+      center: [107.62532, -6.82662],
+      zoom: 15.8,
+      pitch: 52,
+      bearing: 18,
+      duration: animate ? 900 : 0,
+      essential: true
+    });
+    return true;
   }
 
   function markReady(kind) {
@@ -376,7 +417,8 @@
       liveMap.resize();
       hidePoiLayers(liveMap);
       tuneStyle(liveMap);
-      addRoute(liveMap);
+      add3DBuildings(liveMap);
+      addRoute(liveMap, { width: 5.5, glow: 20 });
       addLiveRacePoints();
 
       Object.keys(RIDERS).forEach(function (key) {
@@ -388,7 +430,7 @@
       // Destination stays off the live view so the group remains the focus.
       // It is shown on the ride summary instead.
 
-      fitLive(false);
+      driveView(false);
       markReady('live');
       liveMap.on('zoom', syncMarkerLabels);
       syncMarkerLabels();
@@ -474,15 +516,13 @@
 
   function recenter() {
     if (!liveReady) return false;
-    fitLive(true);
-    return true;
+    return driveView(true);
   }
 
   function refresh() {
     if (!liveReady) return false;
     liveMap.resize();
-    fitLive(false);
-    return true;
+    return driveView(false);
   }
 
   function toggleLayer(button) {
@@ -494,8 +534,12 @@
 
     liveMap.once('style.load', function () {
       hidePoiLayers(liveMap);
-      if (currentStyle === 'dark') tuneStyle(liveMap);
-      addRoute(liveMap);
+      if (currentStyle === 'dark') {
+        tuneStyle(liveMap);
+        add3DBuildings(liveMap);
+      }
+      addRoute(liveMap, { width: 5.5, glow: 20 });
+      driveView(false);
     });
     return currentStyle;
   }

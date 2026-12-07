@@ -53,6 +53,9 @@ SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is re
 
 - Demo rider positions and metrics are static sample data around Lembang.
 - Race points are ordered stops; order follows insertion.
+- The live map is a driving view: pitched/heading-up, self navigation arrow, thick route,
+  3D buildings. All floating controls are on the right; the compact top bar has a timer
+  and connection signal with no `LIVE` label.
 - The rider sheet starts collapsed and can be expanded/collapsed by header, chevron, or
-  drag handle.
+  drag handle. Map zoom controls hide while it is expanded.
 - The Mapbox attribution is shown in the map sheet and summary card.

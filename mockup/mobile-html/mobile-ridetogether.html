@@ -34,6 +34,7 @@
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
       <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="i-nav-arrow" viewBox="0 0 24 24"><path d="M12 2.6 21 21l-9-4.1L3 21z" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
       <symbol id="i-nav" viewBox="0 0 24 24"><path d="m20.4 3.6-7.2 16.8-2.4-7.2-7.2-2.4z"/></symbol>
       <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
@@ -751,10 +752,10 @@
                     <div class="map-topbar">
                       <button class="icon-btn" data-go="home" aria-label="Kembali ke home"><svg class="ic ic-18"><use href="#i-back"/></svg></button>
                       <div class="map-topbar__body">
-                        <div class="map-topbar__live"><span class="dot dot--accent dot--live"></span>LIVE <span class="timer" id="rideTimer">00:42:18</span></div>
                         <div class="map-topbar__name"><b data-room-name>Sunrise Run</b><span>· 5 rider</span></div>
+                        <div class="map-topbar__meta"><span class="dot dot--accent dot--live"></span><span class="timer" id="rideTimer">00:42:18</span></div>
                       </div>
-                      <span class="map-topbar__signal"><svg class="ic"><use href="#i-signal"/></svg>Tersambung</span>
+                      <span class="map-topbar__signal" role="img" aria-label="Tersambung" title="Tersambung"><svg class="ic"><use href="#i-signal"/></svg></span>
                     </div>
                     <button class="map-alert" data-go="alerts">
                       <span class="map-alert__icon"><svg class="ic"><use href="#i-warning"/></svg></span>
@@ -767,7 +768,7 @@
                   </div>
 
                   <div class="map-controls">
-                    <button class="icon-btn" data-action="recenter" aria-label="Pusatkan ke grup"><svg class="ic ic-18"><use href="#i-crosshair"/></svg></button>
+                    <button class="icon-btn" data-action="recenter" aria-label="Ikuti posisiku" title="Ikuti posisiku"><svg class="ic ic-18"><use href="#i-crosshair"/></svg></button>
                     <button class="icon-btn is-active" data-action="layers" aria-label="Lapisan peta"><svg class="ic ic-18"><use href="#i-layers"/></svg></button>
                   </div>
 
@@ -2309,6 +2310,8 @@
         const sheet = document.getElementById('mapSheet');
         if (!sheet) return;
         sheet.classList.toggle('is-expanded', expanded);
+        const wrap = document.querySelector('.map-wrap');
+        if (wrap) wrap.classList.toggle('sheet-expanded', expanded);
         const handle = document.getElementById('sheetHandle');
         const toggle = sheet.querySelector('.map-sheet__toggle');
         [handle, toggle].forEach(function (el) {
@@ -2948,7 +2951,7 @@
             break;
           case 'recenter':
             if (window.RTMap && window.RTMap.recenter()) {
-              toast('Peta dipusatkan ke grup');
+              toast('Mode berkendara · mengikuti posisimu');
               break;
             }
             toast('Peta demo · pusatkan manual dengan dua jari');

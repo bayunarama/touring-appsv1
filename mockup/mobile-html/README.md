@@ -79,7 +79,7 @@ Create Room mendukung hingga **6 race point** berurutan:
 | 05 | Buat room | Short form, up to 6 searchable race points, separation settings, review sheet |
 | 06 | Gabung room | Six-box invite code, paste link, room preview |
 | 07 | Lobby | Invite code, member readiness, equal-member rule, start ride |
-| 08 | Peta grup | Dominant map, live timer, numbered race points, voice dock, rider list, SOS, end ride |
+| 08 | Peta grup | Driving view (3D/pitched), compact timer, numbered race points, voice dock, rider list, SOS, end ride |
 | 09 | Alert | Critical separation, tracking quality, recovery timeline |
 | 10 | Ringkasan | Route, metrics, GPS-gap disclosure, share |
 | 11 | Grup | Active room, invitations, finished rooms |
@@ -92,13 +92,26 @@ Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-r
 
 ## Voice (simulated)
 
-- **Voice dock** on the live map: connection dot, participant count, mute, hold-to-talk (PTT), and settings. It sits above the end-ride action; map controls mirror to the left.
-- **Rider sheet** starts collapsed (header + next race point) and expands/collapses from the header, the chevron, or by dragging the handle. The map refits after every resize.
+- **Voice dock** on the live map: connection dot, participant count, mute, hold-to-talk (PTT), and settings. It sits above the SOS/end-ride stack; all floating controls are on the right.
+- **Rider sheet** starts collapsed (header + next race point) and expands/collapses from the header, the chevron, or by dragging the handle. The map refits after every resize, and the zoom controls hide while it is expanded.
 - **Auto-join** is on by default. Starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
 - **Voice sheet** (dock, lobby card, Profile, or Settings): self mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, and read-only participant status.
 - **Only self controls.** There is no host control, no muting other riders, and no room-wide voice setting.
 - **No real audio.** No `getUserMedia`, WebRTC, microphone access, or recording. Speaking levels, connection states, and participants are simulated.
 - For production, **LiveKit** is the recommended provider (open-source SFU, Android SDK, free cloud tier); Jitsi is the self-hosted alternative. A token service is required and secrets must never ship in the client.
+
+## Driving map
+
+The live map is a **driving view**, not a top-down overview:
+
+- Camera pitch ~52°, heading-up (~18°), zoom ~15.8, centred ahead of the rider.
+- Self marker is a navigation arrow; the route is a thick accent line; 3D buildings add
+  depth. The rider sheet and race-point chip keep the group context that is off-screen.
+- Top bar is compact: room name, member count, pulsing dot + elapsed timer, and a
+  connection signal with no `LIVE` label.
+- All floating controls are right-aligned: map zoom/recenter at the top, voice dock,
+  SOS, and end ride at the bottom. Zoom controls hide when the rider sheet is expanded.
+- Without Mapbox, the fallback SVG map stays top-down; the rest of the UI is unchanged.
 
 ## Product rules honoured
 
@@ -107,8 +120,9 @@ Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-r
 - **Stale is not live.** Weak-GPS and last-known positions are dashed, carry a status
   word, and always show the age of the update.
 - **Status is never colour-only.** Every state pairs colour with an icon and/or a label.
-- **Tracking transparency.** A persistent `LIVE` timer is visible during a ride; the
-  permission screen states when sharing starts and stops.
+- **Tracking transparency.** A persistent active-ride timer (pulsing dot + elapsed time,
+  no `LIVE` badge) is visible during a ride; the permission screen states when sharing
+  starts and stops.
 - **SOS honesty.** The sheet says SOS notifies members and emergency contacts and is not
   a replacement for emergency services.
 - **Leave without ending.** The end dialog offers "Keluar tanpa mengakhiri touring", so a

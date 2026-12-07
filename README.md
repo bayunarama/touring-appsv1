@@ -63,7 +63,7 @@ SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is re
   separated-rider alert row, separated by hairlines.
 - Floating controls are left-aligned in a tight 8 px rail: zoom, single headset voice icon,
   and SOS, all rounded squares. The end-ride action sits in the rider sheet’s race-point
-  row as a red checkered-flag button; the sheet has no dropdown chevron.
+  row as a red “Akhiri” text button; the sheet has no dropdown chevron.
 - The rider sheet starts collapsed and can be expanded/collapsed by header, chevron, or
   drag handle. Map zoom controls hide while it is expanded.
 - The Mapbox attribution is shown in the map sheet and summary card.

@@ -93,7 +93,7 @@ Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-r
 ## Voice (simulated)
 
 - **Voice dock** on the live map: one 42 px rounded-square headset icon. Tap it to join when disconnected, or to open the voice sheet when connected; the icon turns green while connected. Count, mute, hold-to-talk, output, and settings live inside the sheet. No wide dock panel.
-- **Rider sheet** starts collapsed (header + next race point) and expands/collapses by tapping the header or dragging the handle. The chevron/dropdown is removed. The end-ride button sits in the race-point row. The map refits after every resize, and the zoom controls hide while it is expanded.
+- **Rider sheet** starts collapsed (header + next race point) and expands/collapses by tapping the header or dragging the handle. The chevron/dropdown is removed. The red “Akhiri” text button sits in the race-point row. The map refits after every resize, and the zoom controls hide while it is expanded.
 - **Auto-join** is on by default. There is no lobby voice card: starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
 - **Voice sheet** (map icon, Profile, or Settings): self mute, mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, participant count, and read-only participant status.
 - **Only self controls.** There is no host control, no muting other riders, and no room-wide voice setting.
@@ -117,7 +117,7 @@ The live map is a **driving view**, not a top-down overview:
 - All floating controls are **left-aligned**: map zoom/recenter, the single voice icon, and
   SOS in a tight 8 px rail. Every action uses the same rounded-square treatment as the
   layer control (12 px radius, dark glass); no circular action buttons. The end-ride action
-  now lives in the rider sheet’s race-point row as a red checkered-flag button. The sheet
+  now lives in the rider sheet’s race-point row as a red “Akhiri” text button. The sheet
   expands/collapses from the header or drag handle; the dropdown chevron is removed.
 - Without Mapbox, the fallback SVG map stays top-down; the rest of the UI is unchanged.
 

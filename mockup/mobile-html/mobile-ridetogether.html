@@ -35,6 +35,10 @@
       <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
       <symbol id="i-nav-arrow" viewBox="0 0 24 24"><path d="M12 2.6 21 21l-9-4.1L3 21z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-turn-right" viewBox="0 0 24 24"><path d="M7 21v-8a5 5 0 0 1 5-5h4.5"/><path d="m13.5 4.5 4 3.5-4 3.5"/></symbol>
+      <symbol id="i-turn-left" viewBox="0 0 24 24"><path d="M17 21v-8a5 5 0 0 0-5-5H7.5"/><path d="m10.5 4.5-4 3.5 4 3.5"/></symbol>
+      <symbol id="i-straight" viewBox="0 0 24 24"><path d="M12 21V6"/><path d="m7 11 5-5 5 5"/></symbol>
+      <symbol id="i-finish" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h14v10H5z"/><path d="M5 4h7v5H5zM12 9h7v5h-7z" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
       <symbol id="i-nav" viewBox="0 0 24 24"><path d="m20.4 3.6-7.2 16.8-2.4-7.2-7.2-2.4z"/></symbol>
       <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
@@ -757,6 +761,20 @@
                       </div>
                       <span class="map-topbar__signal" role="img" aria-label="Tersambung" title="Tersambung"><svg class="ic"><use href="#i-signal"/></svg></span>
                     </div>
+                    <div class="nav-card" id="navCard">
+                      <div class="nav-card__turn">
+                        <span class="nav-card__icon"><svg class="ic ic-20"><use id="navTurnIcon" href="#i-turn-right"/></svg></span>
+                        <div class="nav-card__turn-body">
+                          <b id="navTurnDistance">300 m</b>
+                          <small id="navTurnText">Belok kanan</small>
+                        </div>
+                      </div>
+                      <div class="nav-card__dest">
+                        <span class="nav-card__eyebrow">Menuju</span>
+                        <b id="navDestName">Lembang</b>
+                        <span class="nav-card__meta"><span id="navDestDistance">2,1 km</span> · ±<span id="navEta">4</span> mnt</span>
+                      </div>
+                    </div>
                     <button class="map-alert" data-go="alerts">
                       <span class="map-alert__icon"><svg class="ic"><use href="#i-warning"/></svg></span>
                       <span class="map-alert__body">
@@ -774,12 +792,12 @@
 
                   <div class="map-actions">
                     <button class="sos-btn" data-sheet="sosSheet"><svg class="ic"><use href="#i-sos"/></svg>SOS</button>
-                    <button class="end-btn" data-dialog="endDialog"><svg class="ic"><use href="#i-stop"/></svg>Akhiri touring</button>
+                    <button class="end-btn" data-dialog="endDialog" aria-label="Akhiri touring" title="Akhiri touring"><svg class="ic ic-20"><use href="#i-finish"/></svg></button>
                   </div>
 
                   <div class="voice-dock" id="voiceDock">
-                    <button class="voice-join" id="voiceJoinDock" type="button" data-action="voice-primary">
-                      <svg class="ic"><use href="#i-headset"/></svg>Gabung voice
+                    <button class="voice-join" id="voiceJoinDock" type="button" data-action="voice-primary" aria-label="Gabung voice" title="Gabung voice">
+                      <svg class="ic ic-20"><use href="#i-headset"/></svg>
                     </button>
                     <div class="voice-live" id="voiceLive" hidden>
                       <button class="voice-status" type="button" data-action="voice-settings" aria-label="Buka voice room">

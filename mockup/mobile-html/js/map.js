@@ -191,6 +191,7 @@
     });
     if (summaryStartMarker) summaryStartMarker.setLngLat(activeRoute[0]);
     if (summaryEndMarker) summaryEndMarker.setLngLat(activeRoute[activeRoute.length - 1]);
+    updateNavCard();
     if (summaryReady) fitSummary();
   }
 
@@ -231,6 +232,7 @@
     racePoints = (points || []).filter(function (p) { return p && p.coord; })
       .map(function (p) { return { name: p.name, coord: p.coord }; });
     syncNextPoint();
+    updateNavCard();
     if (liveReady) {
       addLiveRacePoints();
       driveView(false);
@@ -356,6 +358,82 @@
     } catch (err) { /* style without building data */ }
   }
 
+  function bearingDeg(a, b) {
+    const toRad = Math.PI / 180;
+    const lat1 = a[1] * toRad;
+    const lat2 = b[1] * toRad;
+    const dLon = (b[0] - a[0]) * toRad;
+    const y = Math.sin(dLon) * Math.cos(lat2);
+    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+
+  function formatMeters(meters) {
+    if (!isFinite(meters) || meters <= 0) return '0 m';
+    if (meters < 1000) return Math.max(50, Math.round(meters / 50) * 50) + ' m';
+    return (meters / 1000).toFixed(1).replace('.', ',') + ' km';
+  }
+
+  function nextTurnInfo() {
+    const route = activeRoute;
+    const self = RIDERS.bagus.coord;
+    let nearest = 0;
+    let best = Infinity;
+    route.forEach(function (coord, index) {
+      const d = distanceMeters(self, coord);
+      if (d < best) { best = d; nearest = index; }
+    });
+
+    for (let i = nearest + 2; i < route.length - 1; i++) {
+      const b1 = bearingDeg(route[i - 2], route[i - 1]);
+      const b2 = bearingDeg(route[i - 1], route[i]);
+      const diff = ((b2 - b1 + 540) % 360) - 180;
+      if (Math.abs(diff) >= 32) {
+        const distance = distanceMeters(self, route[i - 1]);
+        if (distance < 40) continue;
+        return {
+          distance: distance,
+          text: diff > 0 ? 'Belok kanan' : 'Belok kiri',
+          icon: diff > 0 ? '#i-turn-right' : '#i-turn-left'
+        };
+      }
+    }
+
+    return {
+      distance: Math.min(800, Math.max(120, distanceMeters(self, route[route.length - 1]))),
+      text: 'Lurus',
+      icon: '#i-straight'
+    };
+  }
+
+  function updateNavCard() {
+    const card = document.getElementById('navCard');
+    if (!card) return;
+    const target = racePoints[0];
+    if (!target) { card.hidden = true; return; }
+    card.hidden = false;
+
+    const self = RIDERS.bagus.coord;
+    const direct = distanceMeters(self, target.coord);
+    const destName = document.getElementById('navDestName');
+    const destDistance = document.getElementById('navDestDistance');
+    const eta = document.getElementById('navEta');
+    if (destName) destName.textContent = target.name;
+    if (destDistance) destDistance.textContent = formatMeters(direct);
+    if (eta) eta.textContent = String(Math.max(1, Math.round(direct / 1000 / 35 * 60)));
+
+    let turn = nextTurnInfo();
+    if (turn.distance > direct + 40) {
+      turn = { distance: direct, text: 'Lurus', icon: '#i-straight' };
+    }
+    const turnDistance = document.getElementById('navTurnDistance');
+    const turnText = document.getElementById('navTurnText');
+    const turnIcon = document.getElementById('navTurnIcon');
+    if (turnDistance) turnDistance.textContent = formatMeters(turn.distance);
+    if (turnText) turnText.textContent = turn.text;
+    if (turnIcon) turnIcon.setAttribute('href', turn.icon);
+  }
+
   /* Driving camera: look ahead from the rider, heading-up and tilted. */
   function driveView(animate) {
     if (!liveMap) return false;
@@ -431,6 +509,7 @@
       // It is shown on the ride summary instead.
 
       driveView(false);
+      updateNavCard();
       markReady('live');
       liveMap.on('zoom', syncMarkerLabels);
       syncMarkerLabels();

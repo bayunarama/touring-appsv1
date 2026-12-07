@@ -1454,6 +1454,18 @@ input[type="range"]::-moz-range-thumb {
   padding: 4px 8px 4px 4px;
 }
 .map-topcard__head .icon-btn { width: 32px; height: 32px; color: var(--text-dim); }
+.map-topcard__conn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  color: var(--ok);
+  font-size: 9.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.map-topcard__conn .ic { width: 13px; height: 13px; }
+.map-topcard__conn.is-offline { color: var(--danger); }
 .map-topcard__room {
   flex: 1;
   min-width: 0;
@@ -1827,6 +1839,8 @@ input[type="range"]::-moz-range-thumb {
   backdrop-filter: blur(12px);
   box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.9);
 }
+.voice-join.is-joined { color: var(--ok); border-color: rgba(34, 197, 94, 0.32); }
+.voice-join.is-joining { color: var(--warn); border-color: rgba(251, 191, 36, 0.32); }
 .voice-join .ic { width: 19px; height: 19px; }
 .voice-live { display: flex; align-items: center; gap: 2px; }
 .voice-status {
@@ -1927,6 +1941,31 @@ input[type="range"]::-moz-range-thumb {
 .voice-self__body { flex: 1; min-width: 0; }
 .voice-self__body b { display: block; font-size: 14px; font-weight: 500; }
 .voice-self__body small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--text-faint); }
+.voice-self__mic {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(42, 49, 59, 0.9);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: none;
+}
+.voice-self__mic.is-muted {
+  color: var(--text-faint);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.voice-self__mic.is-talking {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px rgba(255, 107, 44, 0.16);
+}
+.voice-self__mic[disabled] { opacity: 0.5; pointer-events: none; }
 .voice-level { display: flex; align-items: flex-end; gap: 2px; height: 22px; flex: none; }
 .voice-level i { width: 3px; height: 5px; border-radius: 3px; background: var(--accent); opacity: 0.28; }
 .voice-level i:nth-child(2) { height: 10px; }

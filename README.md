@@ -42,9 +42,11 @@ git. Never use a secret token (`sk.…`) in the client.
 
 ## Voice
 
-The voice room is a **UI simulation**: dock on the live map, mic permission flow, open
-mic / hold-to-talk, output selection, noise suppression, auto-join, and mic test.
-Only the current rider's voice can be changed. No audio is recorded or transmitted.
+The voice room is a **UI simulation**: one headset icon on the live map opens the voice
+sheet, where self mute, participant status, open mic / hold-to-talk, output, noise
+suppression, auto-join, and mic test live. There is no lobby voice card; starting a ride
+auto-joins (with a simulated mic permission prompt). Only the current rider’s voice can be
+changed. No audio is recorded or transmitted.
 
 For a real implementation, LiveKit is the recommended WebRTC SFU (open source, Android
 SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is required.
@@ -56,8 +58,9 @@ SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is re
 - The live map is a driving view: pitched/heading-up, self navigation arrow, thick route,
   3D buildings. All floating controls are on the right; the compact top bar has a timer
   and connection signal with no `LIVE` label.
-- One compact top card combines the room/timer/signal row, the next-turn + destination/ETA
-  row, and the separated-rider alert row, separated by hairlines.
+- One compact top card combines the room/timer row (with a plain connection icon + `Aman`/
+  `Tidak aman` text), the next-turn + destination/ETA row, and the separated-rider alert
+  row, separated by hairlines.
 - Bottom-right actions are a tight 8 px cluster styled like the layer control:
   rounded-square headset voice, SOS, and a red checkered-flag end ride. No circular
   action buttons.

@@ -92,10 +92,10 @@ Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-r
 
 ## Voice (simulated)
 
-- **Voice dock** on the live map: a 42 px rounded-square headset button when not joined; once joined it shows connection, count, mute, hold-to-talk (PTT), and settings in a rounded panel. It sits above the SOS/end-ride stack; all floating controls are on the right.
+- **Voice dock** on the live map: one 42 px rounded-square headset icon. Tap it to join when disconnected, or to open the voice sheet when connected; the icon turns green while connected. Count, mute, hold-to-talk, output, and settings live inside the sheet. No wide dock panel.
 - **Rider sheet** starts collapsed (header + next race point) and expands/collapses from the header, the chevron, or by dragging the handle. The map refits after every resize, and the zoom controls hide while it is expanded.
-- **Auto-join** is on by default. Starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
-- **Voice sheet** (dock, lobby card, Profile, or Settings): self mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, and read-only participant status.
+- **Auto-join** is on by default. There is no lobby voice card: starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
+- **Voice sheet** (map icon, Profile, or Settings): self mute, mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, participant count, and read-only participant status.
 - **Only self controls.** There is no host control, no muting other riders, and no room-wide voice setting.
 - **No real audio.** No `getUserMedia`, WebRTC, microphone access, or recording. Speaking levels, connection states, and participants are simulated.
 - For production, **LiveKit** is the recommended provider (open-source SFU, Android SDK, free cloud tier); Jitsi is the self-hosted alternative. A token service is required and secrets must never ship in the client.
@@ -108,8 +108,8 @@ The live map is a **driving view**, not a top-down overview:
 - Self marker is a navigation arrow; the route is a thick accent line; 3D buildings add
   depth. The rider sheet and race-point chip keep the group context that is off-screen.
 - **One compact top card** combines three rows with hairline separators:
-  - room row: back, room name + member count, live dot + elapsed timer, connection signal
-    (no `LIVE` label);
+  - room row: back, room name + member count, live dot + elapsed timer, and a plain
+    connection icon + text status (`Aman` / `Tidak aman`, no container, no `LIVE` label);
   - nav row: turn icon, distance and direction, destination race point, remaining distance
     and ETA (demo route math, not turn-by-turn);
   - alert row: warning icon, separated-rider summary (“Andra tertinggal · 2,4 km”), chevron.

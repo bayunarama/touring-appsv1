@@ -565,26 +565,6 @@
                     </div>
                   </div>
 
-                  <div class="section-gap" id="lobbyVoiceWrap">
-                    <div class="section-head">
-                      <h2>Voice</h2>
-                      <span class="badge" id="lobbyVoiceBadge">Belum gabung</span>
-                    </div>
-                    <div class="card">
-                      <div class="group-row">
-                        <div style="display:flex;align-items:center;gap:12px;min-width:0">
-                          <span class="voice-orb"><svg class="ic ic-20"><use href="#i-headset"/></svg></span>
-                          <div class="group-row__body">
-                            <b id="lobbyVoiceTitle">Voice kamu</b>
-                            <small id="lobbyVoiceMeta">Mic terbuka · 3 rider di voice</small>
-                          </div>
-                        </div>
-                        <button class="btn btn--sm btn--quiet" id="lobbyVoiceBtn" data-action="voice-primary">Gabung</button>
-                      </div>
-                      <p class="caption" style="margin-top:9px">Simulasi audio. Kamu hanya bisa mengatur voice sendiri.</p>
-                    </div>
-                  </div>
-
                   <div class="section-gap" id="lobbyPointsWrap">
                     <div class="section-head">
                       <h2>Rute &amp; race point</h2>
@@ -762,7 +742,10 @@
                           <span class="dot dot--accent dot--live"></span>
                           <span class="timer" id="rideTimer">00:42:18</span>
                         </div>
-                        <span class="map-topbar__signal" role="img" aria-label="Tersambung" title="Tersambung"><svg class="ic"><use href="#i-signal"/></svg></span>
+                        <span class="map-topcard__conn" id="connStatus" role="status" aria-live="polite">
+                          <svg class="ic ic-14"><use href="#i-signal"/></svg>
+                          <span>Aman</span>
+                        </span>
                       </div>
                       <div class="map-topcard__nav" id="navCard">
                         <span class="map-topcard__turn"><svg class="ic ic-20"><use id="navTurnIcon" href="#i-turn-right"/></svg></span>
@@ -793,23 +776,9 @@
                   </div>
 
                   <div class="voice-dock" id="voiceDock">
-                    <button class="voice-join" id="voiceJoinDock" type="button" data-action="voice-primary" aria-label="Gabung voice" title="Gabung voice">
+                    <button class="voice-join" id="voiceDockBtn" type="button" data-action="voice-primary" aria-label="Gabung voice" title="Gabung voice">
                       <svg class="ic ic-20"><use href="#i-headset"/></svg>
                     </button>
-                    <div class="voice-live" id="voiceLive" hidden>
-                      <button class="voice-status" type="button" data-action="voice-settings" aria-label="Buka voice room">
-                        <span class="voice-dot" id="voiceDot"></span>
-                        <svg class="ic ic-16"><use href="#i-headset"/></svg>
-                        <span class="voice-dock__count" id="voiceDockCount">4</span>
-                        <span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                      </button>
-                      <button class="voice-mic" id="voiceMic" type="button" data-action="voice-mic" aria-label="Mute mikrofon">
-                        <svg class="ic ic-18"><use href="#i-mic"/></svg>
-                      </button>
-                      <button class="voice-gear" type="button" data-action="voice-settings" aria-label="Pengaturan voice">
-                        <svg class="ic ic-16"><use href="#i-sliders"/></svg>
-                      </button>
-                    </div>
                   </div>
                 </div>
 
@@ -1697,13 +1666,16 @@
                     <small id="voiceSelfState" aria-live="polite">Belum gabung voice</small>
                   </div>
                   <div class="voice-level" id="voiceLevel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <button class="voice-self__mic" id="voiceSelfMic" type="button" data-action="voice-mic" aria-label="Mute mikrofon">
+                    <svg class="ic ic-16"><use href="#i-mic"/></svg>
+                  </button>
                 </div>
 
                 <div class="segmented voice-mode" role="group" aria-label="Mode mikrofon">
                   <button type="button" data-voice-mode="open" aria-pressed="true">Mic terbuka</button>
                   <button type="button" data-voice-mode="ptt" aria-pressed="false">Tekan untuk bicara</button>
                 </div>
-                <p class="field__hint" id="voiceModeHint" style="margin-top:7px">Mic aktif saat tersambung. Tap tombol mic di dock untuk mute.</p>
+                <p class="field__hint" id="voiceModeHint" style="margin-top:7px">Mic aktif saat tersambung. Atur mute di dalam voice room.</p>
 
                 <div class="setting-group" style="margin-top:20px">
                   <p class="setting-group__title">Audio</p>
@@ -2074,11 +2046,28 @@
         const dot = document.getElementById('voiceDot');
         const dockCount = document.getElementById('voiceDockCount');
         const mic = document.getElementById('voiceMic');
+        const dockBtn = document.getElementById('voiceDockBtn');
+        const selfMic = document.getElementById('voiceSelfMic');
 
         if (dock) {
-          dock.classList.toggle('is-live-dock', joined || joining);
           dock.classList.toggle('is-live', isLive);
           dock.classList.toggle('is-muted', joined && openMuted && !voiceState.speaking);
+        }
+        if (dockBtn) {
+          dockBtn.classList.toggle('is-joined', joined);
+          dockBtn.classList.toggle('is-joining', joining);
+          const label = joined ? 'Voice aktif · buka detail' : (joining ? 'Menyambung voice' : 'Gabung voice');
+          dockBtn.setAttribute('aria-label', label);
+          dockBtn.title = label;
+        }
+        if (selfMic) {
+          selfMic.hidden = voiceState.mode === 'ptt';
+          selfMic.disabled = joining;
+          selfMic.classList.toggle('is-muted', openMuted);
+          selfMic.classList.toggle('is-talking', voiceState.speaking);
+          const use = selfMic.querySelector('use');
+          if (use) use.setAttribute('href', openMuted ? '#i-mic-off' : '#i-mic');
+          selfMic.setAttribute('aria-label', openMuted ? 'Bunyikan mikrofon' : 'Mute mikrofon');
         }
         if (joinDock) joinDock.hidden = joined || joining;
         if (liveBox) liveBox.hidden = !(joined || joining);
@@ -2116,8 +2105,8 @@
         const modeHint = document.getElementById('voiceModeHint');
         if (modeHint) {
           modeHint.textContent = voiceState.mode === 'ptt'
-            ? 'Tahan tombol mic di dock atau tombol di bawah untuk bicara, lepas untuk mute.'
-            : 'Mic aktif saat tersambung. Tap tombol mic di dock untuk mute.';
+            ? 'Tahan tombol bicara di bawah untuk bicara, lepas untuk mute.'
+            : 'Mic aktif saat tersambung. Atur mute di dalam voice room.';
         }
         const testHint = document.getElementById('voiceTestHint');
         if (testHint) testHint.textContent = voiceState.testing ? 'Mendengarkan…' : 'Cek level suara sebelum berangkat';
@@ -3000,7 +2989,20 @@
         if (e.key === 'Escape') closeOverlays();
       });
 
+      function syncConnectionStatus() {
+        const el = document.getElementById('connStatus');
+        if (!el) return;
+        const online = navigator.onLine;
+        el.classList.toggle('is-offline', !online);
+        const label = el.querySelector('span');
+        if (label) label.textContent = online ? 'Aman' : 'Tidak aman';
+        el.setAttribute('aria-label', online ? 'Koneksi aman' : 'Koneksi tidak aman');
+      }
+      window.addEventListener('online', syncConnectionStatus);
+      window.addEventListener('offline', syncConnectionStatus);
+
       /* ---------- init ---------- */
+      syncConnectionStatus();
       syncAlertSummary();
       syncJoin();
       renderRacePoints();

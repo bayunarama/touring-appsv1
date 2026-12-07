@@ -56,11 +56,11 @@ SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is re
 - The live map is a driving view: pitched/heading-up, self navigation arrow, thick route,
   3D buildings. All floating controls are on the right; the compact top bar has a timer
   and connection signal with no `LIVE` label.
-- A navigation info card shows the next turn distance/direction, destination race point,
-  remaining distance, and ETA (demo route math, not turn-by-turn).
+- One compact top card combines the room/timer/signal row, the next-turn + destination/ETA
+  row, and the separated-rider alert row, separated by hairlines.
 - Bottom-right actions are a tight 8 px cluster styled like the layer control:
   rounded-square headset voice, SOS, and a red checkered-flag end ride. No circular
-  action buttons. The separation alert is a slim one-line strip.
+  action buttons.
 - The rider sheet starts collapsed and can be expanded/collapsed by header, chevron, or
   drag handle. Map zoom controls hide while it is expanded.
 - The Mapbox attribution is shown in the map sheet and summary card.

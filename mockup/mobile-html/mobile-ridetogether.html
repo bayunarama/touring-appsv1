@@ -753,36 +753,33 @@
                   <span class="map-source" id="mapSource">Peta demo</span>
 
                   <div class="map-top">
-                    <div class="map-topbar">
-                      <button class="icon-btn" data-go="home" aria-label="Kembali ke home"><svg class="ic ic-18"><use href="#i-back"/></svg></button>
-                      <div class="map-topbar__body">
-                        <div class="map-topbar__name"><b data-room-name>Sunrise Run</b><span>· 5 rider</span></div>
-                        <div class="map-topbar__meta"><span class="dot dot--accent dot--live"></span><span class="timer" id="rideTimer">00:42:18</span></div>
-                      </div>
-                      <span class="map-topbar__signal" role="img" aria-label="Tersambung" title="Tersambung"><svg class="ic"><use href="#i-signal"/></svg></span>
-                    </div>
-                    <div class="nav-card" id="navCard">
-                      <div class="nav-card__turn">
-                        <span class="nav-card__icon"><svg class="ic ic-20"><use id="navTurnIcon" href="#i-turn-right"/></svg></span>
-                        <div class="nav-card__turn-body">
-                          <b id="navTurnDistance">300 m</b>
-                          <small id="navTurnText">Belok kanan</small>
+                    <div class="map-topcard">
+                      <div class="map-topcard__head">
+                        <button class="icon-btn" data-go="home" aria-label="Kembali ke home"><svg class="ic ic-18"><use href="#i-back"/></svg></button>
+                        <div class="map-topcard__room">
+                          <b data-room-name>Sunrise Run</b>
+                          <span>· 5 rider</span>
+                          <span class="dot dot--accent dot--live"></span>
+                          <span class="timer" id="rideTimer">00:42:18</span>
                         </div>
+                        <span class="map-topbar__signal" role="img" aria-label="Tersambung" title="Tersambung"><svg class="ic"><use href="#i-signal"/></svg></span>
                       </div>
-                      <div class="nav-card__dest">
-                        <span class="nav-card__eyebrow">Menuju</span>
-                        <b id="navDestName">Lembang</b>
-                        <span class="nav-card__meta"><span id="navDestDistance">2,1 km</span> · ±<span id="navEta">4</span> mnt</span>
+                      <div class="map-topcard__nav" id="navCard">
+                        <span class="map-topcard__turn"><svg class="ic ic-20"><use id="navTurnIcon" href="#i-turn-right"/></svg></span>
+                        <b id="navTurnDistance">500 m</b>
+                        <span class="map-topcard__turn-text" id="navTurnText">Belok kiri</span>
+                        <span class="map-topcard__sep"></span>
+                        <span class="map-topcard__dest">
+                          <b id="navDestName">Lembang</b>
+                          <span class="map-topcard__meta"><span id="navDestDistance">2,1 km</span> · ±<span id="navEta">4</span> mnt</span>
+                        </span>
                       </div>
+                      <button class="map-topcard__alert" data-go="alerts">
+                        <svg class="ic"><use href="#i-warning"/></svg>
+                        <span><b>Andra tertinggal</b> · 2,4 km</span>
+                        <svg class="ic"><use href="#i-chevron"/></svg>
+                      </button>
                     </div>
-                    <button class="map-alert" data-go="alerts">
-                      <span class="map-alert__icon"><svg class="ic"><use href="#i-warning"/></svg></span>
-                      <span class="map-alert__body">
-                        <b>Andra tertinggal</b>
-                        <small>· 2,4 km</small>
-                      </span>
-                      <svg class="ic"><use href="#i-chevron"/></svg>
-                    </button>
                   </div>
 
                   <div class="map-controls">

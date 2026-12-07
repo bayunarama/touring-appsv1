@@ -107,18 +107,19 @@ The live map is a **driving view**, not a top-down overview:
 - Camera pitch ~52°, heading-up (~18°), zoom ~15.8, centred ahead of the rider.
 - Self marker is a navigation arrow; the route is a thick accent line; 3D buildings add
   depth. The rider sheet and race-point chip keep the group context that is off-screen.
-- Top bar is compact: room name, member count, pulsing dot + elapsed timer, and a
-  connection signal with no `LIVE` label.
-- A navigation info card under the top bar shows the next turn (icon, distance, left/right),
-  the destination race point, remaining distance, and ETA. Values are computed from the
-  demo route at an assumed 35 km/h — presentation only, not turn-by-turn navigation.
+- **One compact top card** combines three rows with hairline separators:
+  - room row: back, room name + member count, live dot + elapsed timer, connection signal
+    (no `LIVE` label);
+  - nav row: turn icon, distance and direction, destination race point, remaining distance
+    and ETA (demo route math, not turn-by-turn);
+  - alert row: warning icon, separated-rider summary (“Andra tertinggal · 2,4 km”), chevron.
+  The nav row hides when the room has no race point. Values are computed from the demo route
+  at an assumed 35 km/h.
 - All floating controls are right-aligned and grouped: zoom/recenter at the top, then a
   tight bottom cluster (8 px) of headset voice, SOS, and a red checkered-flag end ride.
   Every action uses the same rounded-square treatment as the layer control (12 px radius,
   dark glass); no circular action buttons. Voice join and end ride are icon-only with
   `aria-label`/`title`. Zoom controls hide while the rider sheet is expanded.
-- The separation alert is a single-line 36 px strip (warning icon + “Andra tertinggal ·
-  2,4 km” + chevron), not a large card.
 - Without Mapbox, the fallback SVG map stays top-down; the rest of the UI is unchanged.
 
 ## Product rules honoured

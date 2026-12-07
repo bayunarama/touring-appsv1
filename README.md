@@ -1,0 +1,58 @@
+# RideTogether — Mobile Touring Prototype
+
+A dark-mode, clickable prototype for a motorcycle touring companion: group rooms,
+live rider map, multi-point race points, separation alerts, SOS, ride summary, and a
+simulated voice room.
+
+Built from `brief/RideTogether-design-spec.md` with the `ridetogether` mobile design
+system. Everything is static: no backend, no real location, no microphone access, and
+no real audio.
+
+## What's inside
+
+| Path | Contents |
+|---|---|
+| `mockup/mobile-html/mobile-ridetogether.html` | All 15 screens + overlays and interactions |
+| `mockup/mobile-html/css/styles.css` | Prototype component layer |
+| `mockup/mobile-html/css/ridetogether/` | Theme-pinned design tokens |
+| `mockup/mobile-html/js/map.js` | Mapbox live/summary map + fallback |
+| `design/mobile/ridetogether/` | DESIGN.md, variable.css, tailwind.css |
+| `brief/RideTogether-design-spec.md` | Product/UI specification |
+
+## Run
+
+```bash
+python3 -m http.server 8080 --directory mockup/mobile-html
+```
+
+Open http://localhost:8080/mobile-ridetogether.html
+
+## Mapbox
+
+The live map, race-point search, and route use Mapbox when a public token is present.
+Without a token the app falls back to the built-in SVG demo map and local suggestions.
+
+```bash
+cp mockup/mobile-html/js/mapbox-config.example.js mockup/mobile-html/js/mapbox-config.js
+```
+
+Put a **public** token (`pk.…`) in that file. Required scopes: `styles:tiles`,
+`styles:read`, `fonts:read`, `geocoding`, `directions`. `mapbox-config.js` is ignored by
+git. Never use a secret token (`sk.…`) in the client.
+
+## Voice
+
+The voice room is a **UI simulation**: dock on the live map, mic permission flow, open
+mic / hold-to-talk, output selection, noise suppression, auto-join, and mic test.
+Only the current rider's voice can be changed. No audio is recorded or transmitted.
+
+For a real implementation, LiveKit is the recommended WebRTC SFU (open source, Android
+SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is required.
+
+## Notes
+
+- Demo rider positions and metrics are static sample data around Lembang.
+- Race points are ordered stops; order follows insertion.
+- The rider sheet starts collapsed and can be expanded/collapsed by header, chevron, or
+  drag handle.
+- The Mapbox attribution is shown in the map sheet and summary card.

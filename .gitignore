@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+node_modules/
+mockup/mobile-html/js/mapbox-config.js

@@ -1,0 +1,132 @@
+# RideTogether — Mobile Prototype
+
+High-fidelity, clickable prototype for the RideTogether group touring app, built to
+`brief/RideTogether-design-spec.md` with the `ridetogether` mobile design system.
+
+## Run it
+
+```bash
+# from the project root
+npx serve mockup/mobile-html
+```
+
+Then open `http://localhost:3000/mobile-ridetogether.html`.
+
+The file also opens directly (`file://`) — only the Google Fonts import needs network.
+Everything else is local CSS + inline SVG, with no build step.
+
+Deep links for reviews/screenshots:
+
+```
+mobile-ridetogether.html?screen=home
+mobile-ridetogether.html?screen=map
+mobile-ridetogether.html?screen=lobby
+mobile-ridetogether.html?screen=summary
+```
+
+## Mapbox
+
+Peta grup dan peta ringkasan memakai **Mapbox GL JS v3** jika tersedia public token.
+Tanpa token, aplikasi otomatis memakai peta SVG bawaan dan menampilkan chip
+“Peta demo” — jadi prototipe tetap jalan offline.
+
+Buat `mockup/mobile-html/js/mapbox-config.js` (file ini di-gitignore):
+
+```js
+window.RIDETOGETHER_MAPBOX_TOKEN = 'pk.…';
+```
+
+Atau untuk uji cepat tanpa mengubah file:
+
+```
+http://localhost:8080/mobile-ridetogether.html?screen=map&token=pk.…
+```
+
+Paksa mode demo (SVG) tanpa menyentuh token:
+
+```
+http://localhost:8080/mobile-ridetogether.html?screen=map&map=off
+```
+
+> Uji dari HP lewat IP LAN (`http://10.x.x.x:8080`) hanya berhasil jika token tidak
+> dibatasi URL, atau IP tersebut ditambahkan ke URL restrictions token.
+
+Gunakan **public token** (`pk.…`) dengan scope `styles:tiles`, `styles:read`,
+`fonts:read`, `geocoding`, dan `directions` (untuk pencarian race point dan rute).
+Jangan pernah memakai secret token (`sk.…`) di browser. Batasi token per URL
+(`localhost:8080` dan domain produksi).
+
+## Race points
+
+Create Room mendukung hingga **6 race point** berurutan:
+
+- Cari tempat lewat Mapbox Geocoding (saran lokal dipakai lebih dulu, dan menjadi
+  fallback saat offline/token tanpa scope geocoding).
+- Titik tampil di review sheet, lobby, peta live (marker bernomor + chip titik
+  berikutnya), dan ringkasan.
+- Rute antartitik memakai Mapbox Directions API; jika gagal, garis rute demo tetap
+  dipakai dan marker titik tetap tampil.
+- Urutan mengikuti urutan penambahan; hapus lalu tambah untuk mengubah urutan.
+
+## Screens
+
+| # | Screen | Notes |
+|---|---|---|
+| 01 | Splash | Brand entry |
+| 02 | Onboarding | Three product promises |
+| 03 | Izin lokasi | Permission explained before request |
+| 04 | Home | Greeting, active ride, primary CTA, month summary, recent rides |
+| 05 | Buat room | Short form, up to 6 searchable race points, separation settings, review sheet |
+| 06 | Gabung room | Six-box invite code, paste link, room preview |
+| 07 | Lobby | Invite code, member readiness, equal-member rule, start ride |
+| 08 | Peta grup | Dominant map, live timer, numbered race points, voice dock, rider list, SOS, end ride |
+| 09 | Alert | Critical separation, tracking quality, recovery timeline |
+| 10 | Ringkasan | Route, metrics, GPS-gap disclosure, share |
+| 11 | Grup | Active room, invitations, finished rooms |
+| 12 | Jelajahi | Route discovery (MVP-minimal) |
+| 13 | Riwayat | Monthly summary + ride list |
+| 14 | Profil | Rider, motorcycle, settings entry |
+| 15 | Pengaturan | Alert thresholds, notifications, privacy, emergency contacts |
+
+Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-ride confirmation**.
+
+## Voice (simulated)
+
+- **Voice dock** on the live map: connection dot, participant count, mute, hold-to-talk (PTT), and settings. It sits above the end-ride action; map controls mirror to the left.
+- **Rider sheet** starts collapsed (header + next race point) and expands/collapses from the header, the chevron, or by dragging the handle. The map refits after every resize.
+- **Auto-join** is on by default. Starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
+- **Voice sheet** (dock, lobby card, Profile, or Settings): self mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, and read-only participant status.
+- **Only self controls.** There is no host control, no muting other riders, and no room-wide voice setting.
+- **No real audio.** No `getUserMedia`, WebRTC, microphone access, or recording. Speaking levels, connection states, and participants are simulated.
+- For production, **LiveKit** is the recommended provider (open-source SFU, Android SDK, free cloud tier); Jitsi is the self-hosted alternative. A token service is required and secrets must never ship in the client.
+
+## Product rules honoured
+
+- **Equal members.** No leader / sweep / admin badges anywhere. Room creation does not
+  grant authority; start and end actions are available to every member.
+- **Stale is not live.** Weak-GPS and last-known positions are dashed, carry a status
+  word, and always show the age of the update.
+- **Status is never colour-only.** Every state pairs colour with an icon and/or a label.
+- **Tracking transparency.** A persistent `LIVE` timer is visible during a ride; the
+  permission screen states when sharing starts and stops.
+- **SOS honesty.** The sheet says SOS notifies members and emergency contacts and is not
+  a replacement for emergency services.
+- **Leave without ending.** The end dialog offers "Keluar tanpa mengakhiri touring", so a
+  member can leave while the group keeps riding.
+
+## Files
+
+```
+design/mobile/ridetogether/   tokens, tailwind map, DESIGN.md
+mockup/mobile-html/
+  mobile-ridetogether.html    all screens + interactions
+  css/styles.css              component layer
+  css/ridetogether/           theme-pinned tokens
+  js/map.js                   Mapbox live + summary map, fallback logic
+  js/mapbox-config.js         local token (gitignored)
+```
+
+> Prototype only: timers, rider positions, and voice are simulated. No real location,
+> microphone, audio, push, or backend calls are made. With a token, the live map uses
+> Mapbox tiles, race point search uses Geocoding, and the route uses Directions; without
+> a token the app falls back to the local SVG map and local place suggestions.

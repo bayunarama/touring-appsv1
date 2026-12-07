@@ -1,0 +1,180 @@
+/* ══════════════════════════════════════════════════════════
+   FUSION DESIGN SYSTEM — CSS Custom Properties
+   variable.css
+   Import ini di semua file HTML/CSS project Anda:
+   <link rel="stylesheet" href="variable.css">
+   @import url('variable.css');
+══════════════════════════════════════════════════════════ */
+
+:root {
+
+  /* ──────────────────────────────────────────────────────
+     COLOR — PRIMARY
+  ────────────────────────────────────────────────────── */
+  --primary-base:    #0d5eba;
+  --primary-hover:   #0a4ea8;
+  --primary-active:  #093e86;
+  --primary-light:   #e7eff8;
+  --primary-50:      #f0f7ff;
+
+  /* ──────────────────────────────────────────────────────
+     COLOR — BACKGROUND
+  ────────────────────────────────────────────────────── */
+  --bg-primary:      #ffffff;
+  --bg-secondary:    #f5f7fa;
+  --bg-overlay:      rgba(5, 5, 5, 0.40);
+
+  /* ──────────────────────────────────────────────────────
+     COLOR — BORDER
+  ────────────────────────────────────────────────────── */
+  --border-primary:  #e6e9f0;
+  --border-hover:    #c9cdd8;
+  --border-focus:    #0d5eba;
+
+  /* ──────────────────────────────────────────────────────
+     COLOR — FONT / TEXT
+  ────────────────────────────────────────────────────── */
+  --font-primary:    #050505;
+  --font-secondary:  #5b5d63;
+  --font-placeholder:#7a7c81;
+  --font-disabled:   #b0b2b8;
+  --font-on-accent:  #ffffff;
+
+  /* ──────────────────────────────────────────────────────
+     COLOR — SEMANTIC / STATUS
+  ────────────────────────────────────────────────────── */
+  /* Success */
+  --success-base:    #167c30;
+  --success-hover:   #0f5c23;
+  --success-light:   #e8f2ea;
+  --success-border:  #a5d4af;
+
+  /* Error / Destructive */
+  --error-base:      #d12727;
+  --error-hover:     #aa1f1f;
+  --error-light:     #fae9e9;
+  --error-border:    #f0adad;
+
+  /* Info */
+  --info-base:       #0177ad;
+  --info-hover:      #015f8a;
+  --info-light:      #e6f1f7;
+  --info-border:     #93cce8;
+
+  /* Warning */
+  --warning-base:    #e89f05;
+  --warning-hover:   #c48504;
+  --warning-light:   #fff7e6;
+  --warning-border:  #f6d07a;
+
+  /* ──────────────────────────────────────────────────────
+     COLOR — NEUTRAL SCALE
+  ────────────────────────────────────────────────────── */
+  --neutral-50:      #f9fafb;
+  --neutral-100:     #f3f4f6;
+  --neutral-200:     #e6e9f0;
+  --neutral-300:     #d0d5e0;
+  --neutral-400:     #9b9da3;
+  --neutral-500:     #6b7280;
+  --neutral-600:     #4b5563;
+  --neutral-700:     #374151;
+  --neutral-800:     #1f2937;
+  --neutral-900:     #111827;
+
+  /* ──────────────────────────────────────────────────────
+     TYPOGRAPHY — FONT FAMILY
+  ────────────────────────────────────────────────────── */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* ──────────────────────────────────────────────────────
+     TYPOGRAPHY — FONT SIZE
+  ────────────────────────────────────────────────────── */
+  --text-xs:   12px;  /* badge, hint, caption     */
+  --text-sm:   14px;  /* body default, labels      */
+  --text-base: 16px;  /* card title, modal title   */
+  --text-lg:   18px;  /* large body                */
+  --text-xl:   20px;  /* section heading           */
+  --text-2xl:  24px;  /* page title                */
+  --text-3xl:  30px;  /* display / stat number     */
+  --text-4xl:  36px;  /* hero headline             */
+
+  /* ──────────────────────────────────────────────────────
+     TYPOGRAPHY — FONT WEIGHT
+  ────────────────────────────────────────────────────── */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ──────────────────────────────────────────────────────
+     TYPOGRAPHY — LINE HEIGHT
+  ────────────────────────────────────────────────────── */
+  --lh-tight:  1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed:1.75;
+
+  /* ──────────────────────────────────────────────────────
+     BORDER RADIUS
+  ────────────────────────────────────────────────────── */
+  --r-xs:   4px;    /* category chip / tag           */
+  --r-sm:   6px;    /* status badge                  */
+  --r-md:   8px;    /* button, icon container        */
+  --r-lg:   10px;   /* input field                   */
+  --r-xl:   12px;   /* card, sidebar menu item       */
+  --r-2xl:  16px;   /* modal, large card             */
+  --r-3xl:  20px;   /* extra large card              */
+  --r-full: 9999px; /* avatar, pill badge, toggle    */
+
+  /* ──────────────────────────────────────────────────────
+     SHADOW / ELEVATION
+  ────────────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 1px 0 rgba(0,0,0,.04);
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-md: 0 4px 8px -1px rgba(0,0,0,.08);
+  --shadow-lg: 0 8px 16px 0 rgba(0,0,0,.10);
+  --shadow-xl: 0 8px 36px 0 rgba(0,0,0,.16);
+
+  /* ──────────────────────────────────────────────────────
+     SPACING SCALE
+  ────────────────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ──────────────────────────────────────────────────────
+     LAYOUT / STRUCTURE
+  ────────────────────────────────────────────────────── */
+  --layout-max-width: 1440px;
+  --sidebar-w:        260px;
+  --sidebar-w-collapsed: 92px;
+  --navbar-h:         64px;
+  --page-padding:     24px;
+
+  /* ──────────────────────────────────────────────────────
+     TRANSITION
+  ────────────────────────────────────────────────────── */
+  --trans:       150ms ease;
+  --trans-slow:  300ms ease;
+  --trans-fast:  100ms ease;
+
+  /* ──────────────────────────────────────────────────────
+     Z-INDEX SCALE
+  ────────────────────────────────────────────────────── */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-dropdown:100;
+  --z-sticky:  200;
+  --z-overlay: 300;
+  --z-modal:   400;
+  --z-toast:   500;
+  --z-tooltip: 600;
+}

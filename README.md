@@ -67,3 +67,13 @@ SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is re
 - The rider sheet starts collapsed and can be expanded/collapsed by header, chevron, or
   drag handle. Map zoom controls hide while it is expanded.
 - The Mapbox attribution is shown in the map sheet and summary card.
+
+---
+
+## AI agent tooling (vibe-base boilerplate)
+
+This repo also carries the vibe-base agent setup: `.claude/` (rules, skills, agents, commands, hooks), [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), `.mcp.json`, `nx.json`, `package.json`, `scripts/dev.mjs`, the `apps/` workspace (app code is scaffolded there by the `bootstrap-project` skill) and the `design/web/fusion` theme. See [`AGENTS.md`](AGENTS.md) for the full workflow.
+
+Notes:
+- Mapbox tokens in the skill docs are placeholders (`<YOUR_MAPBOX_PUBLIC_TOKEN>`); use your own token via env/config, never commit it.
+- `bootstrap-project` needs `SCAFFOLD_URL` and `SCAFFOLD_API_KEY` in your environment; the design-token MCP reads `DESIGN_TOKEN_MCP_URL`. Never commit their values.

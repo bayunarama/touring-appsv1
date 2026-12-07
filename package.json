@@ -1,0 +1,17 @@
+{
+  "name": "vibe-base-boilerplate",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:raw": "nx run-many -t serve --projects=backend,web --parallel=2 --outputStyle=stream",
+    "build": "nx run-many -t build --projects=web",
+    "graph": "nx graph",
+    "setup:backend": "python3.10 -m venv apps/backend/.venv && apps/backend/.venv/bin/pip install -r apps/backend/requirements.txt"
+  },
+  "devDependencies": {
+    "nx": "23.0.1"
+  }
+}

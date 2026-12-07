@@ -778,8 +778,8 @@
                     <button class="map-alert" data-go="alerts">
                       <span class="map-alert__icon"><svg class="ic"><use href="#i-warning"/></svg></span>
                       <span class="map-alert__body">
-                        <b>Andra mungkin tertinggal</b>
-                        <small>2,4 km dari grup · 1 menit</small>
+                        <b>Andra tertinggal</b>
+                        <small>· 2,4 km</small>
                       </span>
                       <svg class="ic"><use href="#i-chevron"/></svg>
                     </button>
@@ -2079,6 +2079,7 @@
         const mic = document.getElementById('voiceMic');
 
         if (dock) {
+          dock.classList.toggle('is-live-dock', joined || joining);
           dock.classList.toggle('is-live', isLive);
           dock.classList.toggle('is-muted', joined && openMuted && !voiceState.speaking);
         }

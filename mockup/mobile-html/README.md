@@ -92,7 +92,7 @@ Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-r
 
 ## Voice (simulated)
 
-- **Voice dock** on the live map: a 42 px headset icon when not joined; once joined it shows connection, count, mute, hold-to-talk (PTT), and settings. It sits above the SOS/end-ride stack; all floating controls are on the right.
+- **Voice dock** on the live map: a 42 px rounded-square headset button when not joined; once joined it shows connection, count, mute, hold-to-talk (PTT), and settings in a rounded panel. It sits above the SOS/end-ride stack; all floating controls are on the right.
 - **Rider sheet** starts collapsed (header + next race point) and expands/collapses from the header, the chevron, or by dragging the handle. The map refits after every resize, and the zoom controls hide while it is expanded.
 - **Auto-join** is on by default. Starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
 - **Voice sheet** (dock, lobby card, Profile, or Settings): self mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, and read-only participant status.
@@ -114,8 +114,11 @@ The live map is a **driving view**, not a top-down overview:
   demo route at an assumed 35 km/h — presentation only, not turn-by-turn navigation.
 - All floating controls are right-aligned and grouped: zoom/recenter at the top, then a
   tight bottom cluster (8 px) of headset voice, SOS, and a red checkered-flag end ride.
-  Voice join and end ride are icon-only with `aria-label`/`title`. Zoom controls hide
-  while the rider sheet is expanded.
+  Every action uses the same rounded-square treatment as the layer control (12 px radius,
+  dark glass); no circular action buttons. Voice join and end ride are icon-only with
+  `aria-label`/`title`. Zoom controls hide while the rider sheet is expanded.
+- The separation alert is a single-line 36 px strip (warning icon + “Andra tertinggal ·
+  2,4 km” + chevron), not a large card.
 - Without Mapbox, the fallback SVG map stays top-down; the rest of the UI is unchanged.
 
 ## Product rules honoured

@@ -58,8 +58,9 @@ SDK, free cloud tier); Jitsi is a self-hosted alternative. A token service is re
   and connection signal with no `LIVE` label.
 - A navigation info card shows the next turn distance/direction, destination race point,
   remaining distance, and ETA (demo route math, not turn-by-turn).
-- Bottom-right actions are a tight icon cluster: headset voice, SOS, and a red
-  checkered-flag end ride.
+- Bottom-right actions are a tight 8 px cluster styled like the layer control:
+  rounded-square headset voice, SOS, and a red checkered-flag end ride. No circular
+  action buttons. The separation alert is a slim one-line strip.
 - The rider sheet starts collapsed and can be expanded/collapsed by header, chevron, or
   drag handle. Map zoom controls hide while it is expanded.
 - The Mapbox attribution is shown in the map sheet and summary card.

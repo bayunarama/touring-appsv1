@@ -16,10 +16,33 @@ no real audio.
 | `mockup/mobile-html/css/styles.css` | Prototype component layer |
 | `mockup/mobile-html/css/ridetogether/` | Theme-pinned design tokens |
 | `mockup/mobile-html/js/map.js` | Mapbox live/summary map + fallback |
-| `design/mobile/ridetogether/` | DESIGN.md, variable.css, tailwind.css |
+| `design/web/ridetogether/` | DESIGN.md, variable.css, tailwind.css |
+| `brief/00_OVERVIEW.md` | Stage (MVP), platform (PWA), scope |
 | `brief/RideTogether-design-spec.md` | Product/UI specification |
+| `apps/web/` | PWA — React 18 + TypeScript + Rsbuild + Tailwind v4 ([AI_GUIDE](apps/web/AI_GUIDE.md)) |
+| `apps/backend/` | API — Python 3.10 + FastAPI ([AI_GUIDE](apps/backend/AI_GUIDE.md)) |
 
-## Run
+## Develop the app
+
+One-time setup (Node 20+, Python 3.10):
+
+```bash
+npm install
+npm run setup:backend
+cp apps/web/env/.env.example apps/web/env/.env
+cp apps/backend/.env.example apps/backend/.env
+```
+
+Run web (http://localhost:54729) and API (http://127.0.0.1:39197, Swagger at `/docs`) together:
+
+```bash
+npm run dev
+```
+
+The web dev server proxies `/api/*` to the API. Supabase is not set up yet; the API boots
+without it and `GET /health/get-one` reports `supabase_configured: false`.
+
+## Run the HTML prototype
 
 ```bash
 python3 -m http.server 8080 --directory mockup/mobile-html

@@ -23,7 +23,7 @@ const services = [
     cwd: resolve(root, "apps/backend"),
     env: { ...process.env, LOGURU_LEVEL: "WARNING" },
     readyPattern: /Uvicorn running on/,
-    readyMessage: "Backend ready  http://localhost:39197",
+    readyMessage: "Backend ready  http://127.0.0.1:39197",
   },
   {
     name: "web",
@@ -35,7 +35,7 @@ const services = [
       delete e.NO_COLOR;
       return e;
     })(),
-    readyPattern: /Ready in|- Local:\s+http:\/\/localhost:54729/,
+    readyPattern: /Ready in|ready\s+built in|Local:\s+http:\/\/localhost:54729/,
     readyMessage: "Web ready      http://localhost:54729",
   },
 ];
@@ -57,8 +57,8 @@ const printInfo = () => {
   console.log("");
   console.log("Dev servers");
   console.log("Web      http://localhost:54729");
-  console.log("Backend  http://localhost:39197");
-  console.log("Swagger  http://localhost:39197/docs");
+  console.log("Backend  http://127.0.0.1:39197");
+  console.log("Swagger  http://127.0.0.1:39197/docs");
   console.log("");
   console.log("Starting. Press Ctrl+C to stop.");
   console.log("");
@@ -79,7 +79,7 @@ const handleOutput = (service, chunk) => {
       continue;
     }
 
-    // show all backend output; only filter web to reduce vite noise
+    // show all backend output; only filter web to reduce dev-server noise
     if (service.name === "backend") {
       console.log(`[backend] ${line}`);
     } else if (importantPatterns.some((p) => p.test(line))) {

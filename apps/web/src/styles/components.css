@@ -1,0 +1,13 @@
+/* Perfect-scrollbar rail/thumb themed with the active design tokens. */
+.perfect-scroll-area { position: relative; min-height: 0; }
+
+.ps__rail-y { width: 4px !important; background: transparent !important; right: 2px !important; opacity: 0 !important; transition: opacity 0.2s ease !important; }
+.ps:hover > .ps__rail-y,
+.ps--focus > .ps__rail-y,
+.ps--scrolling-y > .ps__rail-y { opacity: 1 !important; }
+.ps__rail-y:hover,
+.ps__rail-y.ps--clicking { background: var(--color-border) !important; width: 6px !important; opacity: 1 !important; }
+.ps__thumb-y { width: 4px !important; right: 0 !important; background: var(--color-border-strong) !important; transition: width 0.2s ease, background 0.2s ease !important; }
+.ps__thumb-y:hover,
+.ps__rail-y:hover > .ps__thumb-y,
+.ps__rail-y.ps--clicking > .ps__thumb-y { width: 6px !important; background: var(--color-primary) !important; }

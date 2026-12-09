@@ -2,10 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "web-dev",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["--prefix", "apps/web", "vite", "apps/web", "--port", "54730", "--strictPort"],
-      "port": 54730
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--workspace", "web"],
+      "port": 54729
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd apps/backend && exec .venv/bin/python api.py --port 39197"],
+      "port": 39197
     }
   ]
 }

@@ -1,28 +1,35 @@
-# AI Guide — apps/backend (RideTogether API)
+# RideMate API — AI Guide
 
-Python 3.10 + FastAPI. Supabase (Postgres, Auth, Realtime) is the data layer once `supabase-init` has been run.
+## Stack
 
-## Commands (from apps/backend)
-
-| Task | Command |
-|---|---|
-| Create venv + install | `npm run setup:backend` (from repo root) |
-| Run (port 39197, Swagger at /docs) | `.venv/bin/python api.py --port 39197` (add `--reload` while developing) |
-| Tests | `.venv/bin/python -m pytest` |
+- Python 3.12 + FastAPI
+- Supabase REST/RPC with the caller JWT (RLS preserved)
+- LiveKit token signing
+- Web Push (VAPID)
 
 ## Layout
 
-`api.py` (entry, `ROUTER_MODULES`) · `config/base.py` (`settings`) · `router/<feature>.py` · `dto/<feature>.py` · `service/<feature>.py` · `models/` (`BaseResponse`, metadata) · `auth/` (Supabase JWT + `X-Internal-Token`) · `util/helper.py` · `tests/unit/`.
+```
+app/
+  main.py        FastAPI app + CORS
+  auth.py        bearer token -> Supabase user
+  config.py      env settings
+  supabase.py    REST/RPC proxy
+  schemas.py     request models
+  services.py    shared queries
+  routers/       me, rooms, rides, routes, settings, voice, push
+```
 
-## Conventions (from the `fastapi-*` skills)
+## Rules
 
-- Router: `tag` from file name, `router = APIRouter(**router_param_builder(tag))` (JWT required by default; `jwt=False` for public routes), register it in `ROUTER_MODULES`.
-- RPC-style endpoints: `POST /x/add`, `PUT /x/update`, `DELETE /x/delete?id=`, `POST /x/get-all`, `GET /x/get-one?id=`, each gated by `is_include_schema(tag, name)`.
-- Every response is `BaseResponse(data=..., metaData=MetadataSuccess(execution_time=...))`; failures raise `HTTPException(400, detail=BaseResponseFailed(...).dict())`.
-- Config only through `settings.X`; add every new key to `.env.example`. Log with `loguru` only.
+- Do not use a service-role key. Requests must run with the caller JWT.
+- Keep RLS in Supabase as the source of truth.
+- New endpoints go under `/api`.
+- Never commit `.env`, VAPID private key, or LiveKit secret.
 
-## Decisions that override skill examples
+## Commands
 
-- Entry file is `api.py` and the port is **39197** (matches `scripts/dev.mjs`), venv is `.venv/`.
-- Data layer is **Supabase**, not MongoDB/Redis; auth verifies Supabase-issued HS256 tokens against `SUPABASE_JWT_SECRET`.
-- No `/agent-mgmt` router: the brief has no agent workforce.
+```bash
+cd apps/backend
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```

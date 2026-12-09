@@ -1,17 +1,14 @@
 {
-  "name": "vibe-base-boilerplate",
+  "name": "ridemate-monorepo",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "apps/web"
   ],
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "dev:raw": "nx run-many -t serve --projects=backend,web --parallel=2 --outputStyle=stream",
-    "build": "nx run-many -t build --projects=web",
-    "graph": "nx graph",
-    "setup:backend": "python3.10 -m venv apps/backend/.venv && apps/backend/.venv/bin/pip install -r apps/backend/requirements.txt"
-  },
-  "devDependencies": {
-    "nx": "23.0.1"
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "preview:web": "npm --workspace apps/web run preview",
+    "dev:api": "cd apps/backend && .venv/bin/uvicorn app.main:app --reload --port 8000",
+    "setup:api": "cd apps/backend && python3.12 -m venv .venv && .venv/bin/pip install -e ."
   }
 }

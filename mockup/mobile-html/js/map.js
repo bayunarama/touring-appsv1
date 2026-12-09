@@ -64,10 +64,14 @@
   let racePoints = DEFAULT_RACE_POINTS.slice();
   let activeRoute = ROUTE;
   let livePointMarkers = [];
+  let riderMarkers = {};
   let summaryPointMarkers = [];
   let summaryStartMarker = null;
   let summaryEndMarker = null;
   let routeSeq = 0;
+  let routeOrigin = null;
+  let routeAt = 0;
+  let longRoute = false;
 
   function hasMapbox() {
     return !FORCE_FALLBACK && Boolean(window.mapboxgl && TOKEN);
@@ -100,7 +104,7 @@
       source: 'rt-route',
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
-        'line-color': '#FF6B2C',
+        'line-color': '#EF4444',
         'line-width': glow,
         'line-opacity': 0.16,
         'line-blur': 6
@@ -113,7 +117,7 @@
       source: 'rt-route',
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
-        'line-color': '#FF6B2C',
+        'line-color': '#EF4444',
         'line-width': width,
         'line-opacity': 0.95
       }
@@ -178,6 +182,14 @@
 
   function setRouteData(coords) {
     activeRoute = coords;
+    const span = distanceMeters(activeRoute[0], activeRoute[activeRoute.length - 1]);
+    longRoute = span > 3000;
+    if (liveReady && liveMap && longRoute) {
+      liveMap.fitBounds(routeBounds(), {
+        padding: { top: 190, bottom: 120, left: 60, right: 60 },
+        duration: 700
+      });
+    }
     [liveMap, summaryMap].forEach(function (map) {
       if (!map || !map.getSource) return;
       const source = map.getSource('rt-route');
@@ -197,7 +209,7 @@
 
   function fitSummary() {
     if (!summaryMap || !summaryReady) return;
-    summaryMap.fitBounds(routeBounds(), { padding: 34, duration: 0 });
+    summaryMap.fitBounds(routeBounds(), { padding: { top: 44, bottom: 108, left: 40, right: 40 }, duration: 0 });
   }
 
   async function updateRoute() {
@@ -205,7 +217,10 @@
     const points = racePoints.filter(function (p) { return p.coord; });
     if (!points.length) { setRouteData(ROUTE); return; }
 
-    const coords = [ROUTE[0]];
+    const origin = RIDERS.bagus.coord;
+    routeOrigin = origin;
+    routeAt = Date.now();
+    const coords = [origin];
     points.forEach(function (point) {
       const last = coords[coords.length - 1];
       if (distanceMeters(last, point.coord) > 40) coords.push(point.coord);
@@ -427,7 +442,11 @@
     const destName = document.getElementById('navDestName');
     const destDistance = document.getElementById('navDestDistance');
     const eta = document.getElementById('navEta');
-    if (destName) destName.textContent = target.name;
+    if (destName) {
+      // Long POI names do not fit the compact nav row; the rider sheet still shows them.
+      destName.textContent = target.name;
+      destName.hidden = String(target.name || '').length > 14;
+    }
     if (destDistance) destDistance.textContent = formatMeters(direct);
     if (eta) eta.textContent = String(Math.max(1, Math.round(direct / 1000 / 35 * 60)));
 
@@ -447,12 +466,66 @@
   function driveView(animate) {
     if (!liveMap) return false;
     liveMap.easeTo({
-      center: [107.62532, -6.82662],
+      center: RIDERS.bagus.coord,
       zoom: 15.8,
       pitch: 52,
       bearing: 18,
       duration: animate ? 900 : 0,
       essential: true
+    });
+    return true;
+  }
+
+  function setSelfPosition(coord) {
+    if (!coord || !isFinite(coord[0]) || !isFinite(coord[1])) return false;
+    RIDERS.bagus.coord = coord;
+    const marker = riderMarkers.bagus;
+    if (marker) marker.setLngLat(coord);
+    if (liveMap && liveMap.isStyleLoaded() && !longRoute) {
+      liveMap.easeTo({ center: coord, duration: 700, essential: true });
+    }
+    updateNavCard();
+    syncNextPoint();
+    if (!routeOrigin || distanceMeters(routeOrigin, coord) > 200 || Date.now() - routeAt > 60000) {
+      updateRoute();
+    }
+    return true;
+  }
+
+  function clearSimulatedRiders() {
+    ['rizky', 'yudha', 'dika', 'andra'].forEach(function (key) {
+      if (riderMarkers[key]) riderMarkers[key].remove();
+      delete riderMarkers[key];
+      delete RIDERS[key];
+    });
+  }
+
+  function setLiveRiders(list, replaceSimulated) {
+    if (replaceSimulated) clearSimulatedRiders();
+    if (!liveMap || !liveReady) return false;
+    (list || []).forEach(function (rider) {
+      if (!rider || !rider.key || !rider.coord) return;
+      const key = String(rider.key);
+      if (key === 'bagus') return;
+      if (!RIDERS[key]) {
+        RIDERS[key] = {
+          coord: rider.coord,
+          initial: String(rider.name || 'R').trim().charAt(0).toUpperCase() || 'R',
+          label: rider.name || 'Rider',
+          cls: '',
+          aria: (rider.name || 'Rider') + ', posisi live'
+        };
+        riderMarkers[key] = new mapboxgl.Marker({ element: riderElement(key, RIDERS[key]), anchor: 'center' })
+          .setLngLat(rider.coord)
+          .addTo(liveMap);
+      } else {
+        RIDERS[key].coord = rider.coord;
+        if (rider.name) {
+          RIDERS[key].label = rider.name;
+          RIDERS[key].aria = rider.name + ', posisi live';
+        }
+        if (riderMarkers[key]) riderMarkers[key].setLngLat(rider.coord);
+      }
     });
     return true;
   }
@@ -509,7 +582,7 @@
       addLiveRacePoints();
 
       Object.keys(RIDERS).forEach(function (key) {
-        new mapboxgl.Marker({ element: riderElement(key, RIDERS[key]), anchor: 'center' })
+        riderMarkers[key] = new mapboxgl.Marker({ element: riderElement(key, RIDERS[key]), anchor: 'center' })
           .setLngLat(RIDERS[key].coord)
           .addTo(liveMap);
       });
@@ -556,7 +629,7 @@
       container: container,
       style: DARK_STYLE,
       bounds: routeBounds(),
-      fitBoundsOptions: { padding: 34 },
+      fitBoundsOptions: { padding: { top: 44, bottom: 108, left: 40, right: 40 } },
       interactive: false,
       attributionControl: false,
       logoPosition: 'bottom-left'
@@ -566,7 +639,7 @@
       summaryMap.resize();
       hidePoiLayers(summaryMap);
       tuneStyle(summaryMap);
-      addRoute(summaryMap, { width: 3.4, glow: 12 });
+      addRoute(summaryMap, { width: 4, glow: 14 });
       addSummaryRacePoints();
 
       const start = document.createElement('span');
@@ -638,6 +711,8 @@
     refresh: refresh,
     toggleLayer: toggleLayer,
     setRacePoints: setRacePoints,
+    setSelfPosition: setSelfPosition,
+    setLiveRiders: setLiveRiders,
     focusRacePoint: focusRacePoint,
     hasMapbox: hasMapbox,
     get map() { return liveMap; },

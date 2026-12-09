@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RideTogether — Prototipe Aplikasi Touring</title>
+  <title>RideMate — Prototipe Aplikasi Touring</title>
+  <link rel="icon" type="image/png" href="assets/ridemate-logo.png" />
 
   <!-- ⛔ theme-pinned design tokens -->
   <link rel="stylesheet" href="css/ridetogether/variable.css" />
   <!-- Mapbox base styles must load before the app layer so tokens win -->
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.11.0/mapbox-gl.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <meta name="theme-color" content="#0B0D10" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
 
@@ -31,6 +34,7 @@
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
       <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
@@ -67,7 +71,14 @@
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13h10l1-13"/></symbol>
       <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
       <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 5v5h-5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
       <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.7 3.3M6.3 7.8A16 16 0 0 0 3 12s4 6 9 6a9.6 9.6 0 0 0 4.2-1"/></symbol>
+      <symbol id="i-google" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M21.6 12.227c0-.709-.064-1.39-.182-2.045H12v3.868h5.382a4.6 4.6 0 0 1-1.996 3.018v2.51h3.232c1.891-1.741 2.982-4.305 2.982-7.351Z"/>
+        <path fill="#34A853" d="M12 22c2.7 0 4.964-.895 6.618-2.423l-3.232-2.509c-.895.6-2.04.955-3.386.955-2.605 0-4.81-1.76-5.595-4.123H3.064v2.59A9.996 9.996 0 0 0 12 22Z"/>
+        <path fill="#FBBC05" d="M6.405 13.9a6.005 6.005 0 0 1 0-3.8V7.51H3.064a10.005 10.005 0 0 0 0 8.98l3.341-2.59Z"/>
+        <path fill="#EA4335" d="M12 5.977c1.468 0 2.786.505 3.823 1.496l2.868-2.868C16.96 2.99 14.695 2 12 2a9.996 9.996 0 0 0-8.936 5.51l3.341 2.59C7.19 7.737 9.395 5.977 12 5.977Z"/>
+      </symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></symbol>
       <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
@@ -84,33 +95,32 @@
     <!-- review rail -->
     <aside class="rail" aria-label="Daftar layar prototipe">
       <div class="rail__brand">
-        <span class="brandmark"><svg viewBox="0 0 44 44"><use href="#i-brand"/></svg></span>
-        <div>
-          <b>RideTogether</b>
-          <span>Prototipe · MVP v1.0</span>
-        </div>
+        <img class="rail__logo" src="assets/ridemate-logo.png" alt="RideMate" width="1536" height="1024" />
+        <span>Prototipe · MVP v1.0</span>
       </div>
 
       <div class="rail__group">Mulai</div>
       <button class="rail__item" data-go="splash"><span class="rail__num">01</span>Splash</button>
-      <button class="rail__item" data-go="onboarding"><span class="rail__num">02</span>Onboarding</button>
-      <button class="rail__item" data-go="permissions"><span class="rail__num">03</span>Izin lokasi</button>
+      <button class="rail__item" data-go="auth"><span class="rail__num">02</span>Masuk</button>
+      <button class="rail__item" data-go="register"><span class="rail__num">03</span>Daftar</button>
+      <button class="rail__item" data-go="onboarding"><span class="rail__num">04</span>Onboarding</button>
+      <button class="rail__item" data-go="permissions"><span class="rail__num">05</span>Izin lokasi</button>
 
       <div class="rail__group">Touring</div>
-      <button class="rail__item" data-go="home"><span class="rail__num">04</span>Home</button>
-      <button class="rail__item" data-go="create-room"><span class="rail__num">05</span>Buat room</button>
-      <button class="rail__item" data-go="join-room"><span class="rail__num">06</span>Gabung room</button>
-      <button class="rail__item" data-go="lobby"><span class="rail__num">07</span>Lobby</button>
-      <button class="rail__item" data-go="map"><span class="rail__num">08</span>Peta grup</button>
-      <button class="rail__item" data-go="alerts"><span class="rail__num">09</span>Alert</button>
-      <button class="rail__item" data-go="summary"><span class="rail__num">10</span>Ringkasan</button>
+      <button class="rail__item" data-go="home"><span class="rail__num">06</span>Home</button>
+      <button class="rail__item" data-go="create-room"><span class="rail__num">07</span>Buat room</button>
+      <button class="rail__item" data-go="join-room"><span class="rail__num">08</span>Gabung room</button>
+      <button class="rail__item" data-go="lobby"><span class="rail__num">09</span>Lobby</button>
+      <button class="rail__item" data-go="map"><span class="rail__num">10</span>Peta grup</button>
+      <button class="rail__item" data-go="alerts"><span class="rail__num">11</span>Alert</button>
+      <button class="rail__item" data-go="summary"><span class="rail__num">12</span>Ringkasan</button>
 
       <div class="rail__group">Lainnya</div>
-      <button class="rail__item" data-go="groups"><span class="rail__num">11</span>Grup</button>
-      <button class="rail__item" data-go="explore"><span class="rail__num">12</span>Jelajahi</button>
-      <button class="rail__item" data-go="history"><span class="rail__num">13</span>Riwayat</button>
-      <button class="rail__item" data-go="profile"><span class="rail__num">14</span>Profil</button>
-      <button class="rail__item" data-go="settings"><span class="rail__num">15</span>Pengaturan</button>
+      <button class="rail__item" data-go="groups"><span class="rail__num">13</span>Grup</button>
+      <button class="rail__item" data-go="explore"><span class="rail__num">14</span>Jelajahi</button>
+      <button class="rail__item" data-go="history"><span class="rail__num">15</span>Riwayat</button>
+      <button class="rail__item" data-go="profile"><span class="rail__num">16</span>Profil</button>
+      <button class="rail__item" data-go="settings"><span class="rail__num">17</span>Pengaturan</button>
 
       <div class="rail__note">
         <b>Catatan</b><br />
@@ -146,15 +156,131 @@
                 <div class="splash">
                   <div class="splash__glow"></div>
                   <div class="splash__top">
-                    <span class="brandmark brandmark--xl"><svg viewBox="0 0 44 44"><use href="#i-brand"/></svg></span>
-                    <p class="splash__wordmark">RideTogether</p>
-                    <p class="splash__tagline">Tetap satu grup, di jalan mana pun. Dibuat untuk komunitas motor yang touring bareng.</p>
+                    <img class="splash__logo" src="assets/ridemate-logo.png" alt="RideMate" width="1536" height="1024" />
+                    <p class="splash__tagline">Tetap satu grup, di jalan mana pun</p>
                   </div>
                   <div class="splash__foot">
-                    <button class="btn btn--primary" data-go="onboarding">Mulai</button>
-                    <button class="btn btn--ghost" data-go="home">Saya sudah punya akun</button>
-                    <p class="caption" style="text-align:center;margin-top:6px">Lokasi hanya dibagikan selama touring aktif.</p>
+                    <button class="btn btn--primary" data-go="register">Buat akun</button>
+                    <button class="btn btn--ghost" data-go="auth">Masuk</button>
+                    <p class="caption" style="text-align:center;margin-top:6px">Lokasi hanya dibagikan selama touring aktif</p>
                   </div>
+                </div>
+              </section>
+
+              <!-- ============================================================
+                   AUTH — MASUK
+                   ============================================================ -->
+              <section class="screen screen--auth" data-screen="auth" data-title="Masuk">
+                <div class="screen__body auth">
+                  <div class="auth__brand auth__brand--row">
+                    <img class="auth__mark" src="assets/ridemate-mark.png" alt="" width="766" height="395" />
+                    <img class="auth__word" src="assets/ridemate-word.png" alt="RideMate" width="1219" height="182" />
+                  </div>
+
+                  <div class="auth__head">
+                    <h1>Masuk</h1>
+                    <p>Lanjutkan ke grup touringmu</p>
+                  </div>
+
+                  <button class="btn btn--google" type="button" data-action="google-auth">
+                    <svg class="ic"><use href="#i-google"/></svg>
+                    Lanjutkan dengan Google
+                  </button>
+
+                  <div class="auth__divider"><span>atau pakai username</span></div>
+
+                  <form class="form-stack" id="loginForm" novalidate>
+                    <div class="field">
+                      <label class="field__label" for="loginUser">Username</label>
+                      <div class="input-wrap">
+                        <svg class="ic"><use href="#i-user"/></svg>
+                        <input class="input" id="loginUser" name="username" autocomplete="username" placeholder="baguspratama" maxlength="24" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="loginPass">Password</label>
+                      <div class="input-wrap input-wrap--pass">
+                        <svg class="ic"><use href="#i-lock"/></svg>
+                        <input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" maxlength="64" />
+                        <button class="input-eye" type="button" data-action="toggle-pass" data-target="loginPass" aria-label="Tampilkan password">
+                          <svg class="ic"><use href="#i-eye"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <p class="auth__error" id="loginError" role="alert" hidden></p>
+                    <button class="btn btn--primary" type="submit" id="loginSubmit">Masuk</button>
+                  </form>
+
+                  <div class="auth__links">
+                    <button type="button" class="link-quiet" data-sheet="resetSheet">Lupa password?</button>
+                  </div>
+
+                  <p class="auth__alt">Belum punya akun? <button type="button" class="link-accent" data-go="register">Daftar</button></p>
+                  <p class="caption auth__note">Prototipe · autentikasi disimulasikan</p>
+                </div>
+              </section>
+
+              <!-- ============================================================
+                   AUTH — DAFTAR
+                   ============================================================ -->
+              <section class="screen screen--auth" data-screen="register" data-title="Daftar">
+                <div class="screen__body auth">
+                  <div class="auth__back">
+                    <button class="icon-btn" data-go="auth" aria-label="Kembali"><svg class="ic ic-20"><use href="#i-back"/></svg></button>
+                  </div>
+
+                  <div class="auth__brand">
+                    <img class="auth__logo auth__logo--sm" src="assets/ridemate-logo.png" alt="RideMate" width="1536" height="1024" />
+                  </div>
+
+                  <div class="auth__head">
+                    <h1>Buat akun</h1>
+                    <p>Satu akun untuk semua touring</p>
+                  </div>
+
+                  <button class="btn btn--google" type="button" data-action="google-auth">
+                    <svg class="ic"><use href="#i-google"/></svg>
+                    Daftar dengan Google
+                  </button>
+
+                  <div class="auth__divider"><span>atau isi data</span></div>
+
+                  <form class="form-stack" id="registerForm" novalidate>
+                    <div class="field">
+                      <label class="field__label" for="regName">Nama lengkap</label>
+                      <input class="input" id="regName" name="name" autocomplete="name" placeholder="Bagus Pratama" maxlength="48" />
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="regUser">Username <span class="opt">huruf, angka, garis bawah</span></label>
+                      <div class="input-wrap">
+                        <svg class="ic"><use href="#i-user"/></svg>
+                        <input class="input" id="regUser" name="username" autocomplete="username" placeholder="baguspratama" maxlength="24" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="regEmail">Email</label>
+                      <div class="input-wrap">
+                        <svg class="ic"><use href="#i-mail"/></svg>
+                        <input class="input" id="regEmail" name="email" type="email" autocomplete="email" placeholder="kamu@email.com" maxlength="80" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="regPass">Password</label>
+                      <div class="input-wrap input-wrap--pass">
+                        <svg class="ic"><use href="#i-lock"/></svg>
+                        <input class="input" id="regPass" name="password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" maxlength="64" />
+                        <button class="input-eye" type="button" data-action="toggle-pass" data-target="regPass" aria-label="Tampilkan password">
+                          <svg class="ic"><use href="#i-eye"/></svg>
+                        </button>
+                      </div>
+                      <p class="field__hint">Gunakan minimal 6 karakter</p>
+                    </div>
+                    <p class="auth__error" id="registerError" role="alert" hidden></p>
+                    <button class="btn btn--primary" type="submit" id="registerSubmit">Daftar</button>
+                  </form>
+
+                  <p class="auth__alt">Sudah punya akun? <button type="button" class="link-accent" data-go="auth">Masuk</button></p>
+                  <p class="caption auth__note">Dengan mendaftar kamu setuju aturan grup dan kebijakan privasi</p>
                 </div>
               </section>
 
@@ -164,25 +290,55 @@
               <section class="screen" data-screen="onboarding" data-title="Onboarding">
                 <div class="screen__body">
                   <div class="onboard-top">
-                    <span class="brandmark" style="width:40px;height:40px"><svg viewBox="0 0 44 44"><use href="#i-brand"/></svg></span>
+                    <img class="onboard-logo" src="assets/ridemate-logo.png" alt="RideMate" width="1536" height="1024" />
                   </div>
                   <div class="onboard-hero">
-                    <h1>Touring bareng, tanpa ada yang <em>tertinggal.</em></h1>
-                    <p>RideTogether menjaga grup tetap terlihat satu sama lain selama perjalanan.</p>
+                    <h1>Touring bareng, tanpa ada yang <em>tertinggal</em></h1>
+                    <p>RideMate menjaga grup tetap terlihat satu sama lain selama perjalanan</p>
                   </div>
                   <div class="value-list">
                     <div class="value">
                       <span class="value__icon"><svg class="ic"><use href="#i-users"/></svg></span>
-                      <div><b>Stay together</b><small>Lihat posisi semua rider dalam satu peta grup.</small></div>
+                      <div><b>Tetap satu grup</b><small>Lihat posisi semua rider dalam satu peta grup</small></div>
                     </div>
                     <div class="value">
                       <span class="value__icon"><svg class="ic"><use href="#i-link"/></svg></span>
-                      <div><b>Stay connected</b><small>Buat room, bagikan kode, mulai berangkat bersama.</small></div>
+                      <div><b>Tetap terhubung</b><small>Buat room, bagikan kode, mulai berangkat bersama</small></div>
                     </div>
                     <div class="value">
                       <span class="value__icon"><svg class="ic"><use href="#i-warning"/></svg></span>
-                      <div><b>Stay aware</b><small>Dapat info saat ada rider yang mulai tertinggal.</small></div>
+                      <div><b>Tetap waspada</b><small>Dapat info saat ada rider yang mulai tertinggal</small></div>
                     </div>
+                  </div>
+
+                  <div class="onboard-map" role="img" aria-label="Peta grup dengan lima rider">
+                    <svg viewBox="0 0 350 148" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                      <rect width="350" height="148" fill="#0c1015"/>
+                      <g stroke="#161d26" stroke-width="3" stroke-linecap="round">
+                        <path d="M-10 34 L360 12"/><path d="M-10 96 L360 72"/><path d="M-10 132 L360 116"/>
+                        <path d="M70 -10 L84 160"/><path d="M210 -10 L222 160"/><path d="M300 -10 L314 160"/>
+                      </g>
+                      <g stroke="#1d252f" stroke-width="8" stroke-linecap="round" fill="none">
+                        <path d="M-20 61 C 70 78, 140 50, 210 64 S 310 92, 370 70"/>
+                        <path d="M128 -10 C 132 58, 182 86, 196 160"/>
+                      </g>
+                      <g fill="#10151c">
+                        <rect x="24" y="78" width="42" height="26" rx="3"/>
+                        <rect x="160" y="24" width="34" height="24" rx="3"/>
+                        <rect x="242" y="96" width="40" height="26" rx="3"/>
+                      </g>
+                      <path d="M34 138 C 66 120 78 92 106 84 S 152 88 172 68 S 214 32 242 30 S 292 40 318 22"
+                            stroke="#EF4444" stroke-width="12" fill="none" opacity=".14" stroke-linecap="round"/>
+                      <path d="M34 138 C 66 120 78 92 106 84 S 152 88 172 68 S 214 32 242 30 S 292 40 318 22"
+                            stroke="#EF4444" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      <circle cx="34" cy="138" r="3.5" fill="#EF4444" stroke="#0c1015" stroke-width="2"/>
+                      <circle cx="318" cy="22" r="4" fill="#EF4444" stroke="#0c1015" stroke-width="2"/>
+                      <circle cx="106" cy="84" r="7" fill="#202630" stroke="#3A424E" stroke-width="1.5"/>
+                      <circle cx="172" cy="68" r="7" fill="#202630" stroke="#3A424E" stroke-width="1.5"/>
+                      <circle cx="242" cy="30" r="7" fill="#EF4444" stroke="#0c1015" stroke-width="2"/>
+                      <circle cx="292" cy="41" r="6" fill="#202630" stroke="#3A424E" stroke-width="1.5"/>
+                    </svg>
+                    <span class="onboard-map__chip"><span class="dot dot--accent dot--live"></span>Peta grup · 5 rider</span>
                   </div>
                 </div>
                 <div class="footer-dock">
@@ -202,36 +358,36 @@
                 <div class="screen__body">
                   <div class="perm-art" aria-hidden="true">
                     <svg viewBox="0 0 300 250">
-                      <circle cx="150" cy="118" r="104" fill="none" stroke="rgba(255,107,44,0.08)"/>
-                      <circle cx="150" cy="118" r="72" fill="none" stroke="rgba(255,107,44,0.14)" stroke-dasharray="4 7"/>
-                      <circle cx="150" cy="118" r="40" fill="rgba(255,107,44,0.10)" stroke="rgba(255,107,44,0.35)"/>
+                      <circle cx="150" cy="118" r="104" fill="none" stroke="rgba(239,68,68,0.08)"/>
+                      <circle cx="150" cy="118" r="72" fill="none" stroke="rgba(239,68,68,0.14)" stroke-dasharray="4 7"/>
+                      <circle cx="150" cy="118" r="40" fill="rgba(239,68,68,0.10)" stroke="rgba(239,68,68,0.35)"/>
                       <circle cx="60" cy="170" r="4" fill="#2A313B"/>
                       <circle cx="238" cy="74" r="4" fill="#2A313B"/>
                       <circle cx="222" cy="190" r="3" fill="#2A313B"/>
-                      <path d="M150 92c-14 0-25 11-25 25 0 18 25 41 25 41s25-23 25-41c0-14-11-25-25-25Z" fill="#FF6B2C"/>
-                      <circle cx="150" cy="117" r="9" fill="#1A0B03"/>
-                      <circle cx="150" cy="118" r="56" fill="none" stroke="rgba(255,107,44,0.22)" stroke-dasharray="2 6"/>
+                      <path d="M150 92c-14 0-25 11-25 25 0 18 25 41 25 41s25-23 25-41c0-14-11-25-25-25Z" fill="#EF4444"/>
+                      <circle cx="150" cy="117" r="9" fill="#170406"/>
+                      <circle cx="150" cy="118" r="56" fill="none" stroke="rgba(239,68,68,0.22)" stroke-dasharray="2 6"/>
                     </svg>
                   </div>
-                  <h1 class="h1" style="font-size:26px;line-height:31px;letter-spacing:-0.035em">Izinkan lokasi saat touring</h1>
-                  <p class="sub" style="margin-top:8px;font-size:13.5px;line-height:20px">Tanpa lokasi, grup tidak bisa melihat posisimu di peta. Kamu tetap bisa bergabung tanpa berbagi lokasi.</p>
+                  <h1 class="h1" style="font-size:24px;line-height:30px;letter-spacing:-0.025em">Izinkan lokasi saat touring</h1>
+                  <p class="sub" style="margin-top:8px;font-size:14px;line-height:20px">Tanpa lokasi, grup tidak bisa melihat posisimu di peta. Kamu tetap bisa bergabung tanpa berbagi lokasi.</p>
                   <div class="perm-bullets">
                     <div class="perm-bullet">
                       <span class="perm-bullet__icon"><svg class="ic"><use href="#i-users"/></svg></span>
-                      <div><b>Hanya anggota room</b><small>Posisimu hanya terlihat oleh rider di room yang sama.</small></div>
+                      <div><b>Hanya anggota room</b><small>Posisimu hanya terlihat oleh rider di room yang sama</small></div>
                     </div>
                     <div class="perm-bullet">
                       <span class="perm-bullet__icon"><svg class="ic"><use href="#i-stop"/></svg></span>
-                      <div><b>Berhenti otomatis</b><small>Berbagi lokasi berhenti saat touring berakhir atau kamu keluar.</small></div>
+                      <div><b>Berhenti otomatis</b><small>Berbagi lokasi berhenti saat touring berakhir atau kamu keluar</small></div>
                     </div>
                     <div class="perm-bullet">
                       <span class="perm-bullet__icon"><svg class="ic"><use href="#i-battery"/></svg></span>
-                      <div><b>Tetap hemat baterai</b><small>Update lokasi diatur berdasarkan gerak, akurasi, dan jaringan.</small></div>
+                      <div><b>Tetap hemat baterai</b><small>Update lokasi diatur berdasarkan gerak, akurasi, dan jaringan</small></div>
                     </div>
                   </div>
                   <div class="notice notice--accent" style="margin-top:20px">
                     <svg class="ic"><use href="#i-shield"/></svg>
-                    <div>Kami tidak melacak lokasi di luar sesi touring. Riwayat rute bisa dihapus kapan saja.</div>
+                    <div>Kami tidak melacak lokasi di luar sesi touring · riwayat rute bisa dihapus kapan saja</div>
                   </div>
                 </div>
                 <div class="footer-dock">
@@ -248,20 +404,20 @@
                   <header class="home-head">
                     <div>
                       <p class="home-head__date">Senin, 7 Desember · Bandung</p>
-                      <h1>Halo, Bagus</h1>
+                      <h1>Touring hari ini</h1>
                     </div>
                     <div class="home-head__actions">
                       <button class="icon-btn" data-toast="Belum ada notifikasi baru" aria-label="Notifikasi" style="position:relative">
                         <svg class="ic ic-20"><use href="#i-bell"/></svg>
                         <span class="dot dot--accent" style="position:absolute;top:12px;right:12px;box-shadow:0 0 0 2px var(--bg)"></span>
                       </button>
-                      <button class="avatar avatar--sm avatar--self" data-go="profile" aria-label="Profil Bagus">B</button>
+                      <button class="avatar avatar--sm avatar--self" data-self-avatar data-go="profile" aria-label="Profil">B</button>
                     </div>
                   </header>
 
                   <div class="perm-banner" id="permBanner">
                     <svg class="ic"><use href="#i-warning"/></svg>
-                    <div class="perm-banner__body"><b>Lokasi belum aktif</b>Aktifkan agar grup bisa melihat posisimu.</div>
+                    <div class="perm-banner__body"><b>Lokasi belum aktif</b>Aktifkan agar grup bisa melihat posisimu</div>
                     <button data-go="permissions">Aktifkan</button>
                   </div>
 
@@ -285,16 +441,16 @@
 
                   <button class="cta-ride" id="ctaRide" data-go="create-room" style="margin-top:16px">
                     <span class="cta-ride__watermark">
-                      <svg viewBox="0 0 120 120" fill="none" stroke="#1A0B03" stroke-width="7" stroke-linecap="round">
+                      <svg viewBox="0 0 120 120" fill="none" stroke="#170406" stroke-width="7" stroke-linecap="round">
                         <path d="M18 96c26 0 16-30 36-38s14-24 34-28"/>
-                        <circle cx="18" cy="96" r="7" fill="#1A0B03" stroke="none"/>
-                        <circle cx="88" cy="30" r="7" fill="#1A0B03" stroke="none"/>
+                        <circle cx="18" cy="96" r="7" fill="#170406" stroke="none"/>
+                        <circle cx="88" cy="30" r="7" fill="#170406" stroke="none"/>
                       </svg>
                     </span>
                     <span class="cta-ride__go"><svg class="ic ic-20"><use href="#i-arrow-up-right"/></svg></span>
                     <span class="cta-ride__kicker"><svg class="ic"><use href="#i-route"/></svg>Touring baru</span>
                     <span class="cta-ride__title" id="ctaTitle">Mulai touring</span>
-                    <span class="cta-ride__sub" id="ctaSub">Buat room, undang grup, berangkat bareng.</span>
+                    <span class="cta-ride__sub" id="ctaSub">Buat room, undang grup, berangkat bareng</span>
                   </button>
 
                   <div class="quick-actions">
@@ -317,15 +473,15 @@
                       <div class="stats">
                         <div class="stat">
                           <p class="stat__label">Touring</p>
-                          <p class="stat__value">4<small>kali</small></p>
+                          <p class="stat__value" id="homeTourCount">4<small>kali</small></p>
                         </div>
                         <div class="stat">
                           <p class="stat__label">Jarak</p>
-                          <p class="stat__value">214<small>km</small></p>
+                          <p class="stat__value" id="homeDistance">214<small>km</small></p>
                         </div>
                         <div class="stat">
                           <p class="stat__label">Waktu</p>
-                          <p class="stat__value">7<small>j</small> 40<small>m</small></p>
+                          <p class="stat__value" id="homeDuration">7<small>j</small> 40<small>m</small></p>
                         </div>
                       </div>
                     </div>
@@ -336,9 +492,9 @@
                       <h2>Touring terakhir</h2>
                       <button data-go="history">Semua</button>
                     </div>
-                    <button class="ride-card" data-go="summary">
+                    <div id="homeRecentStatic">                    <button class="ride-card" data-go="summary">
                       <span class="thumb">
-                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 44h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#FF6B2C"/><circle cx="45" cy="14" r="2.4" fill="#FF6B2C"/></svg>
+                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 44h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#EF4444"/><circle cx="45" cy="14" r="2.4" fill="#EF4444"/></svg>
                       </span>
                       <span class="ride-card__body">
                         <b>Dago Night Ride</b>
@@ -348,14 +504,15 @@
                     </button>
                     <button class="ride-card" data-go="summary">
                       <span class="thumb">
-                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M6 10h16a7 7 0 0 1 0 14H18a6 6 0 0 0 0 12h22" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M6 40c10 0 4-12 14-15s8-9 14-11 7-6 12-7" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="40" r="2.4" fill="#FF6B2C"/><circle cx="46" cy="7" r="2.4" fill="#FF6B2C"/></svg>
+                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M6 10h16a7 7 0 0 1 0 14H18a6 6 0 0 0 0 12h22" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M6 40c10 0 4-12 14-15s8-9 14-11 7-6 12-7" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="40" r="2.4" fill="#EF4444"/><circle cx="46" cy="7" r="2.4" fill="#EF4444"/></svg>
                       </span>
                       <span class="ride-card__body">
                         <b>Ciwidey Selatan</b>
                         <small>24 Nov · 7 rider · grup</small>
                       </span>
                       <span class="ride-card__right"><b>92,1 km</b><small>3j 05m</small></span>
-                    </button>
+                    </button></div>
+                    <div id="homeRecentDynamic" hidden></div>
                   </div>
                 </div>
               </section>
@@ -368,7 +525,7 @@
                   <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic ic-20"><use href="#i-back"/></svg></button>
                   <div class="app-header__title">
                     <h1>Buat room</h1>
-                    <p>Atur sebentar, lalu undang grup.</p>
+                    <p>Atur sebentar, lalu undang grup</p>
                   </div>
                 </header>
                 <div class="screen__body">
@@ -384,7 +541,7 @@
                       <button class="race-add" type="button" data-action="add-point">
                         <svg class="ic"><use href="#i-plus"/></svg>Tambah race point
                       </button>
-                      <p class="field__hint">Titik mengikuti urutan penambahan. Maksimal 6 titik.</p>
+                      <p class="field__hint">Titik mengikuti urutan penambahan · maksimal 6 titik</p>
                     </div>
 
                     <div class="field">
@@ -393,7 +550,7 @@
                         <button aria-pressed="true" data-segment><svg class="ic"><use href="#i-lock"/></svg>Privat</button>
                         <button aria-pressed="false" data-segment disabled title="Belum tersedia di MVP">Komunitas</button>
                       </div>
-                      <p class="field__hint">Room privat hanya bisa masuk lewat kode undangan.</p>
+                      <p class="field__hint">Room privat hanya bisa masuk lewat kode undangan</p>
                     </div>
 
                     <div class="form-row">
@@ -425,7 +582,7 @@
                           </div>
                           <input type="range" id="distanceRange" min="0.5" max="5" step="0.5" value="2" aria-label="Jarak deteksi rider tertinggal" />
                           <div class="slider-scale"><span>500 m</span><span>5 km</span></div>
-                          <p class="field__hint" style="margin-top:6px">Diukur dari titik tengah grup, bukan dari satu orang.</p>
+                          <p class="field__hint" style="margin-top:6px">Diukur dari titik tengah grup, bukan dari satu orang</p>
                         </div>
                         <div>
                           <div class="slider-head">
@@ -434,7 +591,7 @@
                           </div>
                           <input type="range" id="delayRange" min="30" max="180" step="15" value="60" aria-label="Durasi konfirmasi" />
                           <div class="slider-scale"><span>30 dtk</span><span>3 mnt</span></div>
-                          <p class="field__hint" style="margin-top:6px">Alert baru muncul jika jarak bertahan selama waktu ini.</p>
+                          <p class="field__hint" style="margin-top:6px">Alert baru muncul jika jarak bertahan selama waktu ini</p>
                         </div>
                         <div class="form-row" style="padding-top:0">
                           <div class="form-row__body">
@@ -448,7 +605,7 @@
 
                     <div class="notice">
                       <svg class="ic"><use href="#i-users"/></svg>
-                      <div><b>Semua anggota setara.</b> Pengaturan ini bisa diubah bersama setelah room dibuat.</div>
+                      <div><b>Semua anggota setara</b> · pengaturan bisa diubah bersama setelah room dibuat</div>
                     </div>
                   </div>
                 </div>
@@ -465,7 +622,7 @@
                   <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic ic-20"><use href="#i-back"/></svg></button>
                   <div class="app-header__title">
                     <h1>Gabung room</h1>
-                    <p>Masukkan kode dari temanmu.</p>
+                    <p>Masukkan kode dari temanmu</p>
                   </div>
                 </header>
                 <div class="screen__body">
@@ -480,8 +637,8 @@
                       <input maxlength="1" inputmode="text" autocomplete="off" aria-label="Karakter kode 6" />
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px">
-                      <p class="field__hint">6 karakter, huruf atau angka.</p>
-                      <button class="btn btn--sm" data-action="paste-code" style="min-height:34px;font-size:11.5px;color:var(--accent);padding:0 8px">
+                      <p class="field__hint">6 karakter, huruf atau angka</p>
+                      <button class="btn btn--sm" data-action="paste-code" style="min-height:34px;font-size:12px;color:var(--accent);padding:0 8px">
                         <svg class="ic ic-14"><use href="#i-link"/></svg>Tempel link
                       </button>
                     </div>
@@ -515,7 +672,7 @@
 
                   <div class="notice" style="margin-top:20px">
                     <svg class="ic"><use href="#i-lock"/></svg>
-                    <div>Lokasi baru dibagikan setelah kamu bergabung dan menyetujui aturan room. Kamu bisa keluar kapan saja.</div>
+                    <div>Lokasi baru dibagikan setelah kamu bergabung dan menyetujui aturan room · kamu bisa keluar kapan saja</div>
                   </div>
 
                   <div class="section-gap">
@@ -539,7 +696,7 @@
                   <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic ic-20"><use href="#i-back"/></svg></button>
                   <div class="app-header__title">
                     <h1>Lobby</h1>
-                    <p>Room menunggu untuk dimulai.</p>
+                    <p>Room menunggu untuk dimulai</p>
                   </div>
                   <button class="icon-btn" data-action="share-room" aria-label="Bagikan room"><svg class="ic ic-20"><use href="#i-share"/></svg></button>
                 </header>
@@ -577,14 +734,14 @@
                   <div class="section-gap">
                     <div class="section-head">
                       <h2>Anggota</h2>
-                      <span class="badge">5 / 8</span>
+                      <span class="badge" id="lobbyMemberCount">5 / 8</span>
                     </div>
                     <div class="card" style="padding:0 16px">
-                      <div class="list">
+                      <div class="list" id="lobbyMembers">
                         <div class="list-row" style="cursor:default">
-                          <span class="avatar avatar--self">B</span>
+                          <span class="avatar avatar--self" data-self-avatar>B</span>
                           <div class="list-row__body">
-                            <div class="list-row__title">Bagus <span class="badge badge--accent" style="height:18px;font-size:9px;padding:0 6px">Kamu</span></div>
+                            <div class="list-row__title" data-self-label>Bagus <span class="badge badge--accent" style="height:18px;font-size:11px;padding:0 6px">Kamu</span></div>
                             <div class="list-row__meta">GPS aktif · akurasi ±6 m</div>
                           </div>
                           <span class="badge badge--ok"><svg class="ic"><use href="#i-check"/></svg>Siap</span>
@@ -627,12 +784,12 @@
 
                   <div class="notice" style="margin-top:14px">
                     <svg class="ic"><use href="#i-users"/></svg>
-                    <div><b>Semua anggota setara.</b> Siapa pun bisa memulai touring, dan perubahan pengaturan alert berlaku untuk semua.</div>
+                    <div><b>Semua anggota setara</b> · siapa pun bisa memulai touring, dan perubahan pengaturan alert berlaku untuk semua</div>
                   </div>
 
                   <div class="notice notice--warn" style="margin-top:10px">
                     <svg class="ic"><use href="#i-warning"/></svg>
-                    <div>Andra belum mengizinkan lokasi. Selama belum aktif, posisinya tidak akan muncul di peta grup.</div>
+                    <div>Andra belum mengizinkan lokasi · selama belum aktif, posisinya tidak akan muncul di peta grup</div>
                   </div>
                 </div>
                 <div class="footer-dock">
@@ -689,15 +846,15 @@
                       <path d="M90 540 C 96 440, 160 388, 196 314 S 230 178, 212 30"/>
                     </g>
                     <path d="M42 480 C 82 448 92 392 128 360 S 196 326 214 284 S 248 210 292 178 S 332 130 350 92"
-                          stroke="#FF6B2C" stroke-width="16" fill="none" opacity=".12" stroke-linecap="round"/>
+                          stroke="#EF4444" stroke-width="16" fill="none" opacity=".12" stroke-linecap="round"/>
                     <path d="M42 480 C 82 448 92 392 128 360 S 196 326 214 284 S 248 210 292 178 S 332 130 350 92"
-                          stroke="#FF6B2C" stroke-width="4" fill="none" stroke-linecap="round"/>
-                    <circle cx="42" cy="480" r="4.5" fill="#FF6B2C" stroke="#0c1015" stroke-width="2"/>
+                          stroke="#EF4444" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <circle cx="42" cy="480" r="4.5" fill="#EF4444" stroke="#0c1015" stroke-width="2"/>
                     <g transform="translate(350 92)">
-                      <circle r="10" fill="#15191F" stroke="#FF6B2C" stroke-width="2"/>
-                      <path d="M-2.5 -4.5v9M-2.5 -4.5h5l-1.6 2.2 1.6 2.2h-5" fill="none" stroke="#FF6B2C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle r="10" fill="#15191F" stroke="#EF4444" stroke-width="2"/>
+                      <path d="M-2.5 -4.5v9M-2.5 -4.5h5l-1.6 2.2 1.6 2.2h-5" fill="none" stroke="#EF4444" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
-                    <g fill="#5a6472" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.4">
+                    <g fill="#5a6472" font-family="Geist, sans-serif" font-size="8.5" letter-spacing="1.4">
                       <text x="300" y="54">LEMBANG</text>
                       <text x="34" y="248">SETIABUDI</text>
                       <text x="246" y="290">DAGO</text>
@@ -738,7 +895,7 @@
                         <button class="icon-btn" data-go="home" aria-label="Kembali ke home"><svg class="ic ic-18"><use href="#i-back"/></svg></button>
                         <div class="map-topcard__room">
                           <b data-room-name>Sunrise Run</b>
-                          <span>· 5 rider</span>
+                          <span>· <span id="liveRiderCount">5 rider</span></span>
                           <span class="dot dot--accent dot--live"></span>
                           <span class="timer" id="rideTimer">00:42:18</span>
                         </div>
@@ -799,11 +956,11 @@
                     </button>
                     <button class="map-next__end" type="button" data-dialog="endDialog" aria-label="Akhiri touring" title="Akhiri touring">Akhiri</button>
                   </div>
-                  <div class="map-sheet__list">
+                  <div class="map-sheet__list" id="mapRiderList">
                     <button class="list-row" data-rider="bagus">
-                      <span class="avatar avatar--self">B</span>
+                      <span class="avatar avatar--self" data-self-avatar>B</span>
                       <span class="list-row__body">
-                        <span class="list-row__title">Bagus <span class="badge badge--accent" style="height:17px;font-size:8.5px;padding:0 5px">Kamu</span></span>
+                        <span class="list-row__title" data-self-label>Bagus <span class="badge badge--accent" style="height:18px;font-size:11px;padding:0 5px">Kamu</span></span>
                         <span class="list-row__meta">GPS aktif · akurasi ±6 m</span>
                       </span>
                       <span class="list-row__right"><span class="list-row__dist">0 km</span><span class="list-row__age">sekarang</span></span>
@@ -887,7 +1044,7 @@
                           <div class="tl-item__body">
                             <p class="tl-item__time">09:42</p>
                             <p class="tl-item__title">Alert aktif · Andra</p>
-                            <p class="tl-item__desc">2,4 km dari grup selama 60 detik. Notifikasi dikirim ke semua anggota.</p>
+                            <p class="tl-item__desc">2,4 km dari grup selama 60 detik · notifikasi dikirim ke semua anggota</p>
                           </div>
                         </div>
                         <div class="tl-item">
@@ -895,7 +1052,7 @@
                           <div class="tl-item__body">
                             <p class="tl-item__time">09:41</p>
                             <p class="tl-item__title">Kemungkinan terpisah</p>
-                            <p class="tl-item__desc">Jarak melewati 2 km. Menunggu konfirmasi durasi.</p>
+                            <p class="tl-item__desc">Jarak melewati 2 km · menunggu konfirmasi durasi</p>
                           </div>
                         </div>
                         <div class="tl-item">
@@ -903,7 +1060,7 @@
                           <div class="tl-item__body">
                             <p class="tl-item__time">09:39</p>
                             <p class="tl-item__title">Kualitas GPS · Dika</p>
-                            <p class="tl-item__desc">Akurasi ±45 m. Sampel diabaikan agar tidak memicu alert palsu.</p>
+                            <p class="tl-item__desc">Akurasi ±45 m · sampel diabaikan agar tidak memicu alert palsu</p>
                           </div>
                         </div>
                         <div class="tl-item">
@@ -911,7 +1068,7 @@
                           <div class="tl-item__body">
                             <p class="tl-item__time">09:31</p>
                             <p class="tl-item__title">Pulih · Dika</p>
-                            <p class="tl-item__desc">Kembali dalam 600 m dari grup dan stabil 20 detik.</p>
+                            <p class="tl-item__desc">Kembali dalam 600 m dari grup dan stabil 20 detik</p>
                           </div>
                         </div>
                       </div>
@@ -933,7 +1090,7 @@
 
                   <div class="notice" style="margin-top:14px">
                     <svg class="ic"><use href="#i-clock"/></svg>
-                    <div>Alert yang sama tidak dikirim berulang selama 5 menit. Semua anggota bisa membuka detail rider.</div>
+                    <div>Alert yang sama tidak dikirim berulang selama 5 menit · semua anggota bisa membuka detail rider</div>
                   </div>
                 </div>
               </section>
@@ -945,7 +1102,7 @@
                 <header class="app-header">
                   <div class="app-header__title">
                     <h1>Touring selesai</h1>
-                    <p>7 Desember · Sunrise Run</p>
+                    <p id="summarySubtitle">7 Desember · Sunrise Run</p>
                   </div>
                   <button class="icon-btn" data-action="share-summary" aria-label="Bagikan ringkasan"><svg class="ic ic-20"><use href="#i-share"/></svg></button>
                 </header>
@@ -967,31 +1124,31 @@
                         <path d="M250 0 L262 172"/>
                       </g>
                       <path d="M38 150 C 70 128 84 98 116 88 S 166 92 188 74 S 236 34 268 32 S 316 44 344 26"
-                            stroke="#FF6B2C" stroke-width="12" fill="none" opacity=".14" stroke-linecap="round"/>
+                            stroke="#EF4444" stroke-width="12" fill="none" opacity=".14" stroke-linecap="round"/>
                       <path d="M38 150 C 70 128 84 98 116 88 S 166 92 188 74 S 236 34 268 32 S 316 44 344 26"
-                            stroke="#FF6B2C" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-                      <circle cx="38" cy="150" r="4" fill="#FF6B2C" stroke="#0c1015" stroke-width="2"/>
-                      <circle cx="344" cy="26" r="4.5" fill="#FF6B2C" stroke="#0c1015" stroke-width="2"/>
+                            stroke="#EF4444" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                      <circle cx="38" cy="150" r="4" fill="#EF4444" stroke="#0c1015" stroke-width="2"/>
+                      <circle cx="344" cy="26" r="4.5" fill="#EF4444" stroke="#0c1015" stroke-width="2"/>
                     </svg>
                     </div>
                     <span class="summary-route__credit" id="summaryCredit" hidden>© Mapbox © OpenStreetMap</span>
                     <span class="summary-route__tag"><svg class="ic"><use href="#i-route"/></svg>Rute tercatat</span>
                     <div class="summary-route__stats">
-                      <div class="summary-route__stat"><dt>Jarak</dt><dd>68,4 km</dd></div>
-                      <div class="summary-route__stat"><dt>Waktu</dt><dd>2j 14m</dd></div>
-                      <div class="summary-route__stat"><dt>Rider</dt><dd>5 orang</dd></div>
+                      <div class="summary-route__stat"><dt>Jarak</dt><dd id="summaryRouteDistance">68,4 km</dd></div>
+                      <div class="summary-route__stat"><dt>Waktu</dt><dd id="summaryRouteDuration">2j 14m</dd></div>
+                      <div class="summary-route__stat"><dt>Rider</dt><dd id="summaryRouteRiders">5 orang</dd></div>
                     </div>
                   </div>
 
                   <div class="section-gap">
                     <div class="section-head"><h2>Statistik</h2></div>
                     <dl class="metric-grid">
-                      <div class="metric"><dt>Jarak total</dt><dd>68,4<small>km</small></dd></div>
-                      <div class="metric"><dt>Durasi</dt><dd>2j 14m</dd></div>
-                      <div class="metric"><dt>Waktu bergerak</dt><dd>1j 52m</dd></div>
-                      <div class="metric"><dt>Rata-rata</dt><dd>36<small>km/j</small></dd></div>
-                      <div class="metric"><dt>Kecepatan maks</dt><dd>78<small>km/j</small></dd></div>
-                      <div class="metric"><dt>Berhenti</dt><dd>22<small>mnt</small></dd></div>
+                      <div class="metric"><dt>Jarak total</dt><dd id="summaryMetricDistance">68,4<small>km</small></dd></div>
+                      <div class="metric"><dt>Durasi</dt><dd id="summaryMetricDuration">2j 14m</dd></div>
+                      <div class="metric"><dt>Waktu bergerak</dt><dd id="summaryMetricMoving">1j 52m</dd></div>
+                      <div class="metric"><dt>Rata-rata</dt><dd id="summaryMetricAvg">36<small>km/j</small></dd></div>
+                      <div class="metric"><dt>Kecepatan maks</dt><dd id="summaryMetricMax">78<small>km/j</small></dd></div>
+                      <div class="metric"><dt>Berhenti</dt><dd id="summaryMetricStopped">22<small>mnt</small></dd></div>
                     </dl>
                   </div>
 
@@ -1005,7 +1162,7 @@
                           </div>
                         </div>
                         <div class="group-row__body" style="text-align:right">
-                          <b>5 rider</b>
+                          <b id="summaryGroupCount">5 rider</b>
                           <small>2 kejadian terpisah</small>
                         </div>
                       </div>
@@ -1014,7 +1171,7 @@
 
                   <div class="notice notice--warn" style="margin-top:12px">
                     <svg class="ic"><use href="#i-warning"/></svg>
-                    <div>Ada 3 menit data GPS hilang di km 42. Kecepatan pada periode itu tidak dihitung.</div>
+                    <div>Ada 3 menit data GPS hilang di km 42 · kecepatan periode itu tidak dihitung</div>
                   </div>
 
                   <div class="section-gap" id="summaryPointsWrap">
@@ -1062,7 +1219,7 @@
                 <header class="app-header app-header--plain">
                   <div class="app-header__title">
                     <h1>Grup &amp; room</h1>
-                    <p>Room aktif dan undangan masuk.</p>
+                    <p>Room aktif dan undangan masuk</p>
                   </div>
                   <button class="icon-btn icon-btn--surface" data-go="create-room" aria-label="Buat room"><svg class="ic ic-20"><use href="#i-plus"/></svg></button>
                 </header>
@@ -1072,11 +1229,12 @@
                     <button aria-pressed="false" data-segment>Undangan</button>
                   </div>
 
+                  <div id="groupsStatic">
                   <div class="card card--flush">
                     <div style="padding:16px 16px 0">
                       <div class="room-hero__top">
                         <div>
-                          <p class="room-hero__name" style="font-size:19px">Sunrise Run</p>
+                          <p class="room-hero__name" style="font-size:20px">Sunrise Run</p>
                           <p class="room-hero__dest"><svg class="ic"><use href="#i-pin"/></svg>Lembang, Bandung Barat</p>
                         </div>
                         <span class="badge badge--accent"><span class="dot dot--accent dot--live"></span>Live</span>
@@ -1097,8 +1255,8 @@
                         <div style="display:flex;align-items:center;gap:12px;min-width:0">
                           <span class="avatar">R</span>
                           <div style="min-width:0">
-                            <b style="display:block;font-size:13.5px;font-weight:500">Pangandaran Trip</b>
-                            <small style="display:block;font-size:10.5px;color:var(--text-faint);margin-top:2px">Rizky · Besok, 06:00 · 6 rider</small>
+                            <b style="display:block;font-size:14px;font-weight:500">Pangandaran Trip</b>
+                            <small style="display:block;font-size:11px;color:var(--text-faint);margin-top:2px">Rizky · Besok, 06:00 · 6 rider</small>
                           </div>
                         </div>
                       </div>
@@ -1113,19 +1271,21 @@
                     <div class="section-head"><h2>Room selesai</h2><button data-go="history">Riwayat</button></div>
                     <div class="ride-card" data-go="history" style="width:100%">
                       <span class="thumb">
-                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 40h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 42c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 40h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 42c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/></svg>
                       </span>
                       <span class="ride-card__body"><b>Dago Night Ride</b><small>2 Des · 4 rider</small></span>
                       <span class="ride-card__right"><b>31,6 km</b><small>1j 02m</small></span>
                     </div>
                     <div class="ride-card" data-go="history" style="width:100%">
                       <span class="thumb">
-                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M6 10h16a7 7 0 0 1 0 14H18a6 6 0 0 0 0 12h22" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M6 38c10 0 4-12 14-15s8-9 14-11 7-6 12-7" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M6 10h16a7 7 0 0 1 0 14H18a6 6 0 0 0 0 12h22" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M6 38c10 0 4-12 14-15s8-9 14-11 7-6 12-7" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/></svg>
                       </span>
                       <span class="ride-card__body"><b>Ciwidey Selatan</b><small>24 Nov · 7 rider</small></span>
                       <span class="ride-card__right"><b>92,1 km</b><small>3j 05m</small></span>
                     </div>
                   </div>
+                  </div>
+                  <div id="groupsDynamic" hidden></div>
                 </div>
               </section>
 
@@ -1136,7 +1296,7 @@
                 <header class="app-header app-header--plain">
                   <div class="app-header__title">
                     <h1>Jelajahi</h1>
-                    <p>Rute yang sering dipakai komunitas.</p>
+                    <p>Rute yang sering dipakai komunitas</p>
                   </div>
                 </header>
                 <div class="screen__body">
@@ -1145,6 +1305,7 @@
                     <input class="input" placeholder="Cari rute atau daerah" aria-label="Cari rute" />
                   </div>
 
+                  <div id="exploreStatic">
                   <button class="route-card" data-toast="Detail rute segera hadir">
                     <div class="route-card__art">
                       <svg viewBox="0 0 350 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1155,9 +1316,9 @@
                           <path d="M-10 80c40-12 70 14 110 6s60-26 100-14 80 34 120 18 50-10 70-4"/>
                           <path d="M-10 108c40-12 70 14 110 6s60-26 100-14 80 34 120 18 50-10 70-4"/>
                         </g>
-                        <path d="M48 96c34 0 26-26 58-34s30-26 62-30 40-10 64-18" fill="none" stroke="#FF6B2C" stroke-width="2.6" stroke-linecap="round"/>
-                        <circle cx="48" cy="96" r="3.4" fill="#FF6B2C"/>
-                        <circle cx="232" cy="14" r="3.4" fill="#FF6B2C"/>
+                        <path d="M48 96c34 0 26-26 58-34s30-26 62-30 40-10 64-18" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="48" cy="96" r="3.4" fill="#EF4444"/>
+                        <circle cx="232" cy="14" r="3.4" fill="#EF4444"/>
                       </svg>
                       <span class="route-card__badge badge badge--accent">Populer</span>
                     </div>
@@ -1180,7 +1341,7 @@
                           <g fill="none" stroke="#1b2734" stroke-width="1.2">
                             <circle cx="60" cy="20" r="28"/><circle cx="60" cy="20" r="46"/><circle cx="300" cy="62" r="30"/><circle cx="300" cy="62" r="50"/>
                           </g>
-                          <path d="M40 66c30 0 24-22 54-30s52 8 76-6 40-16 62-14 34 2 54-8" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/>
+                          <path d="M40 66c30 0 24-22 54-30s52 8 76-6 40-16 62-14 34 2 54-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
                         </svg>
                       </div>
                       <div class="route-card__body">
@@ -1196,7 +1357,7 @@
                             <path d="M-10 60c40-6 80 8 120 2s80-20 120-14 80 6 120 0"/>
                             <path d="M-10 70c40-6 80 8 120 2s80-20 120-14 80 6 120 0"/>
                           </g>
-                          <path d="M30 22c34 0 30 20 60 24s50-6 78 4 46 10 74 4 46-6 78-12" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/>
+                          <path d="M30 22c34 0 30 20 60 24s50-6 78 4 46 10 74 4 46-6 78-12" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
                         </svg>
                       </div>
                       <div class="route-card__body">
@@ -1206,11 +1367,14 @@
                     </button>
                   </div>
 
+                  </div>
+                  <div id="exploreDynamic" hidden></div>
+
                   <div class="section-gap">
                     <div class="section-head"><h2>Komunitas</h2><span class="badge badge--outline">Segera hadir</span></div>
                     <div class="notice">
                       <svg class="ic"><use href="#i-users"/></svg>
-                      <div>Temukan komunitas dan event touring terbuka. Fitur ini belum termasuk dalam MVP.</div>
+                      <div>Temukan komunitas dan event touring terbuka · fitur ini belum termasuk dalam MVP</div>
                     </div>
                   </div>
                 </div>
@@ -1223,11 +1387,12 @@
                 <header class="app-header app-header--plain">
                   <div class="app-header__title">
                     <h1>Riwayat</h1>
-                    <p>Touring pribadi dan grup.</p>
+                    <p>Touring pribadi dan grup</p>
                   </div>
                   <button class="icon-btn icon-btn--surface" data-toast="Filter riwayat segera hadir" aria-label="Filter"><svg class="ic ic-20"><use href="#i-sliders"/></svg></button>
                 </header>
                 <div class="screen__body">
+                  <div id="historyStatic">
                   <div class="card">
                     <div class="section-head" style="margin-bottom:6px">
                       <h2 style="font-size:13px">Desember 2026</h2>
@@ -1247,7 +1412,7 @@
 
                   <button class="ride-card" data-go="summary">
                     <span class="thumb">
-                      <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 44h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#FF6B2C"/></svg>
+                      <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 44h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#EF4444"/></svg>
                     </span>
                     <span class="ride-card__body">
                       <b>Sunrise Run</b>
@@ -1257,7 +1422,7 @@
                   </button>
                   <button class="ride-card" data-go="summary">
                     <span class="thumb">
-                      <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M6 10h16a7 7 0 0 1 0 14H18a6 6 0 0 0 0 12h22" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M6 40c10 0 4-12 14-15s8-9 14-11 7-6 12-7" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+                      <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M6 10h16a7 7 0 0 1 0 14H18a6 6 0 0 0 0 12h22" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M6 40c10 0 4-12 14-15s8-9 14-11 7-6 12-7" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/></svg>
                     </span>
                     <span class="ride-card__body">
                       <b>Dago Night Ride</b>
@@ -1270,7 +1435,7 @@
                     <div class="section-head"><h2>November 2026</h2><span class="caption">5 touring</span></div>
                     <button class="ride-card" data-go="summary">
                       <span class="thumb">
-                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 40h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 42c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M4 40h20a6 6 0 0 0 0-12H14a5 5 0 0 1 0-10h16" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M7 42c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/></svg>
                       </span>
                       <span class="ride-card__body">
                         <b>Ciwidey Selatan</b>
@@ -1280,7 +1445,7 @@
                     </button>
                     <button class="ride-card" data-go="summary">
                       <span class="thumb">
-                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M10 44c0-10 8-12 8-20S8 12 16 6" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M44 8c-6 8-2 12-6 20s-14 8-16 16" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        <svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M10 44c0-10 8-12 8-20S8 12 16 6" fill="none" stroke="#2A313B" stroke-width="3"/><path d="M44 8c-6 8-2 12-6 20s-14 8-16 16" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/></svg>
                       </span>
                       <span class="ride-card__body">
                         <b>Puncak Pagi</b>
@@ -1290,7 +1455,9 @@
                     </button>
                   </div>
 
-                  <p class="caption" style="margin-top:20px;text-align:center">Riwayat lokasi disimpan 90 hari, lalu dihapus otomatis.</p>
+                  </div>
+                  <div id="historyDynamic" hidden></div>
+                  <p class="caption" style="margin-top:20px;text-align:center">Riwayat lokasi disimpan 90 hari, lalu dihapus otomatis</p>
                 </div>
               </section>
 
@@ -1301,33 +1468,33 @@
                 <header class="app-header app-header--plain">
                   <div class="app-header__title">
                     <h1>Profil</h1>
-                    <p>Rider dan pengaturan touring.</p>
+                    <p>Rider dan pengaturan touring</p>
                   </div>
                   <button class="icon-btn icon-btn--surface" data-go="settings" aria-label="Pengaturan"><svg class="ic ic-20"><use href="#i-sliders"/></svg></button>
                 </header>
                 <div class="screen__body">
                   <div class="profile-head">
-                    <span class="avatar avatar--lg avatar--self">B</span>
+                    <span class="avatar avatar--lg avatar--self" data-self-avatar>B</span>
                     <div class="profile-head__body">
-                      <p class="profile-head__name">Bagus Pratama</p>
-                      <p class="profile-head__meta">Bandung · Sejak 2023</p>
+                      <p class="profile-head__name" data-self-name>Bagus Pratama</p>
+                      <p class="profile-head__meta" id="profileMeta">Bandung · Sejak 2023</p>
                     </div>
                     <button class="icon-btn icon-btn--surface" data-toast="Edit profil segera hadir" aria-label="Edit profil"><svg class="ic ic-18"><use href="#i-user"/></svg></button>
                   </div>
 
                   <div class="card" style="margin-top:16px">
                     <div class="stats">
-                      <div class="stat"><p class="stat__label">Touring</p><p class="stat__value">42</p></div>
-                      <div class="stat"><p class="stat__label">Total</p><p class="stat__value">2.184<small>km</small></p></div>
-                      <div class="stat"><p class="stat__label">Jam</p><p class="stat__value">86<small>j</small></p></div>
+                      <div class="stat"><p class="stat__label">Touring</p><p class="stat__value" id="profileTourCount">42</p></div>
+                      <div class="stat"><p class="stat__label">Total</p><p class="stat__value" id="profileDistance">2.184<small>km</small></p></div>
+                      <div class="stat"><p class="stat__label">Jam</p><p class="stat__value" id="profileHours">86<small>j</small></p></div>
                     </div>
                   </div>
 
                   <div class="bike-card" style="margin-top:12px">
                     <span class="bike-card__icon"><svg class="ic ic-24"><use href="#i-moto"/></svg></span>
                     <div style="flex:1;min-width:0">
-                      <b>Yamaha XSR 155</b>
-                      <small>2021 · 24.180 km · motor utama</small>
+                      <b id="profileBike">Yamaha XSR 155</b>
+                      <small id="profileBikeMeta">2021 · 24.180 km · motor utama</small>
                     </div>
                     <span class="badge badge--ok">Siap</span>
                   </div>
@@ -1337,7 +1504,7 @@
                     <div class="menu">
                       <button class="menu__item" data-go="settings">
                         <span class="menu__icon"><svg class="ic"><use href="#i-warning"/></svg></span>
-                        <span class="menu__body"><b>Deteksi rider tertinggal</b><small>2 km · 60 detik · semua anggota</small></span>
+                        <span class="menu__body"><b>Deteksi rider tertinggal</b><small id="profileAlertMeta">2 km · 60 detik · semua anggota</small></span>
                         <svg class="ic"><use href="#i-chevron"/></svg>
                       </button>
                       <button class="menu__item" data-go="settings">
@@ -1357,7 +1524,7 @@
                       </button>
                       <button class="menu__item" data-sheet="voiceSheet">
                         <span class="menu__icon"><svg class="ic"><use href="#i-headset"/></svg></span>
-                        <span class="menu__body"><b>Voice &amp; mikrofon</b><small id="profileVoiceMeta">Mic terbuka · Speaker · auto-join</small></span>
+                        <span class="menu__body"><b>Voice &amp; mikrofon</b><small id="profileVoiceMeta">Mic terbuka · Speaker · otomatis</small></span>
                         <svg class="ic"><use href="#i-chevron"/></svg>
                       </button>
                       <button class="menu__item" data-toast="Panduan baterai segera hadir">
@@ -1375,10 +1542,15 @@
                         <span class="menu__body"><b>Bantuan &amp; keselamatan</b><small>SOS bukan pengganti layanan darurat</small></span>
                         <svg class="ic"><use href="#i-chevron"/></svg>
                       </button>
+                      <button class="menu__item menu__item--danger" data-action="logout">
+                        <span class="menu__icon"><svg class="ic"><use href="#i-logout"/></svg></span>
+                        <span class="menu__body"><b>Keluar</b><small>Hapus sesi akun di perangkat ini</small></span>
+                        <svg class="ic"><use href="#i-chevron"/></svg>
+                      </button>
                     </div>
                   </div>
 
-                  <p class="caption" style="margin-top:18px;text-align:center">RideTogether 1.0 · MVP</p>
+                  <p class="caption" style="margin-top:18px;text-align:center">RideMate 1.0 · MVP</p>
                 </div>
               </section>
 
@@ -1388,7 +1560,7 @@
               <section class="screen" data-screen="settings" data-title="Pengaturan">
                 <header class="app-header">
                   <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic ic-20"><use href="#i-back"/></svg></button>
-                  <div class="app-header__title"><h1>Pengaturan</h1><p>Berlaku untuk room yang kamu ikuti.</p></div>
+                  <div class="app-header__title"><h1>Pengaturan</h1><p>Berlaku untuk room yang kamu ikuti</p></div>
                 </header>
                 <div class="screen__body">
                   <div class="setting-group" style="margin-top:4px">
@@ -1397,16 +1569,16 @@
                       <div class="setting-row setting-row--stack">
                         <div class="setting-row__body">
                           <b>Jarak dari grup</b>
-                          <small>Diukur dari titik tengah grup.</small>
+                          <small>Diukur dari titik tengah grup</small>
                         </div>
-                        <output class="mono" style="font-size:13px">2,0 km</output>
+                        <output class="mono" id="settingsAlertDistance" style="font-size:13px">2,0 km</output>
                       </div>
                       <div class="setting-row setting-row--stack">
                         <div class="setting-row__body">
                           <b>Waktu konfirmasi</b>
-                          <small>Kondisi harus bertahan sebelum alert.</small>
+                          <small>Kondisi harus bertahan sebelum alert</small>
                         </div>
-                        <output class="mono" style="font-size:13px">60 dtk</output>
+                        <output class="mono" id="settingsAlertDelay" style="font-size:13px">60 dtk</output>
                       </div>
                       <div class="setting-row">
                         <div class="setting-row__body"><b>Penerima alert</b><small>Semua anggota room yang aktif</small></div>
@@ -1420,15 +1592,19 @@
                     <div class="card">
                       <div class="setting-row">
                         <div class="setting-row__body"><b>Suara</b><small>Untuk alert dan SOS</small></div>
-                        <label class="switch"><input type="checkbox" checked aria-label="Notifikasi suara" /><span></span></label>
+                        <label class="switch"><input type="checkbox" data-setting="notify_sound" checked aria-label="Notifikasi suara" /><span></span></label>
                       </div>
                       <div class="setting-row">
                         <div class="setting-row__body"><b>Getaran</b><small>Pola berbeda untuk alert kritis</small></div>
-                        <label class="switch"><input type="checkbox" checked aria-label="Getaran" /><span></span></label>
+                        <label class="switch"><input type="checkbox" data-setting="notify_vibrate" checked aria-label="Getaran" /><span></span></label>
                       </div>
                       <div class="setting-row">
                         <div class="setting-row__body"><b>Banner dalam aplikasi</b><small>Tampil saat peta sedang terbuka</small></div>
-                        <label class="switch"><input type="checkbox" checked aria-label="Banner dalam aplikasi" /><span></span></label>
+                        <label class="switch"><input type="checkbox" data-setting="notify_banner" checked aria-label="Banner dalam aplikasi" /><span></span></label>
+                      </div>
+                      <div class="setting-row">
+                        <div class="setting-row__body"><b>Notifikasi browser</b><small id="pushHint">Aktifkan untuk menerima alert saat app tertutup</small></div>
+                        <button class="btn btn--sm btn--quiet" type="button" id="pushBtn" data-action="push-enable" style="min-height:34px;font-size:12px">Aktifkan</button>
                       </div>
                     </div>
                   </div>
@@ -1438,11 +1614,11 @@
                     <div class="card">
                       <div class="setting-row">
                         <div class="setting-row__body"><b>Berbagi lokasi saat touring</b><small>Berhenti otomatis saat sesi selesai</small></div>
-                        <label class="switch"><input type="checkbox" checked aria-label="Berbagi lokasi saat touring" /><span></span></label>
+                        <label class="switch"><input type="checkbox" data-setting="share_location" checked aria-label="Berbagi lokasi saat touring" /><span></span></label>
                       </div>
                       <div class="setting-row">
                         <div class="setting-row__body"><b>Simpan riwayat rute</b><small>Disimpan 90 hari</small></div>
-                        <label class="switch"><input type="checkbox" checked aria-label="Simpan riwayat rute" /><span></span></label>
+                        <label class="switch"><input type="checkbox" data-setting="save_history" checked aria-label="Simpan riwayat rute" /><span></span></label>
                       </div>
                       <div class="setting-row">
                         <button class="btn btn--sm" data-action="delete-location" style="min-height:34px;padding:0;color:var(--danger);font-size:12px">
@@ -1455,6 +1631,7 @@
                   <div class="setting-group">
                     <p class="setting-group__title">Kontak darurat</p>
                     <div class="card">
+                      <div id="settingsContacts">
                       <div class="setting-row">
                         <span class="menu__icon"><svg class="ic"><use href="#i-phone"/></svg></span>
                         <div class="setting-row__body"><b>Ibu</b><small>+62 812-0000-0001</small></div>
@@ -1463,7 +1640,8 @@
                       <div class="setting-row">
                         <span class="menu__icon"><svg class="ic"><use href="#i-phone"/></svg></span>
                         <div class="setting-row__body"><b>Rizky</b><small>+62 813-0000-0002</small></div>
-                        <button class="btn btn--sm" data-toast="Kontak darurat segera hadir" style="min-height:32px;font-size:11.5px;padding:0 8px">Ubah</button>
+                        <button class="btn btn--sm" data-toast="Kontak darurat segera hadir" style="min-height:32px;font-size:12px;padding:0 8px">Ubah</button>
+                      </div>
                       </div>
                       <div class="setting-row">
                         <button class="btn btn--sm" data-toast="Tambah kontak segera hadir" style="min-height:34px;padding:0;color:var(--accent);font-size:12px">
@@ -1482,12 +1660,12 @@
                         <button class="btn btn--sm btn--quiet" type="button" data-sheet="voiceSheet" style="min-height:34px;font-size:12px">Buka</button>
                       </div>
                       <div class="setting-row">
-                        <div class="setting-row__body"><b>Auto-join saat touring</b><small>Gabung voice otomatis</small></div>
-                        <label class="switch"><input type="checkbox" data-voice-toggle="autoJoin" checked aria-label="Auto-join voice" /><span></span></label>
+                        <div class="setting-row__body"><b>Gabung otomatis</b><small>Gabung voice otomatis</small></div>
+                        <label class="switch"><input type="checkbox" data-voice-toggle="autoJoin" checked aria-label="Gabung otomatis" /><span></span></label>
                       </div>
                       <div class="setting-row">
-                        <div class="setting-row__body"><b>Noise suppression</b><small>Kurangi suara angin</small></div>
-                        <label class="switch"><input type="checkbox" data-voice-toggle="noise" checked aria-label="Noise suppression" /><span></span></label>
+                        <div class="setting-row__body"><b>Redam suara</b><small>Kurangi suara angin</small></div>
+                        <label class="switch"><input type="checkbox" data-voice-toggle="noise" checked aria-label="Redam suara" /><span></span></label>
                       </div>
                     </div>
                   </div>
@@ -1558,7 +1736,7 @@
                 </dl>
                 <div class="notice notice--warn" id="riderNote" hidden>
                   <svg class="ic"><use href="#i-warning"/></svg>
-                  <div id="riderNoteText">Posisi ini adalah lokasi terakhir yang dikenal, bukan live.</div>
+                  <div id="riderNoteText">Posisi ini adalah lokasi terakhir yang dikenal, bukan live</div>
                 </div>
               </div>
               <div class="sheet__foot">
@@ -1593,7 +1771,7 @@
                 </dl>
                 <div class="notice notice--accent" style="margin-top:12px">
                   <svg class="ic"><use href="#i-users"/></svg>
-                  <div>Setelah room dibuat, semua anggota bisa memakai dan mengubah pengaturan ini.</div>
+                  <div>Setelah room dibuat, semua anggota bisa memakai dan mengubah pengaturan ini</div>
                 </div>
               </div>
               <div class="sheet__foot">
@@ -1614,7 +1792,7 @@
                   <div class="sos-card" style="padding:0">
                     <div class="sos-card__icon"><svg class="ic"><use href="#i-sos"/></svg></div>
                     <h2>Kirim SOS ke grup?</h2>
-                    <p>Lokasi terakhirmu dibagikan sekarang. Tahan tombol untuk mencegah salah tekan.</p>
+                    <p>Lokasi terakhirmu dibagikan sekarang · tahan tombol untuk mencegah salah tekan</p>
                     <div class="sos-targets">
                       <div class="sos-target"><svg class="ic"><use href="#i-users"/></svg><span><b>4 rider</b> di Sunrise Run</span></div>
                       <div class="sos-target"><svg class="ic"><use href="#i-phone"/></svg><span><b>2 kontak darurat</b> di profilmu</span></div>
@@ -1624,7 +1802,7 @@
                       <span class="hold-btn__fill"></span>
                       <span class="hold-btn__label"><svg class="ic ic-18"><use href="#i-sos"/></svg>Tahan 2 detik untuk kirim</span>
                     </button>
-                    <p class="hold-btn__hint">Tombol akan aktif setelah ditahan.</p>
+                    <p class="hold-btn__hint">Tombol akan aktif setelah ditahan</p>
                   </div>
                   <div class="notice notice--warn">
                     <svg class="ic"><use href="#i-warning"/></svg>
@@ -1635,30 +1813,30 @@
                 <div class="sos-sent" id="sosSent" hidden>
                   <div class="sos-sent__icon"><svg class="ic"><use href="#i-check"/></svg></div>
                   <h2>SOS terkirim</h2>
-                  <p>Grup dan kontak darurat menerima lokasi terakhirmu.</p>
+                  <p>Grup dan kontak darurat menerima lokasi terakhirmu</p>
                   <dl class="info-grid sos-sent__meta">
                     <div class="info-cell"><dt>Waktu</dt><dd id="sosTime">09:42:10</dd></div>
-                    <div class="info-cell"><dt>Lokasi terakhir</dt><dd style="font-size:12.5px">-6.812, 107.617</dd></div>
+                    <div class="info-cell"><dt>Lokasi terakhir</dt><dd style="font-size:12px">-6.812, 107.617</dd></div>
                   </dl>
                   <div class="notice" style="margin-top:12px;text-align:left">
                     <svg class="ic"><use href="#i-clock"/></svg>
-                    <div>Lokasi terakhir diperbarui 1 menit lalu. Anggota lain bisa memfokuskan peta ke posisimu.</div>
+                    <div>Lokasi terakhir diperbarui 1 menit lalu · anggota lain bisa memfokuskan peta ke posisimu</div>
                   </div>
                   <button class="btn btn--ghost" style="margin-top:14px" data-close-overlay>Tutup</button>
                 </div>
               </div>
             </section>
 
-            <!-- voice room -->
+            <!-- voice grup -->
             <section class="sheet" id="voiceSheet" role="dialog" aria-modal="true" aria-labelledby="voiceSheetLabel">
               <div class="sheet__grab"></div>
               <div class="sheet__head">
-                <h2 id="voiceSheetLabel">Voice room</h2>
+                <h2 id="voiceSheetLabel">Voice grup</h2>
                 <button class="icon-btn icon-btn--sm" data-close-overlay aria-label="Tutup"><svg class="ic ic-16"><use href="#i-x"/></svg></button>
               </div>
               <div class="sheet__body">
                 <div class="card voice-self">
-                  <span class="avatar avatar--self" id="voiceSelfAvatar">B</span>
+                  <span class="avatar avatar--self" id="voiceSelfAvatar" data-self-avatar>B</span>
                   <div class="voice-self__body">
                     <b>Kamu</b>
                     <small id="voiceSelfState" aria-live="polite">Belum gabung voice</small>
@@ -1673,36 +1851,7 @@
                   <button type="button" data-voice-mode="open" aria-pressed="true">Mic terbuka</button>
                   <button type="button" data-voice-mode="ptt" aria-pressed="false">Tekan untuk bicara</button>
                 </div>
-                <p class="field__hint" id="voiceModeHint" style="margin-top:7px">Mic aktif saat tersambung. Atur mute di dalam voice room.</p>
-
-                <div class="setting-group" style="margin-top:20px">
-                  <p class="setting-group__title">Audio</p>
-                  <div class="card">
-                    <div class="setting-row setting-row--stack voice-audio">
-                      <div class="setting-row__body">
-                        <b>Output</b>
-                        <small>Pilih keluaran suara</small>
-                      </div>
-                      <div class="voice-output" id="voiceOutput" role="group" aria-label="Output audio">
-                        <button type="button" data-voice-output="speaker" aria-pressed="true"><svg class="ic ic-14"><use href="#i-speaker"/></svg>Speaker</button>
-                        <button type="button" data-voice-output="bluetooth" aria-pressed="false"><svg class="ic ic-14"><use href="#i-bluetooth"/></svg>Bluetooth</button>
-                        <button type="button" data-voice-output="earpiece" aria-pressed="false"><svg class="ic ic-14"><use href="#i-phone"/></svg>Earpiece</button>
-                      </div>
-                    </div>
-                    <div class="setting-row">
-                      <div class="setting-row__body"><b>Noise suppression</b><small>Kurangi suara angin dan mesin</small></div>
-                      <label class="switch"><input type="checkbox" data-voice-toggle="noise" checked aria-label="Noise suppression" /><span></span></label>
-                    </div>
-                    <div class="setting-row">
-                      <div class="setting-row__body"><b>Auto-join saat touring</b><small>Langsung masuk voice ketika touring dimulai</small></div>
-                      <label class="switch"><input type="checkbox" data-voice-toggle="autoJoin" checked aria-label="Auto-join voice" /><span></span></label>
-                    </div>
-                    <div class="setting-row">
-                      <div class="setting-row__body"><b>Tes mikrofon</b><small id="voiceTestHint">Cek level suara sebelum berangkat</small></div>
-                      <button class="btn btn--sm btn--quiet" type="button" data-action="voice-test" style="min-height:34px;font-size:12px">Tes</button>
-                    </div>
-                  </div>
-                </div>
+                <p class="field__hint" id="voiceModeHint" style="margin-top:7px">Mic aktif saat tersambung · atur mute di dalam voice grup</p>
 
                 <div class="section-head" style="margin:20px 0 9px">
                   <h2>Peserta</h2>
@@ -1712,9 +1861,38 @@
                   <div class="list" id="voiceParticipants"></div>
                 </div>
 
+                <div class="setting-group" style="margin-top:20px">
+                  <p class="setting-group__title">Audio</p>
+                  <div class="card">
+                    <div class="setting-row setting-row--stack voice-audio">
+                      <div class="setting-row__body">
+                        <b>Keluaran audio</b>
+                        <small>Speaker, Bluetooth, atau earpiece</small>
+                      </div>
+                      <div class="voice-output" id="voiceOutput" role="group" aria-label="Keluaran audio">
+                        <button type="button" data-voice-output="speaker" aria-pressed="true"><svg class="ic ic-14"><use href="#i-speaker"/></svg>Speaker</button>
+                        <button type="button" data-voice-output="bluetooth" aria-pressed="false"><svg class="ic ic-14"><use href="#i-bluetooth"/></svg>Bluetooth</button>
+                        <button type="button" data-voice-output="earpiece" aria-pressed="false"><svg class="ic ic-14"><use href="#i-phone"/></svg>Earpiece</button>
+                      </div>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-row__body"><b>Redam suara</b><small>Kurangi suara angin dan mesin</small></div>
+                      <label class="switch"><input type="checkbox" data-voice-toggle="noise" checked aria-label="Redam suara" /><span></span></label>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-row__body"><b>Gabung otomatis</b><small>Masuk voice saat touring dimulai</small></div>
+                      <label class="switch"><input type="checkbox" data-voice-toggle="autoJoin" checked aria-label="Gabung otomatis" /><span></span></label>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-row__body"><b>Tes mikrofon</b><small id="voiceTestHint">Cek level suara sebelum berangkat</small></div>
+                      <button class="btn btn--sm btn--quiet" type="button" data-action="voice-test" style="min-height:34px;font-size:12px">Tes</button>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="notice" style="margin-top:14px">
                   <svg class="ic"><use href="#i-shield"/></svg>
-                  <div>Simulasi UI. Tidak ada audio yang dikirim atau direkam. Pengaturan hanya berlaku untukmu.</div>
+                  <div id="voiceNoticeText">Simulasi UI · tidak ada audio yang dikirim atau direkam</div>
                 </div>
               </div>
               <div class="sheet__foot">
@@ -1724,13 +1902,69 @@
               </div>
             </section>
 
+            <!-- Google account chooser (simulated) -->
+            <section class="sheet" id="googleSheet" role="dialog" aria-modal="true" aria-labelledby="googleSheetLabel">
+              <div class="sheet__grab"></div>
+              <div class="sheet__head">
+                <h2 id="googleSheetLabel">Pilih akun</h2>
+                <button class="icon-btn icon-btn--sm" data-close-overlay aria-label="Tutup"><svg class="ic ic-16"><use href="#i-x"/></svg></button>
+              </div>
+              <div class="sheet__body">
+                <p class="sheet__lead">Lanjutkan ke RideMate dengan akun Google</p>
+                <div class="account-list">
+                  <button class="account" type="button" data-google-account data-name="Bagus Pratama" data-email="bagus.pratama@gmail.com">
+                    <span class="avatar avatar--self">B</span>
+                    <span class="account__body"><b>Bagus Pratama</b><small>bagus.pratama@gmail.com</small></span>
+                    <svg class="ic"><use href="#i-chevron"/></svg>
+                  </button>
+                  <button class="account" type="button" data-google-account data-name="Bagus Touring" data-email="bagus.touring@gmail.com">
+                    <span class="avatar">B</span>
+                    <span class="account__body"><b>Bagus Touring</b><small>bagus.touring@gmail.com</small></span>
+                    <svg class="ic"><use href="#i-chevron"/></svg>
+                  </button>
+                </div>
+                <button class="account account--other" type="button" data-google-other>
+                  <span class="account__icon"><svg class="ic"><use href="#i-plus"/></svg></span>
+                  <span class="account__body"><b>Gunakan akun lain</b><small>Masuk dengan akun Google lain</small></span>
+                </button>
+                <div class="notice" style="margin-top:14px">
+                  <svg class="ic"><use href="#i-shield"/></svg>
+                  <div>Prototipe · pemilihan akun disimulasikan, tidak ada data yang dikirim</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- reset password (simulated) -->
+            <section class="sheet" id="resetSheet" role="dialog" aria-modal="true" aria-labelledby="resetSheetLabel">
+              <div class="sheet__grab"></div>
+              <div class="sheet__head">
+                <h2 id="resetSheetLabel">Atur ulang password</h2>
+                <button class="icon-btn icon-btn--sm" data-close-overlay aria-label="Tutup"><svg class="ic ic-16"><use href="#i-x"/></svg></button>
+              </div>
+              <div class="sheet__body">
+                <p class="sheet__lead">Masukkan email akunmu. Kami kirim tautan untuk membuat password baru.</p>
+                <form class="form-stack" id="resetForm" novalidate>
+                  <div class="field">
+                    <label class="field__label" for="resetEmail">Email</label>
+                    <div class="input-wrap">
+                      <svg class="ic"><use href="#i-mail"/></svg>
+                      <input class="input" id="resetEmail" type="email" autocomplete="email" placeholder="kamu@email.com" maxlength="80" />
+                    </div>
+                  </div>
+                  <p class="auth__error" id="resetError" role="alert" hidden></p>
+                  <button class="btn btn--primary" type="submit">Kirim tautan</button>
+                </form>
+                <p class="caption" style="margin-top:12px;text-align:center">Di prototipe ini email tidak benar-benar dikirim</p>
+              </div>
+            </section>
+
             <!-- microphone permission (simulated) -->
             <div class="dialog" id="micDialog" role="dialog" aria-modal="true" aria-labelledby="micDialogLabel">
               <div class="dialog__card">
                 <div class="dialog__icon dialog__icon--accent"><svg class="ic ic-20"><use href="#i-mic"/></svg></div>
                 <h2 id="micDialogLabel">Izinkan mikrofon?</h2>
-                <p>Mic hanya aktif saat kamu gabung voice. Tidak ada rekaman, dan kamu bisa keluar kapan saja.</p>
-                <div class="dialog__meta">Di prototipe ini izin disimulasikan — tidak ada audio yang diambil.</div>
+                <p>Mic hanya aktif saat kamu gabung voice · tidak ada rekaman, dan kamu bisa keluar kapan saja</p>
+                <div class="dialog__meta" id="micDialogMeta">Di prototipe ini izin disimulasikan — tidak ada audio yang diambil</div>
                 <div class="dialog__actions">
                   <button class="btn btn--ghost" data-action="mic-deny" style="flex:1">Nanti</button>
                   <button class="btn btn--primary" data-action="mic-allow" style="flex:1.2">Izinkan</button>
@@ -1743,8 +1977,8 @@
               <div class="dialog__card">
                 <div class="dialog__icon"><svg class="ic ic-20"><use href="#i-stop"/></svg></div>
                 <h2 id="endDialogLabel">Akhiri touring?</h2>
-                <p>Sunrise Run akan berakhir untuk semua anggota. Berbagi lokasi berhenti untuk 5 rider.</p>
-                <div class="dialog__meta">Ringkasan rute dan statistik dibuat otomatis setelah sesi berakhir.</div>
+                <p>Sunrise Run akan berakhir untuk semua anggota · berbagi lokasi berhenti untuk 5 rider</p>
+                <div class="dialog__meta">Ringkasan rute dan statistik dibuat otomatis setelah sesi berakhir</div>
                 <div class="dialog__actions">
                   <button class="btn btn--ghost" data-close-overlay style="flex:1">Batal</button>
                   <button class="btn btn--danger-solid" data-action="end-ride-confirm" style="flex:1.2">Akhiri</button>
@@ -1769,7 +2003,12 @@
   </div><!-- /stage -->
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.11.0/mapbox-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.2/dist/livekit-client.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/mapbox-config.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/push-config.js"></script>
+  <script src="js/push.js"></script>
   <script src="js/map.js"></script>
 
   <script>
@@ -1781,6 +2020,15 @@
       const scrim = document.getElementById('scrim');
       const toastEl = document.getElementById('toast');
       const toastText = document.getElementById('toastText');
+      const sbConfig = window.RIDEMATE_SUPABASE || null;
+      const sb = (sbConfig && sbConfig.url && sbConfig.anonKey && window.supabase)
+        ? window.supabase.createClient(sbConfig.url, sbConfig.anonKey)
+        : null;
+      let currentUser = null;
+      let currentRoom = null;
+      let currentRide = null;
+      let currentMembers = [];
+      let liveSettings = { alert_distance_m: 2000, alert_delay_s: 60 };
       const screens = Array.from(document.querySelectorAll('.screen'));
       const railItems = Array.from(document.querySelectorAll('.rail__item'));
       const riderSheet = document.getElementById('riderSheet');
@@ -1804,6 +2052,12 @@
         screens.forEach(function (s) { s.classList.toggle('is-active', s === target); });
         app.dataset.screen = id;
         if (window.RTMap) window.RTMap.enter(id);
+        if (id === 'history') loadHistory();
+        if (id === 'home') loadHome();
+        if (id === 'profile') loadProfile();
+        if (id === 'explore') loadExplore();
+        if (id === 'groups') loadGroups();
+        if (id === 'settings') loadSettings();
 
         const tab = target.dataset.tab || '';
         tabbar.hidden = !tab;
@@ -1874,6 +2128,271 @@
         }, 2600);
       }
 
+      /* ---------- auth (simulated) ---------- */
+      const AUTH_KEY = 'rt_auth';
+      let authBusy = false;
+
+      function loadSession() {
+        try { return JSON.parse(window.localStorage.getItem(AUTH_KEY) || 'null'); }
+        catch (e) { return null; }
+      }
+      function saveSession(user) {
+        try { window.localStorage.setItem(AUTH_KEY, JSON.stringify(user)); } catch (e) { /* noop */ }
+      }
+      function clearSession() {
+        try { window.localStorage.removeItem(AUTH_KEY); } catch (e) { /* noop */ }
+      }
+      function sessionInitial(name) {
+        return (String(name || '').trim().charAt(0) || 'B').toUpperCase();
+      }
+      function applySession(user) {
+        const name = (user && user.name) || 'Bagus Pratama';
+        const first = name.trim().split(/\s+/)[0] || 'Bagus';
+        const initial = sessionInitial(name);
+        document.querySelectorAll('[data-self-name]').forEach(function (el) { el.textContent = name; });
+        document.querySelectorAll('[data-self-avatar]').forEach(function (el) { el.textContent = initial; });
+        document.querySelectorAll('[data-self-label]').forEach(function (el) {
+          const node = Array.from(el.childNodes).find(function (n) {
+            return n.nodeType === 3 && n.textContent.trim();
+          });
+          if (node) node.textContent = first + ' ';
+        });
+      }
+      function setBusy(btn, busy, label) {
+        if (!btn) return;
+        if (!btn.dataset.idleLabel) btn.dataset.idleLabel = btn.textContent.trim();
+        btn.disabled = busy;
+        btn.textContent = busy ? (label || 'Memproses…') : btn.dataset.idleLabel;
+      }
+      function simulateAuth(user, next, message, btn) {
+        if (authBusy) return;
+        authBusy = true;
+        if (btn) setBusy(btn, true, 'Menghubungkan…');
+        window.setTimeout(function () {
+          authBusy = false;
+          if (btn) setBusy(btn, false);
+          saveSession(user);
+          applySession(user);
+          show(next || 'home');
+          toast(message || 'Berhasil masuk');
+        }, 850);
+      }
+      function authError(el, message) {
+        if (!el) return;
+        el.textContent = message;
+        el.hidden = !message;
+      }
+
+      /* ---------- Supabase auth helpers ---------- */
+      function formatRoomCode(code) {
+        const c = String(code || '').toUpperCase();
+        return c.length === 6 ? c.slice(0, 2) + '-' + c.slice(2) : c;
+      }
+
+      async function sbHydrate(session, navigate) {
+        if (!session || !session.user) return null;
+        currentUser = session.user;
+        let profile = null;
+        try {
+          const res = await sb.from('profiles')
+            .select('username,name,avatar_url,city')
+            .eq('id', session.user.id)
+            .single();
+          if (!res.error) profile = res.data;
+        } catch (e) { /* the auth trigger may still be creating it */ }
+        const meta = session.user.user_metadata || {};
+        const user = {
+          id: session.user.id,
+          name: (profile && profile.name) || meta.name || session.user.email || 'Rider',
+          username: (profile && profile.username) || meta.username || String(session.user.email || '').split('@')[0],
+          email: session.user.email || '',
+          provider: (session.user.app_metadata && session.user.app_metadata.provider) || 'email'
+        };
+        saveSession(user);
+        applySession(user);
+        if (navigate) show('home');
+        if (app.dataset.screen === 'history') loadHistory();
+        if (app.dataset.screen === 'home') loadHome();
+        if (app.dataset.screen === 'profile') loadProfile();
+        if (app.dataset.screen === 'explore') loadExplore();
+        if (app.dataset.screen === 'groups') loadGroups();
+        if (app.dataset.screen === 'settings') loadSettings();
+        return user;
+      }
+
+      async function sbSignOut() {
+        if (!sb) return;
+        try { await sb.auth.signOut(); } catch (e) { /* noop */ }
+        currentUser = null;
+      }
+
+      async function sbLogin(username, password, errEl) {
+        let email = username;
+        if (username.indexOf('@') === -1) {
+          const resolved = await sb.rpc('resolve_login_email', { p_username: username });
+          if (resolved.error) throw new Error('Login username belum aktif · jalankan 18_room_rpc.sql');
+          if (!resolved.data) { authError(errEl, 'Username tidak ditemukan'); return false; }
+          email = resolved.data;
+        }
+        const res = await sb.auth.signInWithPassword({ email: email, password: password });
+        if (res.error) { authError(errEl, res.error.message); return false; }
+        await sbHydrate(res.data.session, true);
+        return true;
+      }
+
+      async function sbRegister(name, username, email, password, errEl) {
+        const res = await sb.auth.signUp({
+          email: email,
+          password: password,
+          options: { data: { name: name, username: username } }
+        });
+        if (res.error) { authError(errEl, res.error.message); return false; }
+        if (!res.data.session) {
+          authError(errEl, 'Cek email untuk konfirmasi, lalu masuk');
+          toast('Cek email untuk konfirmasi akun');
+          return false;
+        }
+        await sbHydrate(res.data.session, false);
+        show('onboarding');
+        return true;
+      }
+
+      const loginForm = document.getElementById('loginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const username = document.getElementById('loginUser').value.trim();
+          const password = document.getElementById('loginPass').value;
+          const err = document.getElementById('loginError');
+          authError(err, '');
+          if (!username) { authError(err, 'Masukkan username'); return; }
+          if (username.indexOf('@') === -1 && !/^[a-zA-Z0-9._]{3,24}$/.test(username)) {
+            authError(err, 'Username 3–24 karakter, tanpa spasi');
+            return;
+          }
+          if (password.length < 6) { authError(err, 'Password minimal 6 karakter'); return; }
+
+          if (!sb) {
+            simulateAuth(
+              { name: 'Bagus Pratama', username: username, email: username + '@ridetogether.id', provider: 'username' },
+              'home',
+              'Selamat datang kembali',
+              document.getElementById('loginSubmit')
+            );
+            return;
+          }
+
+          if (authBusy) return;
+          authBusy = true;
+          const btn = document.getElementById('loginSubmit');
+          setBusy(btn, true, 'Menghubungkan…');
+          try {
+            const ok = await sbLogin(username, password, err);
+            if (ok) toast('Selamat datang kembali');
+          } catch (ex) {
+            authError(err, ex.message || 'Gagal masuk');
+          } finally {
+            authBusy = false;
+            setBusy(btn, false);
+          }
+        });
+      }
+
+      const registerForm = document.getElementById('registerForm');
+      if (registerForm) {
+        registerForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const name = document.getElementById('regName').value.trim();
+          const username = document.getElementById('regUser').value.trim();
+          const email = document.getElementById('regEmail').value.trim();
+          const password = document.getElementById('regPass').value;
+          const err = document.getElementById('registerError');
+          authError(err, '');
+          if (name.length < 2) { authError(err, 'Masukkan nama lengkap'); return; }
+          if (!/^[a-zA-Z0-9._]{3,24}$/.test(username)) { authError(err, 'Username 3–24 karakter, tanpa spasi'); return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { authError(err, 'Masukkan email yang valid'); return; }
+          if (password.length < 6) { authError(err, 'Password minimal 6 karakter'); return; }
+
+          if (!sb) {
+            simulateAuth(
+              { name: name, username: username, email: email, provider: 'username' },
+              'onboarding',
+              'Akun dibuat · lanjut atur grup',
+              document.getElementById('registerSubmit')
+            );
+            return;
+          }
+
+          if (authBusy) return;
+          authBusy = true;
+          const btn = document.getElementById('registerSubmit');
+          setBusy(btn, true, 'Mendaftar…');
+          try {
+            const ok = await sbRegister(name, username, email, password, err);
+            if (ok) toast('Akun dibuat · lanjut atur grup');
+          } catch (ex) {
+            authError(err, ex.message || 'Gagal daftar');
+          } finally {
+            authBusy = false;
+            setBusy(btn, false);
+          }
+        });
+      }
+
+      const resetForm = document.getElementById('resetForm');
+      if (resetForm) {
+        resetForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const email = document.getElementById('resetEmail').value.trim();
+          const err = document.getElementById('resetError');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            authError(err, 'Masukkan email yang valid');
+            return;
+          }
+          authError(err, '');
+          if (sb) {
+            const res = await sb.auth.resetPasswordForEmail(email, {
+              redirectTo: window.location.origin + window.location.pathname
+            });
+            if (res.error) { authError(err, res.error.message); return; }
+          }
+          closeOverlays();
+          resetForm.reset();
+          toast('Tautan reset dikirim ke ' + email);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        const account = e.target.closest('[data-google-account]');
+        if (account) {
+          const name = account.dataset.name || 'Bagus Pratama';
+          const email = account.dataset.email || '';
+          const username = email.split('@')[0].replace(/\./g, '') || 'baguspratama';
+          const next = app.dataset.screen === 'register' ? 'onboarding' : 'home';
+          closeOverlays();
+          simulateAuth({ name: name, username: username, email: email, provider: 'google' }, next, 'Masuk dengan Google');
+          return;
+        }
+        const other = e.target.closest('[data-google-other]');
+        if (other) {
+          closeOverlays();
+          toast('Pemilihan akun Google lain disimulasikan');
+        }
+      });
+
+      function logout() {
+        sbSignOut();
+        clearSession();
+        applySession(null);
+        currentUser = null;
+        currentRoom = null;
+        if (loginForm) loginForm.reset();
+        if (registerForm) registerForm.reset();
+        stack = ['auth'];
+        show('auth', false);
+        toast('Kamu keluar dari akun');
+      }
+
       /* ---------- ride state ---------- */
       function formatTime(total) {
         const h = String(Math.floor(total / 3600)).padStart(2, '0');
@@ -1884,8 +2403,18 @@
 
       function startRide() {
         riding = true;
-        // Prototype starts at a mid-ride snapshot (42:18) so the demo state is coherent.
-        rideStart = Date.now() - (42 * 60 + 18) * 1000;
+        const realRide = Boolean(sb && currentRoom && currentUser);
+        rideStart = realRide ? Date.now() : Date.now() - (42 * 60 + 18) * 1000;
+        if (realRide) {
+          currentRide = null;
+          const startedAt = new Date(rideStart).toISOString();
+          sb.from('rooms').update({ status: 'active', started_at: startedAt }).eq('id', currentRoom.id).then(function () {});
+          sb.from('rides').insert({ room_id: currentRoom.id, started_at: startedAt }).select('id').single().then(function (res) {
+            if (res.error || !res.data) return;
+            currentRide = res.data;
+            sb.from('ride_participants').insert({ ride_id: res.data.id, user_id: currentUser.id }).then(function () {});
+          });
+        }
         const active = document.getElementById('activeRide');
         const cta = document.getElementById('ctaRide');
         active.hidden = false;
@@ -1904,6 +2433,7 @@
         document.getElementById('activeRideTimer').textContent = formatTime(initialSeconds);
         document.getElementById('rideTimer').textContent = formatTime(initialSeconds);
         setRiderSheet(false);
+        startLiveLocation();
         show('map');
         let voiceOn = voiceState.joined;
         if (!voiceOn && voiceState.autoJoin) {
@@ -1918,13 +2448,42 @@
 
       function stopRide() {
         riding = false;
+        if (sb && currentRide) {
+          const endedAt = new Date().toISOString();
+          const duration = Math.max(0, Math.floor((Date.now() - rideStart) / 1000));
+          const distance = Math.max(0, Math.round(live.distanceM || 0));
+          sb.from('rides').update({
+            status: 'ended', ended_at: endedAt, duration_s: duration, moving_s: duration, distance_m: distance
+          }).eq('id', currentRide.id).then(function () {});
+          if (currentUser) {
+            sb.from('ride_participants').update({
+              distance_m: distance, moving_s: duration, left_at: endedAt
+            }).eq('ride_id', currentRide.id).eq('user_id', currentUser.id).then(function () {});
+          }
+          if (currentRoom) {
+            sb.from('rooms').update({ status: 'ended', ended_at: endedAt }).eq('id', currentRoom.id).then(function () {});
+          }
+          updateSummary({
+            distance_m: distance,
+            duration_s: duration,
+            moving_s: duration,
+            stopped_s: 0,
+            avg_speed: duration > 0 ? (distance / 1000) / (duration / 3600) : 0,
+            max_speed: live.maxSpeed || 0,
+            riders: currentMembers.length || 1,
+            name: currentRoom ? currentRoom.name : 'Sunrise Run',
+            date: new Date()
+          });
+          currentRide = null;
+        }
+        stopLiveLocation(true);
         leaveVoice(true);
         window.clearInterval(rideTimerId);
         document.getElementById('activeRide').hidden = true;
         const cta = document.getElementById('ctaRide');
         cta.dataset.go = 'create-room';
         document.getElementById('ctaTitle').textContent = 'Mulai touring';
-        document.getElementById('ctaSub').textContent = 'Buat room, undang grup, berangkat bareng.';
+        document.getElementById('ctaSub').textContent = 'Buat room, undang grup, berangkat bareng';
         document.getElementById('rideTimer').textContent = '00:00:00';
         document.getElementById('activeRideTimer').textContent = '00:00:00';
       }
@@ -1967,7 +2526,7 @@
         openSheet('riderSheet');
       }
 
-      /* ---------- voice room (simulated) ---------- */
+      /* ---------- voice grup (simulated) ---------- */
       const voiceState = {
         joined: false,
         joining: false,
@@ -1993,6 +2552,215 @@
       let voiceTestTimer = null;
       let voiceConnectTimer = null;
 
+      /* ---------- LiveKit Cloud (real voice, falls back to simulation) ---------- */
+      const lk = { room: null, joining: false, connected: false };
+
+      function lkBase() {
+        return 'http://' + (window.location.hostname || 'localhost') + ':8787';
+      }
+
+      function lkSession() {
+        const s = typeof loadSession === 'function' ? loadSession() : null;
+        const raw = (s && (s.username || s.email)) || 'bagus';
+        return {
+          identity: String(raw).replace(/[^a-zA-Z0-9._-]/g, '-').slice(0, 48),
+          name: (s && s.name) || 'Bagus'
+        };
+      }
+
+      async function lkAvailable() {
+        if (!window.LivekitClient) return false;
+        try {
+          const ctrl = new AbortController();
+          const timer = window.setTimeout(function () { ctrl.abort(); }, 1500);
+          const res = await fetch(lkBase() + '/health', { cache: 'no-store', signal: ctrl.signal });
+          window.clearTimeout(timer);
+          if (!res.ok) return false;
+          const data = await res.json();
+          return Boolean(data && data.configured);
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function lkApplyOutput() {
+        if (!lk.room) return;
+        const els = Array.prototype.slice.call(document.querySelectorAll('audio[data-lk-audio]'));
+        if (!els.length) return;
+        const apply = function (deviceId) {
+          els.forEach(function (el) {
+            if (typeof el.setSinkId === 'function') el.setSinkId(deviceId).catch(function () {});
+          });
+        };
+        if (voiceState.output === 'speaker' || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+          apply('default');
+          return;
+        }
+        navigator.mediaDevices.enumerateDevices().then(function (devices) {
+          const want = voiceState.output === 'bluetooth' ? /bluetooth/i : /earpiece|receiver|headset/i;
+          const found = devices.filter(function (d) { return d.kind === 'audiooutput'; })
+            .find(function (d) { return want.test(d.label); });
+          apply(found ? found.deviceId : 'default');
+        }).catch(function () { apply('default'); });
+      }
+
+      function lkRow(participant, self) {
+        const LK = window.LivekitClient;
+        const name = self ? (participant.name || 'Kamu') : (participant.name || participant.identity || 'Rider');
+        const initial = String(name).trim().charAt(0).toUpperCase() || 'R';
+        let micOn = Boolean(participant.isMicrophoneEnabled);
+        if (!self && participant.getTrackPublication) {
+          const pub = participant.getTrackPublication(LK.Track.Source.Microphone);
+          if (pub) micOn = !pub.isMuted;
+        }
+        const speaking = Boolean(participant.isSpeaking);
+        let meta = 'Tersambung';
+        let badge = '<span class="badge badge--ok"><svg class="ic"><use href="#i-check"/></svg>Gabung</span>';
+        let avatarClass = self ? 'avatar--self' : '';
+        if (!micOn) {
+          meta = 'Mute';
+          badge = '<span class="badge badge--outline">Mute</span>';
+        } else if (speaking) {
+          meta = 'Sedang bicara';
+          badge = '<span class="badge badge--accent"><span class="dot dot--accent dot--live"></span>Bicara</span>';
+          avatarClass = 'avatar--self';
+        }
+        return '<div class="list-row" style="cursor:default">' +
+          '<span class="avatar ' + avatarClass + '">' + initial + '</span>' +
+          '<div class="list-row__body"><div class="list-row__title">' + esc(name) +
+          (self ? ' <span class="badge badge--accent" style="height:18px;font-size:11px;padding:0 6px">Kamu</span>' : '') +
+          '</div><div class="list-row__meta">' + meta + '</div></div>' + badge + '</div>';
+      }
+
+      function lkParticipantsHtml() {
+        if (!lk.room) return '';
+        const rows = [lkRow(lk.room.localParticipant, true)];
+        lk.room.remoteParticipants.forEach(function (p) { rows.push(lkRow(p, false)); });
+        return rows.join('');
+      }
+
+      function lkNotice() {
+        const el = document.getElementById('voiceNoticeText');
+        if (!el) return;
+        el.textContent = lk.room
+          ? 'LiveKit Cloud · audio dikirim ke room, tidak direkam'
+          : 'Simulasi UI · tidak ada audio yang dikirim atau direkam';
+      }
+
+      function lkBindRoom(room) {
+        const LK = window.LivekitClient;
+        const refresh = function () {
+          voiceState.speaking = Boolean(room.localParticipant && room.localParticipant.isSpeaking);
+          renderVoiceParticipants();
+          syncVoiceUI();
+        };
+
+        room.on(LK.RoomEvent.ParticipantConnected, refresh)
+          .on(LK.RoomEvent.ParticipantDisconnected, refresh)
+          .on(LK.RoomEvent.ActiveSpeakersChanged, refresh)
+          .on(LK.RoomEvent.TrackMuted, refresh)
+          .on(LK.RoomEvent.TrackUnmuted, refresh)
+          .on(LK.RoomEvent.LocalTrackPublished, refresh)
+          .on(LK.RoomEvent.LocalTrackUnpublished, refresh)
+          .on(LK.RoomEvent.TrackSubscribed, function (track) {
+            if (track.kind === LK.Track.Kind.Audio) {
+              const el = track.attach();
+              el.setAttribute('data-lk-audio', '');
+              el.autoplay = true;
+              el.playsInline = true;
+              document.body.appendChild(el);
+              lkApplyOutput();
+            }
+            refresh();
+          })
+          .on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+            track.detach().forEach(function (el) { el.remove(); });
+            refresh();
+          })
+          .on(LK.RoomEvent.Disconnected, function () {
+            lk.room = null;
+            lk.connected = false;
+            if (voiceState.joined) leaveVoice(true);
+          });
+      }
+
+      async function lkJoin() {
+        if (!(await lkAvailable())) return false;
+        if (lk.room) return true;
+        if (lk.joining) return false;
+        lk.joining = true;
+        const LK = window.LivekitClient;
+        const session = lkSession();
+        try {
+          const params = new URLSearchParams({ room: 'sunrise-run', identity: session.identity, name: session.name });
+          const ctrl = new AbortController();
+          const timer = window.setTimeout(function () { ctrl.abort(); }, 4000);
+          const res = await fetch(lkBase() + '/token?' + params.toString(), { cache: 'no-store', signal: ctrl.signal });
+          window.clearTimeout(timer);
+          if (!res.ok) throw new Error('token HTTP ' + res.status);
+          const data = await res.json();
+          const room = new LK.Room({ adaptiveStream: false, dynacast: false });
+          lkBindRoom(room);
+          await Promise.race([
+            room.connect(data.url, data.token, { autoSubscribe: true }),
+            new Promise(function (_, reject) {
+              window.setTimeout(function () { reject(new Error('connect timeout')); }, 9000);
+            })
+          ]);
+          lk.room = room;
+          lk.connected = true;
+          // Publish the mic without blocking the join: a slow audio device must
+          // not leave the UI stuck on "Menyambung…".
+          room.localParticipant.setMicrophoneEnabled(true, {
+            noiseSuppression: voiceState.noise,
+            echoCancellation: true,
+            autoGainControl: true
+          }).then(function () {
+            voiceState.muted = false;
+            syncVoiceUI();
+            renderVoiceParticipants();
+          }).catch(function () {
+            voiceState.muted = true;
+            syncVoiceUI();
+            toast('Mikrofon belum diizinkan · kamu gabung dalam mode mute');
+          });
+          lkApplyOutput();
+          lkNotice();
+          return true;
+        } catch (err) {
+          console.warn('[LiveKit] gagal gabung:', err);
+          if (lk.room) { try { lk.room.disconnect(); } catch (e) { /* noop */ } }
+          lk.room = null;
+          lk.connected = false;
+          return false;
+        } finally {
+          lk.joining = false;
+        }
+      }
+
+      function lkLeave() {
+        if (lk.room) {
+          try { lk.room.disconnect(); } catch (err) { /* noop */ }
+        }
+        document.querySelectorAll('audio[data-lk-audio]').forEach(function (el) { el.remove(); });
+        lk.room = null;
+        lk.connected = false;
+        lk.joining = false;
+        lkNotice();
+      }
+
+      function lkSetMuted(muted) {
+        if (!lk.room) return;
+        lk.room.localParticipant.setMicrophoneEnabled(!muted, {
+          noiseSuppression: voiceState.noise,
+          echoCancellation: true,
+          autoGainControl: true
+        }).catch(function () {
+          voiceState.muted = true;
+          syncVoiceUI();
+        });
+      }
+
       function voiceModeLabel() {
         return voiceState.mode === 'ptt' ? 'Tekan untuk bicara' : 'Mic terbuka';
       }
@@ -2002,12 +2770,17 @@
       }
 
       function voiceJoinedCount() {
+        if (lk.room) return lk.room.remoteParticipants.size + 1;
         return voicePeople.filter(function (p) { return p.joined; }).length + (voiceState.joined ? 1 : 0);
       }
 
       function renderVoiceParticipants() {
         const list = document.getElementById('voiceParticipants');
         if (!list) return;
+        if (lk.room && voiceState.joined) {
+          list.innerHTML = lkParticipantsHtml();
+          return;
+        }
         list.innerHTML = voicePeople.map(function (p) {
           let meta = 'Tersambung';
           let badge = '<span class="badge badge--ok"><svg class="ic"><use href="#i-check"/></svg>Gabung</span>';
@@ -2104,7 +2877,7 @@
         if (modeHint) {
           modeHint.textContent = voiceState.mode === 'ptt'
             ? 'Tahan tombol bicara di bawah untuk bicara, lepas untuk mute.'
-            : 'Mic aktif saat tersambung. Atur mute di dalam voice room.';
+            : 'Mic aktif saat tersambung · atur mute di dalam voice grup';
         }
         const testHint = document.getElementById('voiceTestHint');
         if (testHint) testHint.textContent = voiceState.testing ? 'Mendengarkan…' : 'Cek level suara sebelum berangkat';
@@ -2160,7 +2933,7 @@
           }
         }
 
-        const meta = voiceModeLabel() + ' · ' + voiceOutputLabel() + (voiceState.autoJoin ? ' · auto-join' : '');
+        const meta = voiceModeLabel() + ' · ' + voiceOutputLabel() + (voiceState.autoJoin ? ' · otomatis' : '');
         const profileMeta = document.getElementById('profileVoiceMeta');
         if (profileMeta) profileMeta.textContent = meta;
         const settingsMeta = document.getElementById('settingsVoiceMeta');
@@ -2180,7 +2953,7 @@
         }, 3600);
       }
 
-      function joinVoice(auto) {
+      async function joinVoice(auto) {
         if (voiceState.joined || voiceState.joining) return;
         if (voiceState.permission !== 'granted') { requestVoicePermission('join'); return; }
         voiceState.joining = true;
@@ -2188,6 +2961,23 @@
         voiceState.muted = false;
         voiceState.speaking = false;
         syncVoiceUI();
+
+        const live = await lkJoin();
+        if (live) {
+          voiceState.joining = false;
+          voiceState.joined = true;
+          if (voiceState.mode === 'ptt') {
+            voiceState.muted = true;
+            lkSetMuted(true);
+          }
+          syncVoiceUI();
+          renderVoiceParticipants();
+          lkNotice();
+          if (!auto) toast('Kamu gabung voice · ' + voiceJoinedCount() + ' rider');
+          return;
+        }
+
+        // LiveKit belum dikonfigurasi / gagal: pakai simulasi seperti sebelumnya.
         window.clearTimeout(voiceConnectTimer);
         voiceConnectTimer = window.setTimeout(function () {
           voiceState.joining = false;
@@ -2200,6 +2990,7 @@
       }
 
       function leaveVoice(silent) {
+        lkLeave();
         voiceState.joined = false;
         voiceState.joining = false;
         voiceState.speaking = false;
@@ -2216,6 +3007,12 @@
       function requestVoicePermission(action) {
         voiceState.pending = action;
         openDialog('micDialog');
+        lkAvailable().then(function (ok) {
+          const meta = document.getElementById('micDialogMeta');
+          if (meta) meta.textContent = ok
+            ? 'LiveKit Cloud akan meminta izin mikrofon browser'
+            : 'Di prototipe ini izin disimulasikan — tidak ada audio yang diambil';
+        });
       }
 
       function voicePrimary() {
@@ -2235,21 +3032,23 @@
         if (!voiceState.joined) { voicePrimary(); return; }
         if (voiceState.mode === 'ptt') return;
         voiceState.muted = !voiceState.muted;
+        lkSetMuted(voiceState.muted);
         syncVoiceUI();
         toast(voiceState.muted ? 'Mikrofon di-mute' : 'Mikrofon aktif');
       }
 
       function setVoiceMode(mode) {
         voiceState.mode = mode;
-        if (mode === 'ptt') { voiceState.muted = true; voiceState.speaking = false; }
-        else { voiceState.muted = false; }
+        if (mode === 'ptt') { voiceState.muted = true; voiceState.speaking = false; lkSetMuted(true); }
+        else { voiceState.muted = false; lkSetMuted(false); }
         syncVoiceUI();
       }
 
       function setVoiceOutput(output) {
         voiceState.output = output;
+        lkApplyOutput();
         syncVoiceUI();
-        toast('Output: ' + voiceOutputLabel());
+        toast('Keluaran audio: ' + voiceOutputLabel());
       }
 
       function startVoiceTest() {
@@ -2270,11 +3069,13 @@
           if (voiceState.mode !== 'ptt' || !voiceState.joined) return;
           if (e) e.preventDefault();
           voiceState.speaking = true;
+          lkSetMuted(false);
           syncVoiceUI();
         };
         const stop = function () {
           if (voiceState.mode !== 'ptt' || !voiceState.speaking) return;
           voiceState.speaking = false;
+          lkSetMuted(true);
           syncVoiceUI();
         };
         el.addEventListener('pointerdown', start);
@@ -2300,12 +3101,24 @@
       });
 
       document.addEventListener('change', function (e) {
+        const setting = e.target.closest('[data-setting]');
+        if (setting && sb && currentUser) {
+          const patch = {};
+          patch[setting.dataset.setting] = setting.checked;
+          sb.from('user_settings').update(patch).eq('user_id', currentUser.id).then(function () {});
+          return;
+        }
         const toggle = e.target.closest('[data-voice-toggle]');
         if (!toggle) return;
         const key = toggle.dataset.voiceToggle;
         if (key !== 'autoJoin' && key !== 'noise') return;
         voiceState[key] = toggle.checked;
         syncVoiceUI();
+        if (sb && currentUser) {
+          const patch = {};
+          patch[key === 'autoJoin' ? 'voice_autojoin' : 'noise_suppression'] = toggle.checked;
+          sb.from('user_settings').update(patch).eq('user_id', currentUser.id).then(function () {});
+        }
       });
 
       /* ---------- map rider sheet (collapsed by default) ---------- */
@@ -2494,7 +3307,13 @@
 
       function roomDestSummary(points) {
         if (!points.length) return 'Tanpa tujuan';
-        if (points.length === 1) return pointLabel(points[0]);
+        if (points.length === 1) {
+          const p = points[0];
+          const name = String(p.name || '').toLowerCase();
+          const detail = String(p.detail || '');
+          if (name && detail.toLowerCase().indexOf(name) === 0) return detail;
+          return pointLabel(p);
+        }
         return points.length + ' race point · ' + points.map(function (p) { return p.name; }).join(' → ');
       }
 
@@ -2503,7 +3322,7 @@
         if (!box) return;
         box.innerHTML = points.map(function (p, i) {
           return '<span class="route-chip"><b>' + (i + 1) + '</b><span>' + esc(p.name) + '</span></span>';
-        }).join('') || '<p class="caption">Tanpa tujuan — grup menentukan titik di jalan.</p>';
+        }).join('') || '<p class="caption">Tanpa tujuan — grup menentukan titik di jalan</p>';
         const count = document.getElementById('reviewPointCount');
         if (count) count.textContent = points.length + ' titik';
       }
@@ -2551,30 +3370,59 @@
         });
       }
 
+      /* Mapbox Search Box — POI-aware search. Geocoding v5 only indexes places
+         and addresses, so business names like "warisan coffee" never matched. */
+      let searchSession = '';
+
+      function newSearchSession() {
+        searchSession = 'rt-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+        return searchSession;
+      }
+
+      function featureLabel(type) {
+        switch (type) {
+          case 'poi': return 'Tempat';
+          case 'address': return 'Alamat';
+          case 'street': return 'Jalan';
+          case 'place':
+          case 'locality': return 'Kota';
+          case 'neighborhood': return 'Daerah';
+          default: return '';
+        }
+      }
+
+      function searchboxToken() {
+        return window.RIDETOGETHER_MAPBOX_TOKEN || '';
+      }
+
       async function searchPlaces(query) {
         const q = query.trim();
         if (q.length < 2) return [];
         const local = localSearch(q);
-        const token = window.RIDETOGETHER_MAPBOX_TOKEN || '';
+        const token = searchboxToken();
         if (!token) return local;
         try {
-          const url = 'https://api.mapbox.com/geocoding/v5/mapbox.places/' + encodeURIComponent(q) +
-            '.json?autocomplete=true&limit=5&language=id&country=id&proximity=107.61,-6.83&access_token=' +
-            encodeURIComponent(token);
+          const url = 'https://api.mapbox.com/search/searchbox/v1/suggest' +
+            '?q=' + encodeURIComponent(q) +
+            '&access_token=' + encodeURIComponent(token) +
+            '&session_token=' + encodeURIComponent(searchSession || newSearchSession()) +
+            '&language=id&country=id&limit=6&proximity=107.61,-6.83' +
+            '&types=poi,address,place,locality,neighborhood,street';
           const res = await fetch(url);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
-          const remote = (data.features || []).map(function (f) {
-            const context = (f.context || []).filter(function (c) {
-              return !/^\d{4,6}$/.test(c.text);
-            }).slice(0, 2).map(function (c) { return c.text; }).join(', ');
+          const remote = (data.suggestions || []).map(function (s) {
+            const place = (s.context && s.context.place && s.context.place.name) || '';
             return {
-              name: f.text,
-              detail: context,
-              full: f.place_name,
-              coord: f.center
+              name: s.name || place || s.place_formatted || q,
+              detail: s.place_formatted || place,
+              full: s.place_formatted || s.name || q,
+              coord: null,
+              mapboxId: s.mapbox_id,
+              type: featureLabel(s.feature_type),
+              featureType: s.feature_type
             };
-          });
+          }).filter(function (p) { return p.mapboxId && p.name; });
           const seen = local.map(function (p) { return p.name.toLowerCase(); });
           return local.concat(remote.filter(function (p) {
             return seen.indexOf(p.name.toLowerCase()) === -1;
@@ -2584,9 +3432,58 @@
         }
       }
 
+      async function retrievePlace(hit) {
+        if (!hit || hit.coord || !hit.mapboxId) return hit;
+        const token = searchboxToken();
+        if (!token) return hit;
+        try {
+          const url = 'https://api.mapbox.com/search/searchbox/v1/retrieve/' +
+            encodeURIComponent(hit.mapboxId) +
+            '?access_token=' + encodeURIComponent(token) +
+            '&session_token=' + encodeURIComponent(searchSession || newSearchSession());
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const f = (data.features || [])[0];
+          if (!f) return hit;
+          const props = f.properties || {};
+          const coord = (f.geometry && f.geometry.coordinates) ||
+            (props.coordinates && [props.coordinates.longitude, props.coordinates.latitude]);
+          if (!coord) return hit;
+          newSearchSession(); // a retrieve ends the Search Box session
+          const addr = props.full_address || props.place_formatted || hit.full;
+          return Object.assign({}, hit, {
+            coord: coord,
+            full: addr,
+            detail: props.place_formatted || hit.detail,
+            type: hit.type || featureLabel(props.feature_type)
+          });
+        } catch (err) {
+          return hit;
+        }
+      }
+
       async function geocodeOne(query) {
         const list = await searchPlaces(query);
-        return list.length ? list[0] : null;
+        if (!list.length) return null;
+        const q = query.toLowerCase().trim();
+        const exact = list.find(function (h) { return (h.name || '').toLowerCase() === q; });
+        const poi = list.find(function (h) { return h.featureType === 'poi' || h.type === 'Tempat'; });
+        return retrievePlace(exact || poi || list[0]);
+      }
+
+      async function chooseSuggestion(point, hit, row) {
+        if (!point || !hit) return;
+        const box = row.querySelector('.suggest');
+        if (box) { box.hidden = false; box.innerHTML = '<div class="suggest__empty">Mengambil lokasi…</div>'; }
+        const resolved = await retrievePlace(hit);
+        if (!resolved || !resolved.coord) {
+          if (box) box.innerHTML = '<div class="suggest__empty">Titik tidak ditemukan · coba nama lain</div>';
+          const hint = row.querySelector('.race-point__hint');
+          if (hint) hint.textContent = 'Lokasi tidak ditemukan. Pilih dari saran.';
+          return;
+        }
+        applySuggestion(point, resolved, row);
       }
 
       function renderRacePoints(focusId) {
@@ -2648,12 +3545,14 @@
           if (input.value.trim() !== q) return;
           point.suggestions = list;
           if (!list.length) {
-            box.innerHTML = '<div class="suggest__empty">Tidak ada hasil. Coba nama lain.</div>';
+            box.innerHTML = '<div class="suggest__empty">Tidak ada hasil · coba nama lain</div>';
             return;
           }
           box.innerHTML = list.map(function (hit, i) {
+            const sub = hit.full || hit.detail || '';
+            const meta = hit.type ? hit.type + ' · ' + sub : sub;
             return '<button type="button" data-sug="' + i + '"><b>' + esc(hit.name) + '</b>' +
-              '<small>' + esc(hit.full || hit.detail || '') + '</small></button>';
+              '<small>' + esc(meta) + '</small></button>';
           }).join('');
         }, 320);
       }
@@ -2696,11 +3595,13 @@
           if (!point || point.coord) return;
           const query = point.name.trim();
           if (query.length < 3) return;
+          const hint = row.querySelector('.race-point__hint');
+          if (hint) hint.textContent = 'Mencari lokasi…';
           window.setTimeout(async function () {
             if (point.coord) return;
             const hit = await geocodeOne(query);
             if (point.coord) return;
-            if (hit) {
+            if (hit && hit.coord) {
               applySuggestion(point, hit, row);
             } else {
               row.classList.add('is-invalid');
@@ -2717,7 +3618,7 @@
           const point = findPoint(row.dataset.pointId);
           if (!point) return;
           const hit = (point.suggestions || [])[Number(btn.dataset.sug)];
-          if (hit) applySuggestion(point, hit, row);
+          if (hit) chooseSuggestion(point, hit, row);
         });
       }
 
@@ -2753,17 +3654,744 @@
         return { name: name, dest: dest, points: points };
       }
 
-      function createRoom() {
+      function roomPointsFromDetails(details) {
+        return details.points.map(function (p) {
+          return {
+            name: p.name,
+            address: p.full || p.detail || '',
+            mapbox_id: p.mapboxId || null,
+            lng: p.coord[0],
+            lat: p.coord[1]
+          };
+        });
+      }
+
+      function renderLobbyMembers(members, room) {
+        const list = document.getElementById('lobbyMembers');
+        const count = document.getElementById('lobbyMemberCount');
+        if (count) count.textContent = (members ? members.length : 0) + ' / ' + ((room && room.max_members) || 8);
+        if (!list) return;
+        if (!members || !members.length) {
+          list.innerHTML = '<div class="list-row" style="cursor:default">' +
+            '<span class="avatar" data-self-avatar>?</span>' +
+            '<div class="list-row__body"><div class="list-row__title">Belum ada anggota</div>' +
+            '<div class="list-row__meta">Bagikan kode undangan</div></div></div>';
+          return;
+        }
+        const me = currentUser && currentUser.id;
+        list.innerHTML = members.map(function (m) {
+          const self = m.user_id === me;
+          const name = m.name || m.username || 'Rider';
+          const initial = String(name).trim().charAt(0).toUpperCase() || 'R';
+          const meta = m.ready_state === 'weak' ? 'GPS lemah'
+            : m.ready_state === 'not_ready' ? 'Belum siap' : 'GPS aktif';
+          return '<div class="list-row" style="cursor:default">' +
+            '<span class="avatar ' + (self ? 'avatar--self' : '') + '">' + initial + '</span>' +
+            '<div class="list-row__body"><div class="list-row__title">' + esc(name) +
+            (self ? ' <span class="badge badge--accent" style="height:18px;font-size:11px;padding:0 6px">Kamu</span>' : '') +
+            '</div><div class="list-row__meta">' + meta + '</div></div>' +
+            '<span class="badge badge--ok"><svg class="ic"><use href="#i-check"/></svg>Siap</span></div>';
+        }).join('');
+      }
+
+      function applyRoomPayload(payload) {
+        if (!payload || !payload.room) return null;
+        currentRoom = payload.room;
+        if (sb && currentRoom) {
+          sb.from('room_settings')
+            .select('alert_distance_m,alert_delay_s')
+            .eq('room_id', currentRoom.id)
+            .single()
+            .then(function (res) { if (res.data) liveSettings = res.data; })
+            .catch(function () {});
+        }
+        const points = (payload.points || []).map(function (p) {
+          return {
+            id: p.id,
+            name: p.name,
+            detail: p.address || '',
+            full: p.address || '',
+            coord: [p.lng, p.lat],
+            mapboxId: p.mapbox_id
+          };
+        });
+        const members = payload.members || [];
+        currentMembers = members;
+        document.querySelectorAll('[data-room-name]').forEach(function (el) { el.textContent = currentRoom.name; });
+        document.querySelectorAll('[data-room-dest]').forEach(function (el) { el.textContent = roomDestSummary(points); });
+        document.querySelectorAll('[data-room-code]').forEach(function (el) { el.textContent = formatRoomCode(currentRoom.code); });
+        renderLobbyPoints(points);
+        renderLobbyMembers(members, currentRoom);
+        renderSummaryPoints(points);
+        if (window.RTMap) window.RTMap.setRacePoints(points);
+        return points;
+      }
+
+      async function createRoom() {
         const details = applyRoomDetails();
         if (!details) return;
-        document.querySelectorAll('[data-room-name]').forEach(function (el) { el.textContent = details.name; });
-        document.querySelectorAll('[data-room-dest]').forEach(function (el) { el.textContent = details.dest; });
-        renderLobbyPoints(details.points);
-        renderSummaryPoints(details.points);
-        if (window.RTMap) window.RTMap.setRacePoints(details.points);
-        closeOverlays();
-        show('lobby');
-        toast('Room dibuat · bagikan kode RT-4821');
+
+        if (!sb) {
+          document.querySelectorAll('[data-room-name]').forEach(function (el) { el.textContent = details.name; });
+          document.querySelectorAll('[data-room-dest]').forEach(function (el) { el.textContent = details.dest; });
+          renderLobbyPoints(details.points);
+          renderSummaryPoints(details.points);
+          if (window.RTMap) window.RTMap.setRacePoints(details.points);
+          closeOverlays();
+          show('lobby');
+          toast('Room dibuat · bagikan kode RT-4821');
+          return;
+        }
+
+        const btn = document.querySelector('#reviewSheet [data-action="create-room"]');
+        if (btn && btn.disabled) return;
+        if (btn) setBusy(btn, true, 'Membuat…');
+        try {
+          const res = await sb.rpc('create_room', {
+            p_name: details.name,
+            p_max_members: Number(memberOutput.textContent) || 8,
+            p_alert_distance: Math.round(Number(distanceRange.value) * 1000),
+            p_alert_delay: Number(delayRange.value),
+            p_points: roomPointsFromDetails(details)
+          });
+          if (res.error) throw res.error;
+          applyRoomPayload(res.data);
+          closeOverlays();
+          show('lobby');
+          toast('Room dibuat · bagikan kode ' + formatRoomCode(currentRoom.code));
+        } catch (err) {
+          toast('Gagal membuat room: ' + (err.message || 'jalankan 18_room_rpc.sql'));
+        } finally {
+          if (btn) setBusy(btn, false);
+        }
+      }
+
+      /* ---------- web push ---------- */
+      function updatePushUI() {
+        const btn = document.getElementById('pushBtn');
+        const hint = document.getElementById('pushHint');
+        if (!btn) return;
+        const on = window.RTPush && window.RTPush.enabled && window.RTPush.enabled();
+        btn.textContent = on ? 'Tes' : 'Aktifkan';
+        btn.dataset.action = on ? 'push-test' : 'push-enable';
+        if (hint) hint.textContent = on ? 'Aktif · klik Tes untuk mencoba' : 'Aktifkan untuk menerima alert saat app tertutup';
+      }
+
+      async function handlePushAction(btn) {
+        if (!window.RTPush) { toast('Browser ini tidak mendukung Web Push'); return; }
+        if (btn.dataset.action === 'push-enable') {
+          try {
+            const sub = await window.RTPush.enable();
+            if (sb && currentUser && sub && sub.endpoint) {
+              try {
+                await sb.from('push_tokens').upsert(
+                  { user_id: currentUser.id, platform: 'web', token: JSON.stringify(sub) },
+                  { onConflict: 'user_id,token' }
+                );
+              } catch (e) { /* subscription still lives in the push server */ }
+            }
+            updatePushUI();
+            toast('Notifikasi browser aktif');
+          } catch (err) {
+            toast(err.message || 'Gagal mengaktifkan notifikasi');
+          }
+          return;
+        }
+        try {
+          const res = await window.RTPush.test();
+          toast('Notifikasi tes dikirim · ' + (res.sent || 0) + ' perangkat');
+        } catch (err) {
+          toast(err.message || 'Gagal mengirim notifikasi');
+        }
+      }
+
+      /* ---------- ride summary ---------- */
+      function updateSummary(stats) {
+        if (!stats) return;
+        const km = ((stats.distance_m || 0) / 1000).toFixed(1).replace('.', ',');
+        const duration = formatRideDuration(stats.duration_s || 0);
+        const moving = formatRideDuration(stats.moving_s || 0);
+        const avg = Math.round(stats.avg_speed || 0);
+        const max = Math.round(stats.max_speed || 0);
+        const stopped = Math.max(0, Math.floor((stats.stopped_s || 0) / 60));
+        const riders = stats.riders || 1;
+
+        const set = function (id, value) { const el = document.getElementById(id); if (el) el.textContent = value; };
+        set('summarySubtitle', formatRideDate(stats.date ? stats.date.toISOString() : new Date().toISOString()) + ' · ' + (stats.name || 'Sunrise Run'));
+        set('summaryRouteDistance', km + ' km');
+        set('summaryRouteDuration', duration);
+        set('summaryRouteRiders', riders + ' orang');
+        const distEl = document.getElementById('summaryMetricDistance');
+        if (distEl) distEl.innerHTML = km + '<small>km</small>';
+        set('summaryMetricDuration', duration);
+        set('summaryMetricMoving', moving);
+        const avgEl = document.getElementById('summaryMetricAvg');
+        if (avgEl) avgEl.innerHTML = avg + '<small>km/j</small>';
+        const maxEl = document.getElementById('summaryMetricMax');
+        if (maxEl) maxEl.innerHTML = max + '<small>km/j</small>';
+        const stopEl = document.getElementById('summaryMetricStopped');
+        if (stopEl) stopEl.innerHTML = stopped + '<small>mnt</small>';
+        set('summaryGroupCount', riders + ' rider');
+      }
+
+      /* ---------- settings ---------- */
+      async function loadSettings() {
+        if (!sb || !currentUser) return;
+        try {
+          const res = await sb.from('user_settings').select('*').eq('user_id', currentUser.id).single();
+          if (res.data) {
+            document.querySelectorAll('[data-setting]').forEach(function (el) {
+              const key = el.dataset.setting;
+              if (key in res.data) el.checked = Boolean(res.data[key]);
+            });
+            const dist = document.getElementById('settingsAlertDistance');
+            if (dist) dist.textContent = ((res.data.alert_distance_m || 2000) / 1000).toFixed(1).replace('.', ',') + ' km';
+            const delay = document.getElementById('settingsAlertDelay');
+            if (delay) delay.textContent = (res.data.alert_delay_s || 60) + ' dtk';
+          }
+          const contacts = await sb.from('emergency_contacts')
+            .select('id,name,phone,relation')
+            .eq('user_id', currentUser.id)
+            .order('created_at', { ascending: true });
+          const box = document.getElementById('settingsContacts');
+          if (box && contacts.data && contacts.data.length) {
+            box.innerHTML = contacts.data.map(function (c) {
+              return '<div class="setting-row">' +
+                '<span class="menu__icon"><svg class="ic"><use href="#i-phone"/></svg></span>' +
+                '<div class="setting-row__body"><b>' + esc(c.name) + '</b><small>' + esc(c.phone) + '</small></div>' +
+                '<span class="badge">' + esc(c.relation || 'Kontak') + '</span></div>';
+            }).join('');
+          } else if (box) {
+            box.innerHTML = '<div class="notice"><svg class="ic"><use href="#i-phone"/></svg><div>Belum ada kontak darurat · tambahkan kontak untuk SOS</div></div>';
+          }
+        } catch (err) {
+          console.warn('[settings]', err);
+        }
+      }
+
+      /* ---------- groups / rooms ---------- */
+      async function openRoomById(roomId) {
+        if (!sb || !roomId) return;
+        try {
+          const res = await sb.rpc('room_details', { p_room: roomId });
+          if (res.error) throw res.error;
+          applyRoomPayload(res.data);
+          show('lobby');
+        } catch (err) {
+          toast(err.message || 'Gagal membuka room');
+        }
+      }
+
+      async function loadGroups() {
+        if (!sb || !currentUser) return;
+        try {
+          const res = await sb.from('room_members')
+            .select('room_id,joined_at,left_at,rooms(id,name,code,status,visibility,max_members,created_at,ended_at)')
+            .eq('user_id', currentUser.id)
+            .order('joined_at', { ascending: false })
+            .limit(30);
+          if (res.error) throw res.error;
+          const rows = res.data || [];
+          const seen = {};
+          const rooms = [];
+          rows.forEach(function (row) {
+            const room = row.rooms;
+            if (!room || seen[room.id]) return;
+            seen[room.id] = true;
+            rooms.push(room);
+          });
+          const dyn = document.getElementById('groupsDynamic');
+          const stat = document.getElementById('groupsStatic');
+          if (!dyn || !stat) return;
+
+          const active = rooms.filter(function (r) { return r.status !== 'ended'; });
+          const ended = rooms.filter(function (r) { return r.status === 'ended'; });
+
+          const activeHtml = active.length ? active.map(function (r) {
+            const badge = r.status === 'active'
+              ? '<span class="badge badge--accent"><span class="dot dot--accent dot--live"></span>Live</span>'
+              : '<span class="badge badge--outline">Menunggu</span>';
+            return '<div class="card card--flush" style="margin-bottom:12px">' +
+              '<div style="padding:16px 16px 0"><div class="room-hero__top"><div>' +
+                '<p class="room-hero__name" style="font-size:20px">' + esc(r.name) + '</p>' +
+                '<p class="room-hero__dest"><svg class="ic"><use href="#i-pin"/></svg>Kode ' + formatRoomCode(r.code) + '</p>' +
+              '</div>' + badge + '</div></div>' +
+              '<div style="padding:14px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">' +
+                '<span class="caption">Maks ' + r.max_members + ' rider</span>' +
+                '<button class="btn btn--sm btn--quiet" data-action="open-room" data-room-id="' + r.id + '">Buka room<svg class="ic ic-14"><use href="#i-chevron"/></svg></button>' +
+              '</div></div>';
+          }).join('') : '<div class="notice"><svg class="ic"><use href="#i-users"/></svg><div>Belum ada room aktif · buat room baru untuk mulai touring</div></div>';
+
+          const endedHtml = ended.length ? '<div class="section-gap"><div class="section-head"><h2>Room selesai</h2><button data-go="history">Riwayat</button></div>' +
+            ended.map(function (r) {
+              return '<div class="ride-card" data-go="history" style="width:100%;margin-bottom:8px">' +
+                '<span class="thumb"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#EF4444"/></svg></span>' +
+                '<span class="ride-card__body"><b>' + esc(r.name) + '</b><small>' + (r.ended_at ? formatRideDate(r.ended_at) : 'Selesai') + '</small></span>' +
+                '<span class="ride-card__right"><b>' + formatRoomCode(r.code) + '</b><small>selesai</small></span></div>';
+            }).join('') + '</div>' : '';
+
+          dyn.innerHTML = activeHtml + endedHtml;
+          stat.hidden = true;
+          dyn.hidden = false;
+        } catch (err) {
+          console.warn('[groups]', err);
+        }
+      }
+
+      /* ---------- explore routes ---------- */
+      function routeArt(tall) {
+        const h = tall ? 104 : 78;
+        const y = tall ? 96 : 64;
+        return '<svg viewBox="0 0 350 ' + h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<rect width="350" height="' + h + '" fill="#0d1219"/>' +
+          '<g fill="none" stroke="#1b2734" stroke-width="1.2">' +
+            '<path d="M-10 24c40-12 70 14 110 6s60-26 100-14 80 34 120 18 50-10 70-4"/>' +
+            '<path d="M-10 52c40-12 70 14 110 6s60-26 100-14 80 34 120 18 50-10 70-4"/>' +
+            '<path d="M-10 80c40-12 70 14 110 6s60-26 100-14 80 34 120 18 50-10 70-4"/>' +
+          '</g>' +
+          '<path d="M30 ' + y + 'c34 0 30-20 60-24s50 6 78-4 46-10 74-4 46 6 78 12" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="30" cy="' + y + '" r="3.4" fill="#EF4444"/>' +
+        '</svg>';
+      }
+
+      async function loadExplore() {
+        if (!sb) return;
+        try {
+          const res = await sb.from('routes')
+            .select('name,region,distance_m,elevation_m,popularity,one_way')
+            .order('popularity', { ascending: false })
+            .limit(20);
+          if (res.error) throw res.error;
+          const routes = res.data || [];
+          if (!routes.length) return;
+          const dyn = document.getElementById('exploreDynamic');
+          const stat = document.getElementById('exploreStatic');
+          if (!dyn || !stat) return;
+
+          const card = function (r, featured) {
+            const km = r.distance_m ? (r.distance_m / 1000).toFixed(1).replace('.', ',') + ' km' : '';
+            const meta = [];
+            if (r.elevation_m) meta.push('<span><svg class="ic"><use href="#i-mountain"/></svg>' + r.elevation_m.toLocaleString('id-ID') + ' m</span>');
+            if (r.one_way) meta.push('<span><svg class="ic"><use href="#i-route"/></svg>1 arah</span>');
+            else if (r.popularity) meta.push('<span><svg class="ic"><use href="#i-users"/></svg>' + r.popularity + ' touring</span>');
+            return '<button class="route-card"' + (featured ? '' : ' style="margin-bottom:10px"') + ' data-toast="Detail rute segera hadir">' +
+              '<div class="route-card__art"' + (featured ? '' : ' style="height:78px"') + '>' + routeArt(featured) +
+              (featured ? '<span class="route-card__badge badge badge--accent">Populer</span>' : '') +
+              '</div>' +
+              '<div class="route-card__body"><b>' + esc(r.name) + (km ? ' <span>' + km + '</span>' : '') + '</b>' +
+              '<div class="route-card__meta">' + meta.join('') + '</div></div></button>';
+          };
+
+          dyn.innerHTML = card(routes[0], true) +
+            (routes.length > 1
+              ? '<div class="section-gap"><div class="section-head"><h2>Rute lain</h2></div>' + routes.slice(1).map(function (r) { return card(r, false); }).join('') + '</div>'
+              : '');
+          stat.hidden = true;
+          dyn.hidden = false;
+        } catch (err) {
+          console.warn('[explore]', err);
+        }
+      }
+
+      /* ---------- profile ---------- */
+      async function loadProfile() {
+        if (!sb || !currentUser) return;
+        try {
+          const [part, bike, profile, settings] = await Promise.all([
+            sb.from('ride_participants').select('distance_m,moving_s,rides(duration_s,distance_m)').eq('user_id', currentUser.id),
+            sb.from('bikes').select('model,year,odometer_km,is_primary').eq('user_id', currentUser.id).order('is_primary', { ascending: false }).limit(1),
+            sb.from('profiles').select('city,created_at').eq('id', currentUser.id).single(),
+            sb.from('user_settings').select('alert_distance_m,alert_delay_s').eq('user_id', currentUser.id).single()
+          ]);
+
+          const rows = part.data || [];
+          const km = rows.reduce(function (s, r) {
+            return s + ((r.rides && r.rides.distance_m) || r.distance_m || 0);
+          }, 0) / 1000;
+          const sec = rows.reduce(function (s, r) {
+            return s + ((r.rides && r.rides.duration_s) || r.moving_s || 0);
+          }, 0);
+          const countEl = document.getElementById('profileTourCount');
+          if (countEl) countEl.textContent = String(rows.length);
+          const distEl = document.getElementById('profileDistance');
+          if (distEl) distEl.innerHTML = Math.round(km).toLocaleString('id-ID') + '<small>km</small>';
+          const hrEl = document.getElementById('profileHours');
+          if (hrEl) hrEl.innerHTML = Math.round(sec / 3600) + '<small>j</small>';
+
+          if (profile && profile.data) {
+            const meta = document.getElementById('profileMeta');
+            const year = profile.data.created_at ? new Date(profile.data.created_at).getFullYear() : null;
+            if (meta) meta.textContent = [profile.data.city || 'Bandung', year ? 'Sejak ' + year : ''].filter(Boolean).join(' · ');
+          }
+
+          const bikeEl = document.getElementById('profileBike');
+          const bikeMeta = document.getElementById('profileBikeMeta');
+          if (bike && bike.data && bike.data.length) {
+            const b = bike.data[0];
+            if (bikeEl) bikeEl.textContent = b.model;
+            if (bikeMeta) bikeMeta.textContent = [b.year, b.odometer_km ? b.odometer_km.toLocaleString('id-ID') + ' km' : '', 'motor utama'].filter(Boolean).join(' · ');
+          } else {
+            if (bikeEl) bikeEl.textContent = 'Belum ada motor';
+            if (bikeMeta) bikeMeta.textContent = 'Tambahkan motor di pengaturan';
+          }
+
+          if (settings && settings.data) {
+            const meta = document.getElementById('profileAlertMeta');
+            if (meta) {
+              const kmAlert = Math.round((settings.data.alert_distance_m || 2000) / 100) / 10;
+              meta.textContent = String(kmAlert).replace('.', ',') + ' km · ' + settings.data.alert_delay_s + ' detik · semua anggota';
+            }
+          }
+        } catch (err) {
+          console.warn('[profile]', err);
+        }
+      }
+
+      /* ---------- home summary ---------- */
+      async function loadHome() {
+        if (!sb || !currentUser) return;
+        try {
+          const part = await sb.from('ride_participants')
+            .select('ride_id,joined_at,distance_m,moving_s,rides(id,started_at,duration_s,distance_m,rooms(name))')
+            .eq('user_id', currentUser.id)
+            .order('joined_at', { ascending: false })
+            .limit(50);
+          if (part.error) throw part.error;
+          const rows = part.data || [];
+          if (!rows.length) return;
+
+          const now = new Date();
+          const monthRows = rows.filter(function (r) {
+            const d = new Date((r.rides && r.rides.started_at) || r.joined_at);
+            return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+          });
+          const monthKm = monthRows.reduce(function (s, r) {
+            return s + ((r.rides && r.rides.distance_m) || r.distance_m || 0);
+          }, 0) / 1000;
+          const monthSec = monthRows.reduce(function (s, r) {
+            return s + ((r.rides && r.rides.duration_s) || r.moving_s || 0);
+          }, 0);
+          const h = Math.floor(monthSec / 3600);
+          const m = Math.floor((monthSec % 3600) / 60);
+          const countEl = document.getElementById('homeTourCount');
+          if (countEl) countEl.innerHTML = monthRows.length + '<small>kali</small>';
+          const distEl = document.getElementById('homeDistance');
+          if (distEl) distEl.innerHTML = monthKm.toFixed(0) + '<small>km</small>';
+          const durEl = document.getElementById('homeDuration');
+          if (durEl) durEl.innerHTML = h + '<small>j</small> ' + m + '<small>m</small>';
+
+          const dyn = document.getElementById('homeRecentDynamic');
+          const stat = document.getElementById('homeRecentStatic');
+          if (!dyn || !stat) return;
+          dyn.innerHTML = rows.slice(0, 2).map(function (r) {
+            const ride = r.rides || {};
+            const name = (ride.rooms && ride.rooms.name) || 'Touring';
+            const started = ride.started_at || r.joined_at;
+            const dist = ride.distance_m || r.distance_m || 0;
+            const dur = ride.duration_s || r.moving_s || 0;
+            return '<button class="ride-card" data-toast="Detail ride segera hadir">' +
+              '<span class="thumb"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#EF4444"/></svg></span>' +
+              '<span class="ride-card__body"><b>' + esc(name) + '</b><small>' + formatRideDate(started) + '</small></span>' +
+              '<span class="ride-card__right"><b>' + formatRideKm(dist) + '</b><small>' + formatRideDuration(dur) + '</small></span>' +
+              '</button>';
+          }).join('');
+          stat.hidden = true;
+          dyn.hidden = false;
+        } catch (err) {
+          console.warn('[home]', err);
+        }
+      }
+
+      /* ---------- ride history ---------- */
+      function formatRideDuration(seconds) {
+        const s = Math.max(0, Math.round(seconds || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        return (h ? h + 'j ' : '') + m + 'm';
+      }
+
+      function formatRideDate(iso) {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        const now = new Date();
+        const time = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        if (d.toDateString() === now.toDateString()) return 'Hari ini, ' + time;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        return d.getDate() + ' ' + months[d.getMonth()] + ', ' + time;
+      }
+
+      function formatRideKm(meters) {
+        return ((meters || 0) / 1000).toFixed(1).replace('.', ',') + ' km';
+      }
+
+      function renderHistory(rides) {
+        const dyn = document.getElementById('historyDynamic');
+        const stat = document.getElementById('historyStatic');
+        if (!dyn || !stat) return;
+        const totalKm = rides.reduce(function (sum, r) { return sum + (r.distance_m || 0); }, 0) / 1000;
+        const totalSec = rides.reduce(function (sum, r) { return sum + (r.duration_s || 0); }, 0);
+        const th = Math.floor(totalSec / 3600);
+        const tm = Math.floor((totalSec % 3600) / 60);
+        const thumb = '<span class="thumb"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#0e1319"/><path d="M7 45c8 0 6-10 14-13s6-8 13-10 6-6 11-8" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="45" r="2.4" fill="#EF4444"/></svg></span>';
+        const cards = rides.map(function (r) {
+          return '<button class="ride-card" data-toast="Detail ride segera hadir">' +
+            thumb +
+            '<span class="ride-card__body"><b>' + esc(r.name) + '</b><small>' + formatRideDate(r.started_at) + '</small></span>' +
+            '<span class="ride-card__right"><b>' + formatRideKm(r.distance_m) + '</b><small>' + formatRideDuration(r.duration_s) + '</small></span>' +
+            '</button>';
+        }).join('');
+        dyn.innerHTML =
+          '<div class="card">' +
+            '<div class="section-head" style="margin-bottom:6px"><h2 style="font-size:13px">Semua touring</h2><span class="caption">' + rides.length + ' touring</span></div>' +
+            '<div class="stats">' +
+              '<div class="stat"><p class="stat__label">Jarak</p><p class="stat__value">' + totalKm.toFixed(1).replace('.', ',') + '<small>km</small></p></div>' +
+              '<div class="stat"><p class="stat__label">Waktu</p><p class="stat__value">' + th + '<small>j</small> ' + tm + '<small>m</small></p></div>' +
+              '<div class="stat"><p class="stat__label">Touring</p><p class="stat__value">' + rides.length + '<small>kali</small></p></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:16px">' + cards + '</div>';
+        stat.hidden = true;
+        dyn.hidden = false;
+      }
+
+      async function loadHistory() {
+        if (!sb || !currentUser) return;
+        try {
+          const part = await sb.from('ride_participants')
+            .select('ride_id,distance_m,moving_s,joined_at')
+            .eq('user_id', currentUser.id)
+            .order('joined_at', { ascending: false })
+            .limit(30);
+          if (part.error) throw part.error;
+          const rows = part.data || [];
+          const ids = rows.map(function (r) { return r.ride_id; });
+          if (!ids.length) return;
+          const rideRes = await sb.from('rides')
+            .select('id,started_at,duration_s,distance_m,rooms(name)')
+            .in('id', ids);
+          if (rideRes.error) throw rideRes.error;
+          const byId = {};
+          (rideRes.data || []).forEach(function (r) { byId[r.id] = r; });
+          const rides = rows.map(function (row) {
+            const ride = byId[row.ride_id] || {};
+            return {
+              name: (ride.rooms && ride.rooms.name) || 'Touring',
+              started_at: ride.started_at || row.joined_at,
+              duration_s: ride.duration_s || row.moving_s || 0,
+              distance_m: ride.distance_m || row.distance_m || 0
+            };
+          }).filter(function (r) { return r.started_at; });
+          if (rides.length) renderHistory(rides);
+        } catch (err) {
+          console.warn('[history]', err);
+        }
+      }
+
+      /* ---------- live location (Supabase Realtime Broadcast) ---------- */
+      const live = { channel: null, watchId: null, heartbeat: null, lastSent: 0, last: null, lastAlert: 0, distanceM: 0, maxSpeed: 0, prev: null, riders: {}, started: false };
+
+      function liveSessionUser() {
+        const s = loadSession() || {};
+        return {
+          id: currentUser ? currentUser.id : s.id,
+          name: s.name || 'Rider',
+          username: s.username || 'rider'
+        };
+      }
+
+      function setDemoAlertVisible(visible) {
+        const alert = document.querySelector('.map-topcard__alert');
+        if (alert) alert.style.display = visible ? '' : 'none';
+      }
+
+      function stopLiveLocation(silent) {
+        if (live.watchId != null && navigator.geolocation) {
+          navigator.geolocation.clearWatch(live.watchId);
+        }
+        live.watchId = null;
+        if (live.heartbeat) { window.clearInterval(live.heartbeat); live.heartbeat = null; }
+        if (live.channel && sb) {
+          try { sb.removeChannel(live.channel); } catch (e) { /* noop */ }
+        }
+        live.channel = null;
+        live.started = false;
+        live.riders = {};
+        live.lastSent = 0;
+        live.last = null;
+        live.lastAlert = 0;
+        setDemoAlertVisible(true);
+        if (!silent) toast('Berbagi lokasi berhenti');
+      }
+
+      function renderLiveRiders() {
+        const list = document.getElementById('mapRiderList');
+        if (!list) return;
+        const me = liveSessionUser();
+        const rows = [{ id: me.id, name: me.name, self: true }];
+        Object.keys(live.riders).forEach(function (id) {
+          rows.push({ id: id, name: live.riders[id].name || 'Rider', self: false });
+        });
+        list.innerHTML = rows.map(function (r) {
+          const initial = String(r.name || 'R').trim().charAt(0).toUpperCase() || 'R';
+          return '<div class="list-row" style="cursor:default">' +
+            '<span class="avatar ' + (r.self ? 'avatar--self' : '') + '">' + initial + '</span>' +
+            '<span class="list-row__body"><span class="list-row__title">' + esc(r.name) +
+            (r.self ? ' <span class="badge badge--accent" style="height:18px;font-size:11px;padding:0 5px">Kamu</span>' : '') +
+            '</span><span class="list-row__meta">Posisi live · baru saja</span></span>' +
+            '<span class="list-row__right"><span class="list-row__dist">' + (r.self ? '0 km' : '—') + '</span><span class="list-row__age">sekarang</span></span></div>';
+        }).join('');
+      }
+
+      function metersBetween(a, b) {
+        const R = 6371000;
+        const dLat = (b.lat - a.lat) * Math.PI / 180;
+        const dLng = (b.lng - a.lng) * Math.PI / 180;
+        const s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+      }
+
+      function checkLiveSeparation() {
+        if (!live.last || !window.RTPush || !window.RTPush.enabled()) return;
+        const ids = Object.keys(live.riders);
+        if (!ids.length) return;
+        const me = liveSessionUser();
+        const points = [{ id: me.id, name: me.name, lng: live.last.lng, lat: live.last.lat }];
+        ids.forEach(function (id) {
+          const r = live.riders[id];
+          points.push({ id: id, name: r.name || 'Rider', lng: r.lng, lat: r.lat });
+        });
+        const sender = points.map(function (p) { return String(p.id); }).sort()[0];
+        if (sender !== String(me.id)) return;
+        const center = points.reduce(function (acc, p) {
+          acc.lng += p.lng / points.length;
+          acc.lat += p.lat / points.length;
+          return acc;
+        }, { lng: 0, lat: 0 });
+        const far = points.filter(function (p) {
+          return metersBetween(p, center) > (liveSettings.alert_distance_m || 2000);
+        });
+        if (!far.length) return;
+        const now = Date.now();
+        if (now - live.lastAlert < 300000) return;
+        live.lastAlert = now;
+        const names = far.map(function (p) { return p.name; }).slice(0, 2).join(', ');
+        fetch((window.RIDEMATE_PUSH && window.RIDEMATE_PUSH.server) + '/test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: 'Rider tertinggal',
+            body: names + ' terpisah dari grup',
+            url: 'mobile-ridetogether.html?screen=map'
+          })
+        }).catch(function () {});
+      }
+
+      function sendLivePosition(force) {
+        if (!live.channel || !live.last) return false;
+        const now = Date.now();
+        if (!force && now - live.lastSent < 3000) return false;
+        live.lastSent = now;
+        const me = liveSessionUser();
+        live.channel.send({
+          type: 'broadcast',
+          event: 'position',
+          payload: {
+            user_id: me.id,
+            name: me.name,
+            username: me.username,
+            lng: live.last.lng,
+            lat: live.last.lat,
+            heading: live.last.heading,
+            speed: live.last.speed,
+            accuracy: live.last.accuracy,
+            ts: now
+          }
+        });
+        return true;
+      }
+
+      function startLiveLocation() {
+        if (!sb || !currentRoom || live.started) return false;
+        if (!navigator.geolocation) { toast('Geolocation tidak didukung browser ini'); return false; }
+        const me = liveSessionUser();
+        if (!me.id) { toast('Masuk dulu untuk berbagi lokasi'); return false; }
+
+        // The room code is the shared channel secret.
+        const channel = sb.channel('ride:' + String(currentRoom.code).toUpperCase(), {
+          config: { broadcast: { self: false }, presence: { key: me.id } }
+        });
+
+        channel.on('broadcast', { event: 'position' }, function (msg) {
+          const p = msg && msg.payload;
+          if (!p || p.user_id === me.id || !isFinite(p.lng) || !isFinite(p.lat)) return;
+          live.riders[p.user_id] = p;
+          if (window.RTMap) {
+            window.RTMap.setLiveRiders(Object.keys(live.riders).map(function (id) {
+              const r = live.riders[id];
+              return { key: id, name: r.name || 'Rider', coord: [r.lng, r.lat] };
+            }), true);
+          }
+          renderLiveRiders();
+          checkLiveSeparation();
+        });
+
+        channel.on('presence', { event: 'sync' }, function () {
+          const state = channel.presenceState() || {};
+          const count = Math.max(1, Object.keys(state).length);
+          const el = document.getElementById('liveRiderCount');
+          if (el) el.textContent = count + ' rider';
+        });
+
+        channel.on('presence', { event: 'join' }, function () {
+          sendLivePosition(true);
+        });
+
+        channel.subscribe(function (status) {
+          if (status === 'SUBSCRIBED') {
+            channel.track({ name: me.name, username: me.username, at: Date.now() });
+            sendLivePosition(true);
+            if (!live.heartbeat) {
+              live.heartbeat = window.setInterval(function () { sendLivePosition(true); checkLiveSeparation(); }, 5000);
+            }
+            toast('Berbagi lokasi aktif');
+          }
+        });
+
+        live.channel = channel;
+        live.started = true;
+        live.distanceM = 0;
+        live.maxSpeed = 0;
+        live.prev = null;
+        setDemoAlertVisible(false);
+        if (window.RTMap) window.RTMap.setLiveRiders([], true);
+        renderLiveRiders();
+
+        live.watchId = navigator.geolocation.watchPosition(function (pos) {
+          const next = { lng: pos.coords.longitude, lat: pos.coords.latitude };
+          if (live.prev) {
+            const step = metersBetween(live.prev, next);
+            if (step > 2 && step < 500) live.distanceM += step;
+          }
+          live.prev = next;
+          if (pos.coords.speed && pos.coords.speed > 0) {
+            live.maxSpeed = Math.max(live.maxSpeed, pos.coords.speed * 3.6);
+          }
+          live.last = {
+            lng: next.lng,
+            lat: next.lat,
+            heading: pos.coords.heading,
+            speed: pos.coords.speed,
+            accuracy: pos.coords.accuracy
+          };
+          if (window.RTMap) window.RTMap.setSelfPosition([live.last.lng, live.last.lat]);
+          sendLivePosition(false);
+        }, function (err) {
+          toast('Lokasi tidak aktif: ' + (err.message || 'izin ditolak'));
+        }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 15000 });
+
+        return true;
       }
 
       /* ---------- SOS hold ---------- */
@@ -2843,7 +4471,39 @@
         const actionBtn = e.target.closest('[data-action]');
         if (!actionBtn) return;
 
+        if (actionBtn.dataset.action === 'push-enable' || actionBtn.dataset.action === 'push-test') {
+          handlePushAction(actionBtn);
+          return;
+        }
+
         switch (actionBtn.dataset.action) {
+          case 'open-room':
+            openRoomById(actionBtn.dataset.roomId);
+            break;
+          case 'google-auth':
+            if (sb) {
+              sb.auth.signInWithOAuth({
+                provider: 'google',
+                options: { redirectTo: window.location.origin + window.location.pathname }
+              });
+            } else {
+              openSheet('googleSheet');
+            }
+            break;
+          case 'logout':
+            logout();
+            break;
+          case 'toggle-pass': {
+            const target = document.getElementById(actionBtn.dataset.target);
+            if (target) {
+              const reveal = target.type === 'password';
+              target.type = reveal ? 'text' : 'password';
+              actionBtn.setAttribute('aria-label', reveal ? 'Sembunyikan password' : 'Tampilkan password');
+              const use = actionBtn.querySelector('use');
+              if (use) use.setAttribute('href', reveal ? '#i-eye-off' : '#i-eye');
+            }
+            break;
+          }
           case 'add-point':
             addRacePoint();
             break;
@@ -2893,7 +4553,13 @@
             pasteCode();
             break;
           case 'copy-code':
-            toast('Kode RT-4821 disalin');
+            if (currentRoom && currentRoom.code) {
+              const codeText = formatRoomCode(currentRoom.code);
+              if (navigator.clipboard) navigator.clipboard.writeText(codeText).catch(function () {});
+              toast('Kode ' + codeText + ' disalin');
+            } else {
+              toast('Kode RT-4821 disalin');
+            }
             break;
           case 'share-room':
             toast('Link undangan siap dibagikan');
@@ -2976,10 +4642,36 @@
         }
       });
 
-      joinBtn.addEventListener('click', function () {
+      joinBtn.addEventListener('click', async function () {
         if (joinBtn.disabled) return;
-        show('lobby');
-        toast('Kamu bergabung ke Sunrise Run');
+
+        if (!sb) {
+          show('lobby');
+          toast('Kamu bergabung ke Sunrise Run');
+          return;
+        }
+
+        if (joinBtn.dataset.busy === '1') return;
+        joinBtn.dataset.busy = '1';
+        setBusy(joinBtn, true, 'Mencari…');
+        try {
+          const code = readCode();
+          const res = await sb.rpc('join_room_by_code', { p_code: code });
+          if (res.error) throw res.error;
+          const room = Array.isArray(res.data) ? res.data[0] : res.data;
+          if (!room || !room.id) throw new Error('Room tidak ditemukan');
+
+          const details = await sb.rpc('room_details', { p_room: room.id });
+          if (details.error) throw details.error;
+          applyRoomPayload(details.data);
+          show('lobby');
+          toast('Kamu bergabung ke ' + room.name);
+        } catch (err) {
+          toast('Gagal gabung: ' + (err.message || 'kode salah'));
+        } finally {
+          joinBtn.dataset.busy = '';
+          setBusy(joinBtn, false);
+        }
       });
 
       /* ---------- keyboard escape ---------- */
@@ -3012,11 +4704,42 @@
         el.textContent = roomDestSummary(racePoints);
       });
       if (window.RTMap) window.RTMap.setRacePoints(racePoints);
+      applySession(loadSession());
+      updatePushUI();
       const initial = new URLSearchParams(window.location.search).get('screen');
       if (initial && screenOf(initial)) {
         show(initial, false);
       } else {
-        show('home', false);
+        show(loadSession() ? 'home' : 'auth', false);
+      }
+
+      if (sb) {
+        const qs = new URLSearchParams(window.location.search);
+        const hs = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+        const oauthErr = qs.get('error_description') || hs.get('error_description');
+        if (oauthErr) toast('Google: ' + oauthErr);
+
+        sb.auth.getSession().then(function (res) {
+          const session = res && res.data ? res.data.session : null;
+          if (session) sbHydrate(session, !(initial && screenOf(initial)));
+          else if (!initial) show('auth', false);
+        }).catch(function () {});
+
+        sb.auth.onAuthStateChange(function (event, session) {
+          if (event === 'SIGNED_IN' && session) {
+            sbHydrate(session, false).then(function () {
+              const provider = session.user && session.user.app_metadata && session.user.app_metadata.provider;
+              if (provider === 'google' && (app.dataset.screen === 'auth' || app.dataset.screen === 'register')) {
+                show('home');
+              }
+            });
+          }
+          if (event === 'SIGNED_OUT') {
+            clearSession();
+            applySession(null);
+            currentUser = null;
+          }
+        });
       }
       railItems.forEach(function (r) {
         r.setAttribute('aria-current', String(r.dataset.go === app.dataset.screen));

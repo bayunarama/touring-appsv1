@@ -1,6 +1,6 @@
-# RideTogether — Mobile Prototype
+# RideMate — Mobile Prototype
 
-High-fidelity, clickable prototype for the RideTogether group touring app, built to
+High-fidelity, clickable prototype for the RideMate group touring app, built to
 `brief/RideTogether-design-spec.md` with the `ridetogether` mobile design system.
 
 ## Run it
@@ -18,11 +18,26 @@ Everything else is local CSS + inline SVG, with no build step.
 Deep links for reviews/screenshots:
 
 ```
+mobile-ridetogether.html?screen=auth
+mobile-ridetogether.html?screen=register
 mobile-ridetogether.html?screen=home
 mobile-ridetogether.html?screen=map
 mobile-ridetogether.html?screen=lobby
 mobile-ridetogether.html?screen=summary
 ```
+
+## Akun & sesi
+
+Masuk dan daftar berjalan sebelum onboarding:
+
+- **Masuk** (`?screen=auth`) — Google atau username + password.
+- **Daftar** (`?screen=register`) — nama, username, email, password, atau Google.
+- Sesi disimpan di `localStorage` (`rt_auth`). Tanpa `?screen`, routing otomatis:
+  belum masuk → Masuk, sudah masuk → Home.
+- **Keluar** ada di Profil dan menghapus sesi.
+
+Autentikasi disimulasikan: tidak ada backend, email, atau password yang dikirim.
+Google memakai pemilih akun palsu; “Lupa password” hanya menampilkan toast.
 
 ## Mapbox
 
@@ -90,15 +105,47 @@ Create Room mendukung hingga **6 race point** berurutan:
 
 Overlays reachable from the map: **rider detail**, **SOS hold-to-send**, **end-ride confirmation**.
 
-## Voice (simulated)
+## Voice (LiveKit Cloud)
 
+Voice is real when the local token server has LiveKit credentials. Without them the
+UI falls back to the earlier simulation automatically.
+
+**Setup**
+
+1. Create a free LiveKit Cloud project (Build plan).
+2. Create `mockup/mobile-html/.env` (gitignored):
+
+   ```
+   LIVEKIT_URL=wss://xxxx.livekit.cloud
+   LIVEKIT_API_KEY=APIxxxxxxxx
+   LIVEKIT_API_SECRET=xxxxxxxx
+   ```
+
+3. Run the token server:
+
+   ```bash
+   python3 mockup/mobile-html/livekit-token-server.py
+   ```
+
+   It listens on `http://0.0.0.0:8787`. The client derives the host from the page
+   URL, so a phone on the LAN reaches the same server.
+
+4. Start a ride. Voice joins room `sunrise-run`; open the headset sheet to see
+   real participants and mute state.
+
+> Mic access needs a secure context. `http://localhost:8080` works on desktop;
+> on a phone use an HTTPS tunnel (ngrok/cloudflared) or add the LAN origin to
+> Chrome's “insecure origins treated as secure” flag.
+
+- The token server signs short-lived room-scoped JWTs with the API secret. The
+  secret never reaches the browser and is never committed.
 - **Voice dock** on the live map: one 42 px rounded-square headset icon. Tap it to join when disconnected, or to open the voice sheet when connected; the icon turns green while connected. Count, mute, hold-to-talk, output, and settings live inside the sheet. No wide dock panel.
 - **Rider sheet** starts collapsed (header + next race point) and expands/collapses by tapping the header or dragging the handle. The chevron/dropdown is removed. The red “Akhiri” text button sits in the race-point row. The map refits after every resize, and the zoom controls hide while it is expanded.
-- **Auto-join** is on by default. There is no lobby voice card: starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears (simulated).
-- **Voice sheet** (map icon, Profile, or Settings): self mute, mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, participant count, and read-only participant status.
+- **Auto-join** is on by default. Starting a ride joins voice when mic permission is granted; otherwise the mic permission card appears.
+- **Voice sheet** (map icon, Profile, or Settings): self mute, mic mode (`Mic terbuka` default, or hold-to-talk), output (Speaker/Bluetooth/Earpiece), noise suppression, auto-join, mic test, participant count, and live participant status.
 - **Only self controls.** There is no host control, no muting other riders, and no room-wide voice setting.
-- **No real audio.** No `getUserMedia`, WebRTC, microphone access, or recording. Speaking levels, connection states, and participants are simulated.
-- For production, **LiveKit** is the recommended provider (open-source SFU, Android SDK, free cloud tier); Jitsi is the self-hosted alternative. A token service is required and secrets must never ship in the client.
+- **No recording.** Audio is Opus over WebRTC; nothing is stored.
+- For production, self-host `livekit-server` + coturn; the token endpoint stays the same.
 
 ## Driving map
 

@@ -75,7 +75,19 @@ logs/
 .vscode/
 *.swp
 
-package-lock.json
 
 # RideTogether mockup — local Mapbox config (keep token out of git)
+mockup/mobile-html/js/mapbox-config.js
+
+# RideMate secrets and local state
+apps/web/.env
+apps/web/.env.local
+apps/backend/.env
+apps/backend/.venv/
+supabase/.temp/
+push-server/.env
+push-server/.subscriptions.json
+mockup/mobile-html/.env
+mockup/mobile-html/js/supabase-config.js
+mockup/mobile-html/js/push-config.js
 mockup/mobile-html/js/mapbox-config.js

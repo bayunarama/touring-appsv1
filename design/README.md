@@ -1,9 +1,10 @@
 # Design system
 
-Active mobile theme: **ridetogether** (dark-only).
+Active web theme: **ridetogether** (dark-only, mobile-first PWA).
 
-- `mobile/ridetogether/DESIGN.md` — colors, type, spacing, components, map and voice rules.
-- `mobile/ridetogether/variable.css` — design tokens.
-- `mobile/ridetogether/tailwind.css` — token → Tailwind mapping.
+- `web/ridetogether/DESIGN.md` — colors, type, spacing, components, map and voice rules.
+- `web/ridetogether/variable.css` — design tokens.
+- `web/ridetogether/tailwind.css` — token → Tailwind mapping.
 
-The prototype pins the theme at `mockup/mobile-html/css/ridetogether/`.
+`web/fusion/` is an inactive alternative theme. The HTML prototype pins its own copy of the
+theme at `mockup/mobile-html/css/ridetogether/`.

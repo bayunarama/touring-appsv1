@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Platform | Android (390 dp reference, 360–430 dp range) |
+| Platform | Mobile-first PWA (390 px reference, 360–430 px range; installable on Android and iOS) |
 | Theme | `ridetogether` |
 | Mode | **Dark-only** (dark-first product, no light theme by design) |
 | Direction | Dark premium, sporty, community-first |
